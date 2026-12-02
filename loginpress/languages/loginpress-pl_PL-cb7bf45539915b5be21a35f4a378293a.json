@@ -1,0 +1,72 @@
+{
+    "translation-revision-date": "2026-11-26 08:55+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/welcome.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pl-PL",
+                "plural-forms": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
+            },
+            "Upgrade to Pro": [
+                "Uaktualnij do Pro"
+            ],
+            "LoginPress customizer walkthrough": [
+                "Przewodnik po dostosowywaniu LoginPress"
+            ],
+            "Play customizer walkthrough video": [
+                "Odtw\u00f3rz film przewodnik po dostosowywaniu"
+            ],
+            "Customizer walkthrough preview": [
+                "Podgl\u0105d przewodnika po dostosowywaniu"
+            ],
+            "Build your first branded login page": [
+                "Stw\u00f3rz swoj\u0105 pierwsz\u0105 markow\u0105 stron\u0119 logowania"
+            ],
+            "Start from a pre-designed template, drop in your logo and background, pick a Google Font, and preview it live (no code, no CSS).": [
+                "Zacznij od wst\u0119pnie zaprojektowanego szablonu, dodaj swoje logo i t\u0142o, wybierz czcionk\u0119 Google i podgl\u0105daj na \u017cywo (bez kodu, bez CSS)."
+            ],
+            "Customize": [
+                "Dostosuj"
+            ],
+            "Guided setup": [
+                "Ustawienie krok po kroku"
+            ],
+            "Could not save your welcome progress. Please try again or use the link below.": [
+                "Nie uda\u0142o si\u0119 zapisa\u0107 post\u0119pu powitania. Spr\u00f3buj ponownie lub skorzystaj z poni\u017cszego linku."
+            ],
+            "Hello": [
+                "Cze\u015b\u0107"
+            ],
+            "Let's make your login page": [
+                "Zr\u00f3bmy twoj\u0105 stron\u0119 logowania"
+            ],
+            "Yours": [
+                "Tw\u00f3j"
+            ],
+            "Stop bots and brute-force attacks:": [
+                "Zatrzymaj boty i ataki brute-force:"
+            ],
+            "Captchas, IP Intelligence & more with Pro.": [
+                "Captcha, inteligencja IP i wi\u0119cej z Pro."
+            ],
+            "Continue to Settings without saving": [
+                "Kontynuuj do Ustawie\u0144 bez zapisywania"
+            ],
+            "Please wait\u2026": [
+                "Prosz\u0119 czeka\u0107\u2026"
+            ],
+            "Go to Settings": [
+                "Przejd\u017a do Ustawie\u0144"
+            ],
+            "Keep me posted on new features and updates.": [
+                "Informuj mnie o nowych funkcjach i aktualizacjach."
+            ],
+            "No Spam, I promise.": [
+                "Nie ma spamu, obiecuj\u0119."
+            ]
+        }
+    }
+}

@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Default template stylesheet.
  *
+ * @since   1.0.0
+ * @version 7.0.0
  * @package LoginPress
- * @since 1.0.0
- * @version 3.0.6
  * @return string style.
  */
 function first_presets() {
@@ -67,20 +67,20 @@ function first_presets() {
 				padding-bottom: 13px;
 				width: 100%;
 				text-align: center;
-				background-color: #008ec2;
-				border-color: #008ec2;
+				background-color: #007cad;
+				border-color: #007cad;
 				margin-bottom: 8px;
 				border-radius: 5px;
 			}
 			.admin-email__actions-primary .button:first-child:hover {
-				background-color: #008ec2;
+				background-color: #007cad;
 			}
 			.login form.admin-email-confirm-form {
 				max-width: 360px;
 				margin: 0 auto;
 			}
 			.login-action-confirm_admin_email #backtoblog a {
-				color: #008ec2 !important;
+				color: #007cad !important;
 			}
 			.dashicons-hidden:before {
 				color: inherit;
@@ -88,8 +88,10 @@ function first_presets() {
 			.dashicons-hidden:hover::before {
 				color: inherit;
 			}
-		body.login .button.wp-hide-pw .dashicons.dashicons-visibility, body.login .button.wp-hide-pw .dashicons.dashicons-hidden:hover {
-			color: #008ec2;
+			.loginpress-reg-pass-wrap-1 .show-password-toggle,
+			.loginpress-reg-pass-wrap-2 .show-password-toggle,
+			body.login .button.wp-hide-pw .dashicons.dashicons-visibility, body.login .button.wp-hide-pw .dashicons.dashicons-hidden:hover {
+			color: #007cad;
 		}
 		</style>
 	<?php else : ?>
@@ -157,7 +159,7 @@ function first_presets() {
 			border-radius: 5px;
 			margin-bottom: 18px;
 			font: normal 15px "Roboto", sans-serif;
-			color: #7f7f7f;
+			color: #757575;
 			border-color: #bdbdbd;
 			padding-left: 27px;
 			font-weight: normal;
@@ -170,8 +172,8 @@ function first_presets() {
 		.login input[type="submit"],
 		body.wp-core-ui.login .two-factor-email-resend .button,
 		.wp-core-ui #login .button-primary {
-			background: #008ec2;
-			border-color: #008ec2;
+			background: #007cad;
+			border-color: #007cad;
 			color: #fff;
 			margin: 7px 0 7px;
 			min-height: 46px;
@@ -187,18 +189,18 @@ function first_presets() {
 		.wp-core-ui.login .button.button-large, .wp-core-ui.login .button-primary{
 			height: 46px;
 			line-height: 0;
-			background: #008ec2;
-			color: #008ec2;
+			background: #007cad;
+			color: #007cad;
 		}
 		.login #language-switcher input[type="submit"]{
-			background: #008ec2;
+			background: #007cad;
 			color: #fff;
-			border-color: #008ec2;
+			border-color: #007cad;
 		}
 		.wp-core-ui #login .wp-generate-pw{
-			background: #008ec233;
-			color: #008ec2;
-			border-color: #008ec2;
+			background: #007cad33;
+			color: #007cad;
+			border-color: #007cad;
 		}
 		.wp-core-ui.login  .two-factor-email-resend .button{
 			color: #444;
@@ -212,7 +214,7 @@ function first_presets() {
 		.login #nav a:last-child{
 			margin-left: 5px;
 		}
-		#login_error { 
+		#login_error {
 			display:block;
 		}
 		/*.message { display:none; }*/
@@ -406,22 +408,19 @@ function first_presets() {
 			pointer-events: none;
 		}
 		input[type=checkbox],input[type=checkbox]:checked{
-			border-color: #008ec2 !important;
-		}
-		input[type=checkbox]:checked{
-			background-color: #008ec2 !important;
+			border-color: #007cad !important;
 		}
 		input[type=checkbox]:hover{
 			border-color: #C3C4C7 !important;
 		}
 		.login .button.wp-hide-pw .dashicons.dashicons-visibility {
-			color: #008ec2;
+			color: #007cad;
 		}
 		.login .button.wp-hide-pw .dashicons.dashicons-hidden {
-			color: #008ec2;
+			color: #007cad;
 		}
 		.login .button.wp-hide-pw .dashicons.dashicons-hidden:hover {
-			color: #008ec2;
+			color: #007cad;
 		}
 		@media screen and (max-width: 767px) {
 			#login{
@@ -445,6 +444,5 @@ function first_presets() {
 	</style>
 
 	<?php
-	$content = ob_get_clean();
-	return $content;
+	return ob_get_clean();
 }

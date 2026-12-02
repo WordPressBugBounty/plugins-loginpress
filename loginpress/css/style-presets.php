@@ -18,10 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 3.0.5
  * @version 6.2.0
  */
-$loginpress_preset        = get_option( 'customize_presets_settings', true );
-$loginpress_default_theme = true === $loginpress_preset && ( empty( $this->loginpress_key ) && empty( $this->loginpress_setting ) ) ? 'minimalist' : 'default1';
-
-$loginpress_selected_preset = get_option( 'customize_presets_settings', $loginpress_default_theme );
+$loginpress_selected_preset = loginpress_get_customize_preset();
 
 if ( 'default1' === $loginpress_selected_preset ) {
 	include_once LOGINPRESS_ROOT_PATH . 'classes/customizer/css/themes/default-1.php';

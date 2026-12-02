@@ -487,5 +487,398 @@ if ( ! trait_exists( 'LoginPress_Addons_Trait' ) ) {
 			</div>
 			<?php
 		}
+
+		/**
+		 * Lite upgrade URL with standard UTM params.
+		 *
+		 * @version 7.0.0
+		 * @param string $utm_content UTM content value (spaces already as +).
+		 * @return string
+		 */
+		private function loginpress_build_lite_upgrade_url( $utm_content ) {
+			return add_query_arg(
+				array(
+					'utm_source'   => 'loginpress-lite',
+					'utm_medium'   => 'addons',
+					'utm_campaign' => 'pro-upgrade',
+					'utm_content'  => $utm_content,
+				),
+				$this->loginpress_get_lite_upgrade_base_url()
+			);
+		}
+
+		/**
+		 * Sanitize add-on slug for paths, nonces, and install URLs (defense in depth).
+		 *
+		 * @version 7.0.0
+		 * @param mixed $slug Raw slug from option/meta.
+		 * @return string Empty string when unusable after sanitization.
+		 */
+		private function loginpress_sanitize_addon_slug( $slug ) {
+			if ( ! is_string( $slug ) && ! is_numeric( $slug ) ) {
+				return '';
+			}
+			$slug = (string) $slug;
+			if ( '' === $slug ) {
+				return '';
+			}
+			$slug = sanitize_key( str_replace( '_', '-', $slug ) );
+			if ( '' === $slug || false !== strpos( $slug, '..' ) ) {
+				return '';
+			}
+			return $slug;
+		}
+
+		/**
+		 * Base URL for Lite upgrade marketing links (UTMs appended via add_query_arg).
+		 *
+		 * @version 7.0.0
+		 * @return string
+		 */
+		private function loginpress_get_lite_upgrade_base_url() {
+			return (string) apply_filters( 'loginpress_lite_upgrade_base_url', 'https://loginpress.pro/lite/' );
+		}
+
+		/**
+		 * Marketing URL for Pro title links when Pro is active (legacy PHP cards).
+		 *
+		 * @version 7.0.0
+		 * @return string
+		 */
+		private function loginpress_get_pro_title_marketing_url() {
+			return (string) apply_filters(
+				'loginpress_pro_title_marketing_url',
+				'https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=loginpress-lite&utm_medium=addons-coming-soon&utm_campaign=pro-upgrade'
+			);
+		}
+
+		/**
+		 * WordPress.org download ID for install-plugin flow.
+		 *
+		 * @version 7.0.0
+		 * @param string $addon_slug Short add-on slug (e.g. login-logout-menu).
+		 * @return int
+		 */
+		private function loginpress_get_wporg_addon_id( $addon_slug ) {
+			$addon_slug = $this->loginpress_sanitize_addon_slug( $addon_slug );
+			if ( '' === $addon_slug ) {
+				return 0;
+			}
+			$response = $this->get_addons();
+			if ( ! is_array( $response ) || isset( $response['error_message'] ) ) {
+				/**
+				 * Fires when the WordPress.org add-on catalog cannot be loaded (install ID lookup skipped).
+				 *
+				 * @param string $addon_slug Requested add-on slug.
+				 * @param mixed  $response   Value returned from get_addons().
+				 * @version 7.0.0
+				 */
+				do_action( 'loginpress_addons_wporg_catalog_unavailable', (string) $addon_slug, $response );
+				return 0;
+			}
+			foreach ( $response as $item ) {
+				if ( ! is_object( $item ) || empty( $item->slug ) ) {
+					continue;
+				}
+				if ( 'loginpress-' . $addon_slug === $item->slug || $addon_slug === $item->slug ) {
+					return isset( $item->id ) ? (int) $item->id : 0;
+				}
+			}
+			return 0;
+		}
+
+		/**
+		 * Full URL for core one-click plugin install (matches admin-custom.js GET).
+		 *
+		 * @version 7.0.0
+		 * @param string $addon_slug Short slug.
+		 * @param int    $wporg_id   Plugin ID from loginpress_addons.json.
+		 * @return string
+		 */
+		private function loginpress_build_addon_install_url( $addon_slug, $wporg_id ) {
+			$addon_slug = $this->loginpress_sanitize_addon_slug( $addon_slug );
+			if ( '' === $addon_slug ) {
+				return '';
+			}
+			$nonce_action = 'install-plugin_' . $addon_slug;
+			$nonce        = wp_create_nonce( $nonce_action );
+
+			return add_query_arg(
+				array(
+					'action'   => 'install-plugin',
+					'plugin'   => $addon_slug,
+					'lgp'      => 1,
+					'id'       => $wporg_id,
+					'_wpnonce' => $nonce,
+				),
+				admin_url( 'update.php' )
+			);
+		}
+
+		/**
+		 * Human-friendly add-on title for UI labels (underscores to spaces, trim, collapse whitespace).
+		 *
+		 * @version 7.0.0
+		 * @param mixed $title Raw title from meta.
+		 * @return string
+		 */
+		private function loginpress_normalize_addon_title( $title ) {
+			if ( ! is_string( $title ) || '' === $title ) {
+				return '';
+			}
+			$out       = str_replace( '_', ' ', $title );
+			$collapsed = preg_replace( '/\s+/u', ' ', $out );
+			return trim( is_string( $collapsed ) ? $collapsed : $out );
+		}
+
+		/**
+		 * Echo notice when Pro license is active.
+		 *
+		 * @version 7.0.0
+		 * @return void
+		 */
+		private function loginpress_echo_activated_license_notice() {
+			$expiration_date = LoginPress_Pro::get_expiration_date();
+
+			if ( 'lifetime' === $expiration_date ) {
+				echo esc_html__( 'You have a lifetime license, it will never expire.', 'loginpress' );
+				return;
+			}
+
+			echo '<div class="main_notice_msg">' . sprintf(
+				// translators: License key validity.
+				esc_html__( 'Your (%2$s) license key is valid until %1$s.', 'loginpress' ),
+				'<strong>' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $expiration_date, time() ) ) ) . '</strong>',
+				esc_html( LoginPress_Pro::get_license_type() )
+			) . '</div>';
+		}
+
+		/**
+		 * Echo notice when Pro license is expired.
+		 *
+		 * @version 7.0.0
+		 * @return void
+		 */
+		private function loginpress_echo_expired_license_notice() {
+			$expiration_date = LoginPress_Pro::get_expiration_date();
+			$license_data    = LoginPress_Pro::get_registration_data();
+
+			if ( ! isset( $license_data['license_data']['error'] ) || 'expired' !== $license_data['license_data']['error'] ) {
+				return;
+			}
+
+			echo '<div class="main_notice_msg">' . sprintf(
+				// translators: License expiration.
+				esc_html__( 'Your license key has been expired on %1$s.', 'loginpress' ),
+				esc_html( date_i18n( get_option( 'date_format' ), strtotime( $expiration_date, time() ) ) )
+			) . '</div>';
+		}
+
+		/**
+		 * Build React row configs for all non-excluded addons.
+		 *
+		 * @version 7.0.0
+		 * @param bool $is_lite True when LoginPress Pro is not loaded.
+		 * @return array<int, array<string, mixed>>
+		 */
+		private function loginpress_collect_addon_rows( $is_lite ) {
+			/**
+			 * Filter to exclude certain addons from the Addons page.
+			 *
+			 * @param array<int, string> $excluded_slugs Array of addon slugs to exclude.
+			 * @version 6.1.0
+			 */
+			$excluded_slugs = apply_filters( 'loginpress_excluded_addons', array() );
+			$rows           = array();
+
+			if ( empty( $this->addons_array ) || ! is_array( $this->addons_array ) ) {
+				return $rows;
+			}
+
+			foreach ( $this->addons_array as $addon_key => $addon ) {
+				$row = $this->loginpress_maybe_build_addon_row( $addon_key, $addon, $excluded_slugs, $is_lite );
+				if ( ! empty( $row ) ) {
+					$rows[] = $row;
+				}
+			}
+
+			return $rows;
+		}
+
+		/**
+		 * Build one React row when the addon entry is valid and not excluded.
+		 *
+		 * @version 7.0.0
+		 * @param string|int         $addon_key      Option key.
+		 * @param mixed              $addon          Raw addon entry.
+		 * @param array<int, string> $excluded_slugs Excluded slugs.
+		 * @param bool               $is_lite        Lite mode flag.
+		 * @return array<string, mixed>|null
+		 */
+		private function loginpress_maybe_build_addon_row( $addon_key, $addon, array $excluded_slugs, $is_lite ) {
+			if ( ! is_array( $addon ) ) {
+				return null;
+			}
+
+			$slug = $this->loginpress_sanitize_addon_slug( isset( $addon['slug'] ) ? $addon['slug'] : $addon_key );
+			if ( '' === $slug || in_array( $slug, $excluded_slugs, true ) ) {
+				return null;
+			}
+
+			$addon['slug'] = $slug;
+			return $this->loginpress_get_addon_row_config( $addon, $is_lite );
+		}
+
+		/**
+		 * Map one addon option entry to a React row config.
+		 *
+		 * @version 7.0.0
+		 * @param array<string, mixed> $addon   Add-on entry from loginpress_pro_addons.
+		 * @param bool                 $is_lite True when LoginPress Pro is not loaded.
+		 * @return array<string, mixed>|null
+		 */
+		private function loginpress_get_addon_row_config( array $addon, $is_lite ) {
+			$slug = $this->loginpress_sanitize_addon_slug( isset( $addon['slug'] ) ? $addon['slug'] : '' );
+			if ( '' === $slug || empty( $this->addons_meta[ $slug ] ) ) {
+				return null;
+			}
+
+			$title       = $this->loginpress_normalize_addon_title( $this->addons_meta[ $slug ]['title'] ?? '' );
+			$utm_content = str_replace( ' ', '+', $title );
+			$is_free     = ! empty( $addon['is_free'] );
+			$plugin_file = $slug . '/' . $slug . '.php';
+
+			$row = array(
+				'slug'         => $slug,
+				'title'        => $title,
+				'excerpt'      => $this->addons_meta[ $slug ]['excerpt'] ?? '',
+				'thumbUrl'     => ( defined( 'LOGINPRESS_DIR_URL' ) ? LOGINPRESS_DIR_URL : '' ) . 'img/addons/' . $slug . '.svg',
+				'isFree'       => $is_free,
+				'titleLinkUrl' => $is_lite
+					? $this->loginpress_build_lite_upgrade_url( $utm_content )
+					: $this->loginpress_get_pro_title_marketing_url(),
+				'rowState'     => 'missing',
+				'nextAction'   => 'upgrade',
+				'nonce'        => null,
+				'installUrl'   => null,
+				'upgradeUrl'   => null,
+				'wordpressId'  => $this->loginpress_get_wporg_addon_id( $slug ),
+			);
+
+			if ( $is_lite && ! $is_free ) {
+				$row['rowState']   = 'pro_upgrade_only';
+				$row['nextAction'] = 'upgrade';
+				$row['upgradeUrl'] = $this->loginpress_build_lite_upgrade_url( $utm_content );
+				return $row;
+			}
+
+			if ( $is_free ) {
+				return $this->loginpress_apply_free_plugin_row_state( $row, $slug, $plugin_file );
+			}
+
+			return $this->loginpress_apply_pro_paid_row_state( $row, $addon, $slug );
+		}
+
+		/**
+		 * Set row state for a free WP.org plugin (active / inactive / missing).
+		 *
+		 * @version 7.0.0
+		 * @param array<string, mixed> $row         Base row config.
+		 * @param string               $slug        Sanitized addon slug.
+		 * @param string               $plugin_file Plugin basename path.
+		 * @return array<string, mixed>
+		 */
+		private function loginpress_apply_free_plugin_row_state( array $row, $slug, $plugin_file ) {
+			if ( is_plugin_active( $plugin_file ) ) {
+				$row['rowState']   = 'active';
+				$row['nextAction'] = 'deactivate';
+				$row['nonce']      = wp_create_nonce( 'uninstall_' . $slug );
+				return $row;
+			}
+
+			if ( array_key_exists( $plugin_file, $this->plugins_list ) ) {
+				$row['rowState']   = 'installed_inactive';
+				$row['nextAction'] = 'activate';
+				$row['nonce']      = wp_create_nonce( 'install-plugin_' . $slug );
+				return $row;
+			}
+
+			$row['rowState']   = 'missing';
+			$row['nextAction'] = 'install';
+			$row['nonce']      = wp_create_nonce( 'install-plugin_' . $slug );
+			$row['installUrl'] = $this->loginpress_build_addon_install_url( $slug, (int) $row['wordpressId'] );
+			return $row;
+		}
+
+		/**
+		 * Set row state for a Pro-bundled (paid) addon.
+		 *
+		 * @version 7.0.0
+		 * @param array<string, mixed> $row   Base row config.
+		 * @param array<string, mixed> $addon Addon option entry.
+		 * @param string               $slug  Sanitized addon slug.
+		 * @return array<string, mixed>
+		 */
+		private function loginpress_apply_pro_paid_row_state( array $row, array $addon, $slug ) {
+			if ( true === $addon['is_active'] ) {
+				$row['rowState']   = 'active';
+				$row['nextAction'] = 'deactivate';
+				$row['nonce']      = wp_create_nonce( 'uninstall_' . $slug );
+				return $row;
+			}
+
+			$row['rowState']   = 'installed_inactive';
+			$row['nextAction'] = 'activate';
+			$row['nonce']      = wp_create_nonce( 'install-plugin_' . $slug );
+			return $row;
+		}
+
+		/**
+		 * Render Pro addon cards wrapper (activated and inactive license share the same cards).
+		 *
+		 * @version 7.0.0
+		 * @param array<int, string> $excluded_slugs Addon slugs to skip.
+		 * @return void
+		 */
+		private function loginpress_render_pro_addon_cards( array $excluded_slugs ) {
+			echo '<div class="addon_cards_wraper">';
+
+			// handle the case where the addons array is not set. since 6.3.0.
+			if ( ! empty( $this->addons_array ) && is_array( $this->addons_array ) ) {
+				foreach ( $this->addons_array as $addon ) {
+					if ( ! is_array( $addon ) || empty( $addon['slug'] ) ) {
+						continue;
+					}
+					if ( in_array( $addon['slug'], $excluded_slugs, true ) ) {
+						continue;
+					}
+					$this->addon_card( $addon );
+				}
+			}
+
+			echo '</div>';
+		}
+
+		/**
+		 * Render Lite addon cards wrapper (preserves free-path skip semantics).
+		 *
+		 * @version 7.0.0
+		 * @param array<int, string> $excluded_slugs Addon slugs to skip.
+		 * @return void
+		 */
+		private function loginpress_render_lite_addon_cards( array $excluded_slugs ) {
+			echo '<div class="addon_cards_wraper">';
+
+			if ( isset( $this->addons_array ) && is_array( $this->addons_array ) && ! empty( $this->addons_array ) ) {
+				foreach ( $this->addons_array as $addon ) {
+					if ( is_array( $addon ) && ! empty( $addon['slug'] ) && in_array( $addon['slug'], $excluded_slugs, true ) ) {
+						continue;
+					}
+					$this->addon_card_free( $addon );
+				}
+			}
+
+			echo '</div>';
+		}
 	}
 }

@@ -1,6 +1,7 @@
 /**
  * Style Sheet for Customizer Previewer.
  * @since 1.0.23
+ * @version 7.0.0
  */
 .login form .forgetmenot {
 	float: none;
@@ -22,6 +23,11 @@
 .login form,
 #nav {
 	position: relative;
+}.login:has(.login-container) form{
+	position: static;
+}
+.login form .loginpress-input-partial[data-title="Customize Form"]{
+	right: 200px;
 }
 
 body:hover .customize-partial-edit-shortcut button {
@@ -113,7 +119,7 @@ body:hover .customize-partial-edit-shortcut button {
 	text-align: center;
 	-webkit-box-shadow: 0 0 9px 0 rgba(0, 0, 0, 0.20);
 	box-shadow: 0 0 9px 0 rgba(0, 0, 0, 0.20);
-	margin-left: 5px;
+	margin-left: 4px;
 	font-weight: 400;
 	visibility: hidden;
 }
@@ -141,6 +147,25 @@ body:hover .customize-partial-edit-shortcut button {
 .loginpress-partial:hover:after {
 	opacity: 1;
 	visibility: visible;
+}
+
+body.login.default17 .loginpress-button-partial[data-title="Customize Button"]:after {
+	left: auto;
+	margin-left: 0;
+	margin-right: 4px;
+	right: 100%;
+}
+
+body.login.default17 .loginpress-button-partial[data-title="Customize Button"]:before {
+	border-color: transparent transparent transparent rgba(51, 56, 61, 0.9);
+	border-width: 5px 0 5px 5px;
+	left: auto;
+	margin-left: 0;
+	right: 100%;
+}
+
+#login {
+	overflow: visible;
 }
 
 #loginform {

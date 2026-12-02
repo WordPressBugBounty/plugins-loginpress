@@ -71,14 +71,15 @@ if ( ! trait_exists( 'LoginPress_Customizer_Sections' ) ) {
 				)
 			);
 
-			$loginpress_default_theme = true === $this->loginpress_preset && ( empty( $this->loginpress_key ) && empty( $this->loginpress_setting ) ) ? 'minimalist' : 'default1';
+			$loginpress_default_theme = loginpress_get_customize_preset();
 
 			$wp_customize->add_setting(
 				'customize_presets_settings',
 				array(
-					'default'    => $loginpress_default_theme,
-					'type'       => 'option',
-					'capability' => 'manage_options',
+					'default'           => $loginpress_default_theme,
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'sanitize_callback' => 'loginpress_sanitize_select',
 				)
 			);
 
@@ -160,9 +161,9 @@ if ( ! trait_exists( 'LoginPress_Customizer_Sections' ) ) {
 		/**
 		 * Setup logo section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.2.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_logo_section( $wp_customize ) {
@@ -181,6 +182,19 @@ if ( ! trait_exists( 'LoginPress_Customizer_Sections' ) ) {
 				)
 			);
 
+			$this->setup_logo_display_and_images( $wp_customize );
+			$this->setup_logo_size_controls( $wp_customize );
+			$this->setup_logo_meta_fields( $wp_customize );
+		}
+
+		/**
+		 * Logo disable toggle, logo image, and favicon controls.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_logo_display_and_images( $wp_customize ) {
 			/**
 			* Enable / Disable Logo Image with LoginPress_Radio_Control.
 			*
@@ -258,6 +272,17 @@ if ( ! trait_exists( 'LoginPress_Customizer_Sections' ) ) {
 					)
 				)
 			);
+		}
+
+		/**
+		 * Desktop and mobile logo size range controls.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_logo_size_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			/**
 			 * Change CSS Properties Input fields with LoginPress_Range_Control.
@@ -266,9 +291,53 @@ if ( ! trait_exists( 'LoginPress_Customizer_Sections' ) ) {
 			 * @version 6.2.0
 			 */
 
-			$this->loginpress_range_setting( $wp_customize, $loginpress_logo_range_control, $loginpress_logo_range_default, $loginpress_logo_range_label, $loginpress_logo_range_attrs, $loginpress_logo_range_unit, 'customize_logo_section', 0, 10 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_logo_range_control, $loginpress_logo_range_default, $loginpress_logo_range_label, $loginpress_logo_range_attrs, $loginpress_logo_range_unit, 'customize_logo_section', 1, 15 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_logo_range_control, $loginpress_logo_range_default, $loginpress_logo_range_label, $loginpress_logo_range_attrs, $loginpress_logo_range_unit, 'customize_logo_section', 2, 20 );
+			$logo_range_config = array(
+				'attrs' => $loginpress_logo_range_attrs,
+				'unit'  => $loginpress_logo_range_unit,
+			);
+
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_logo_range_control,
+				$loginpress_logo_range_default,
+				$loginpress_logo_range_label,
+				array_merge(
+					$logo_range_config,
+					array(
+						'section'  => 'customize_logo_section',
+						'index'    => 0,
+						'priority' => 10,
+					)
+				)
+			);
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_logo_range_control,
+				$loginpress_logo_range_default,
+				$loginpress_logo_range_label,
+				array_merge(
+					$logo_range_config,
+					array(
+						'section'  => 'customize_logo_section',
+						'index'    => 1,
+						'priority' => 15,
+					)
+				)
+			);
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_logo_range_control,
+				$loginpress_logo_range_default,
+				$loginpress_logo_range_label,
+				array_merge(
+					$logo_range_config,
+					array(
+						'section'  => 'customize_logo_section',
+						'index'    => 2,
+						'priority' => 20,
+					)
+				)
+			);
 
 			$loginpress_mobile_logo_desc = __( 'Screens up to 767px wide. Set to 0 to use the same value as desktop.', 'loginpress' );
 
@@ -331,6 +400,17 @@ if ( ! trait_exists( 'LoginPress_Customizer_Sections' ) ) {
 					)
 				)
 			);
+		}
+
+		/**
+		 * Logo URL, title, and login page title meta fields.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_logo_meta_fields( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			/**
 			 * Login Page meta and form logo options.

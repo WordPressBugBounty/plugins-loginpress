@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName.InvalidClassFileName
 /**
  * LoginPress Settings Trait
  *
@@ -94,6 +94,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 		 * Code for add loginpress icon in admin bar.
 		 *
 		 * @since 1.0.9
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function loginpress_setting_menu() {
@@ -112,7 +113,10 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 			function loginpressicon() {
 				echo "<style>
 
-				#adminmenu li#toplevel_page_loginpress-settings>a>div.wp-menu-image:before{
+				#adminmenu li#toplevel_page_loginpress-dashboard > a > div.wp-menu-image:before,
+				#adminmenu li#toplevel_page_loginpress-dashboard:hover > a > div.wp-menu-image:before,
+				#adminmenu li#toplevel_page_loginpress-dashboard.wp-has-current-submenu > a > div.wp-menu-image:before,
+				#adminmenu li#toplevel_page_loginpress-dashboard.current > a > div.wp-menu-image:before {
 					content: '';
 					background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOSAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE2LjA5MzkgMTQuMzc2MkwxNy44ODM4IDEyLjYyNDFMMTYuOTY4MyAxMy41MjAzTDE2LjA5MzkgMTQuMzc2MloiIGZpbGw9IiNBQUFBQUEiLz4KPHBhdGggZD0iTTExLjA5MjUgOS4zODc3SDIuODU1NTJWMTMuNTE5OEgxMS4wOTI1TDE0LjIwNTkgMTEuNDQ3NUwxMS4wOTI1IDkuMzg3N1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0wIDguMDUwNzVWMTEuMDQ2NEMwLjAwMDg0NTMyNyAxMS43MDIzIDAuMjY3MzkzIDEyLjMzMTEgMC43NDExODQgMTIuNzk0OEMxLjIxNDk3IDEzLjI1ODYgMS44NTczMyAxMy41MTk1IDIuNTI3MzcgMTMuNTIwM0g0LjIyMTQxVjguMDUwNzVIMFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMS40NzU5IDEzLjA1MjJMOS40MTMwNiAxNS4wNzE0TDEyLjQwNSAxOEwxNi4zNTM1IDE0LjEzNUwxNS4yMTk0IDEzLjI1MjNMMTEuNDc1OSAxMy4wNTIyWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTQuMjIxNDEgMEgwVjkuMzg3NzVINC4yMjE0MVYwWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTEzLjQ0NiAxMS4xMjMyTDEwLjk5ODEgMTMuNTIwM0wxNS44ODY3IDEzLjU0NzVMMTMuNDQ2IDExLjEyMzJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTYuMzM5OCA4Ljc3MzA4TDEyLjQwNSA0LjkyMTQ5TDkuNDEzMDYgNy44MzY3N0wxMS4yMDI5IDkuNTg4NzlMMTUuMjE5IDkuNjgyNkwxNi4zMzk4IDguNzczMDhaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTUuMjE5NSA5LjM4NzdIMTAuOTk4MUwxMy4xMDE5IDExLjQ2MDVMMTUuMjE5NSA5LjM4NzdaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTQuOTA1NSAxMy4yMjZMMTYuMDkyIDE0LjM3NjNMMTcuMjI2MSAxMy4yNzk2TDE0LjkwNTUgMTMuMjI2WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE3LjIxNDMgOS42Mjg5OEwxNi4wOTQzIDguNTMyMjlMMTQuOTE5MiA5LjY4MjU5TDE3LjIxNDMgOS42Mjg5OFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNy44ODM3IDEwLjI4MzhMMTYuOTY4MyA5LjM4NzdIMTUuMjE5NUwxMy4xMDE5IDExLjQ2MDVMMTUuMjE5NSAxMy41MzMySDE2Ljk2ODNMMTcuODgzNyAxMi42MzcxQzE4LjA0MyAxMi40ODM0IDE4LjE2OTQgMTIuMzAwMiAxOC4yNTU3IDEyLjA5ODJDMTguMzQyIDExLjg5NjIgMTguMzg2NCAxMS42Nzk0IDE4LjM4NjQgMTEuNDYwNUMxOC4zODY0IDExLjI0MTUgMTguMzQyIDExLjAyNDggMTguMjU1NyAxMC44MjI4QzE4LjE2OTQgMTAuNjIwOCAxOC4wNDMgMTAuNDM3NiAxNy44ODM3IDEwLjI4MzhaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K');
 					width: 18px;
@@ -122,17 +126,12 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 					background-repeat: no-repeat;
 					display: inline-block;
 					vertical-align: middle;
+					opacity: 1 !important;
 				}
-				#adminmenu li#toplevel_page_loginpress-settings>a:not(:hover)>div.wp-menu-image:before{
-					opacity: 0.6;
-				}
-				#adminmenu li#toplevel_page_loginpress-settings:hover>a>div.wp-menu-image:before,
-				#adminmenu li#toplevel_page_loginpress-settings>a:is(:hover, .wp-has-current-submenu)>div.wp-menu-image:before{
-					opacity: 1;
-				}
-				#adminmenu li#toplevel_page_loginpress-settings:is(:hover):not(.wp-has-current-submenu)>a>div.wp-menu-image:before{
-					opacity: 1;
-					background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOSAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE2LjA5MzggMTQuMzc2M0wxNy44ODM2IDEyLjYyNDNMMTYuOTY4MiAxMy41MjA0TDE2LjA5MzggMTQuMzc2M1oiIGZpbGw9IiM3MkFFRTYiLz4KPHBhdGggZD0iTTExLjA5MjUgOS4zODc3SDIuODU1NTJWMTMuNTE5OEgxMS4wOTI1TDE0LjIwNTkgMTEuNDQ3NUwxMS4wOTI1IDkuMzg3N1oiIGZpbGw9IiM3MkFFRTYiLz4KPHBhdGggZD0iTTAgOC4wNTA3NVYxMS4wNDY0QzAuMDAwODQ1MzI3IDExLjcwMjMgMC4yNjczOTMgMTIuMzMxMSAwLjc0MTE4NCAxMi43OTQ4QzEuMjE0OTcgMTMuMjU4NiAxLjg1NzMzIDEzLjUxOTUgMi41MjczNyAxMy41MjAzSDQuMjIxNDFWOC4wNTA3NUgwWiIgZmlsbD0iIzcyQUVFNiIvPgo8cGF0aCBkPSJNMTEuNDc1OSAxMy4wNTIyTDkuNDEzMDYgMTUuMDcxNEwxMi40MDUgMThMMTYuMzUzNSAxNC4xMzVMMTUuMjE5NCAxMy4yNTIzTDExLjQ3NTkgMTMuMDUyMloiIGZpbGw9IiM3MkFFRTYiLz4KPHBhdGggZD0iTTQuMjIxNDEgMEgwVjkuMzg3NzVINC4yMjE0MVYwWiIgZmlsbD0iIzcyQUVFNiIvPgo8cGF0aCBkPSJNMTMuNDQ2IDExLjEyMzJMMTAuOTk4MSAxMy41MjAzTDE1Ljg4NjcgMTMuNTQ3NUwxMy40NDYgMTEuMTIzMloiIGZpbGw9IiM3MkFFRTYiLz4KPHBhdGggZD0iTTE2LjMzOTggOC43NzMwOEwxMi40MDUgNC45MjE0OUw5LjQxMzA2IDcuODM2NzdMMTEuMjAyOSA5LjU4ODc5TDE1LjIxOSA5LjY4MjZMMTYuMzM5OCA4Ljc3MzA4WiIgZmlsbD0iIzcyQUVFNiIvPgo8cGF0aCBkPSJNMTUuMjE5NSA5LjM4NzdIMTAuOTk4MUwxMy4xMDE5IDExLjQ2MDVMMTUuMjE5NSA5LjM4NzdaIiBmaWxsPSIjNzJBRUU2Ii8+CjxwYXRoIGQ9Ik0xNC45MDU1IDEzLjIyNkwxNi4wOTIgMTQuMzc2M0wxNy4yMjYxIDEzLjI3OTZMMTQuOTA1NSAxMy4yMjZaIiBmaWxsPSIjNzJBRUU2Ii8+CjxwYXRoIGQ9Ik0xNy4yMTQzIDkuNjI4OThMMTYuMDk0MyA4LjUzMjI5TDE0LjkxOTIgOS42ODI1OUwxNy4yMTQzIDkuNjI4OThaIiBmaWxsPSIjNzJBRUU2Ii8+CjxwYXRoIGQ9Ik0xNy44ODM3IDEwLjI4MzhMMTYuOTY4MyA5LjM4NzdIMTUuMjE5NUwxMy4xMDE5IDExLjQ2MDVMMTUuMjE5NSAxMy41MzMySDE2Ljk2ODNMMTcuODgzNyAxMi42MzcxQzE4LjA0MyAxMi40ODM0IDE4LjE2OTQgMTIuMzAwMiAxOC4yNTU3IDEyLjA5ODJDMTguMzQyIDExLjg5NjIgMTguMzg2NCAxMS42Nzk0IDE4LjM4NjQgMTEuNDYwNUMxOC4zODY0IDExLjI0MTUgMTguMzQyIDExLjAyNDggMTguMjU1NyAxMC44MjI4QzE4LjE2OTQgMTAuNjIwOCAxOC4wNDMgMTAuNDM3NiAxNy44ODM3IDEwLjI4MzhaIiBmaWxsPSIjNzJBRUU2Ii8+Cjwvc3ZnPgo=')
+				#adminmenu li#toplevel_page_loginpress-dashboard:hover > a,
+				#adminmenu li#toplevel_page_loginpress-dashboard.opensub > a,
+				#adminmenu li#toplevel_page_loginpress-dashboard > a.wp-has-current-submenu {
+					color: #fff !important;
 				}
 				</style>";
 				$styles = '
@@ -145,6 +144,40 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 						background-color: #008a20 !important;
 						color: #fff !important;
 					}
+					/* Same tag as the settings tabs (css/style.css), which is not loaded on every admin page; inline instead of absolute. */
+					#toplevel_page_loginpress-dashboard .wp-submenu .loginpress-new-tag {
+						position: relative;
+						top: auto;
+						right: auto;
+						display: inline-block;
+						margin-inline-start: 4px;
+						padding: 3px 4px;
+						border-radius: 2px;
+						background: #E33B3B;
+						color: #fff;
+						font-size: 10px;
+						font-weight: 600;
+						line-height: 9px;
+						text-align: center;
+						vertical-align: middle;
+						overflow: hidden;
+					}
+					#toplevel_page_loginpress-dashboard .wp-submenu .loginpress-new-tag::before {
+						content: "";
+						position: absolute;
+						top: 0;
+						left: -100%;
+						width: 100%;
+						height: 100%;
+						background: linear-gradient(120deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+						transform: skewX(-25deg);
+						animation: shine-effect 1.5s infinite;
+					}
+					@keyframes shine-effect {
+						0% { left: -100%; }
+						50% { left: 50%; }
+						100% { left: 100%; }
+					}
 				';
 
 				printf( '<style>%s</style>', $styles ); // phpcs:ignore
@@ -152,18 +185,27 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 				global $submenu;
 
 				// Bail if a plugin menu is not registered.
-				if ( ! isset( $submenu['loginpress-settings'] ) ) {
+				if ( ! isset( $submenu['loginpress-dashboard'] ) ) {
 					return;
 				}
 
-				$upgrade_link_position = key(
-					array_filter(
-						$submenu['loginpress-settings'],
-						static function ( $item ) {
-							return strpos( urldecode( $item[2] ), 'loginpress.pro' ) !== false;
-						}
-					)
-				);
+				// Both Integrations and Upgrade link to loginpress.pro: tag Integrations (new tab via
+				// outside-plugin-admin.js) and keep the first other loginpress.pro item as Upgrade.
+				$upgrade_link_position = null;
+				foreach ( $submenu['loginpress-dashboard'] as $key => $item ) {
+					if ( ! isset( $item[2] ) || strpos( urldecode( $item[2] ), 'loginpress.pro' ) === false ) {
+						continue;
+					}
+
+					if ( strpos( urldecode( $item[2] ), 'loginpress.pro/integrations' ) !== false ) {
+						$submenu['loginpress-dashboard'][ $key ][4] = ( isset( $item[4] ) ? $item[4] . ' ' : '' ) . 'loginpress-sidebar-integrations'; // phpcs:ignore
+						continue;
+					}
+
+					if ( null === $upgrade_link_position ) {
+						$upgrade_link_position = $key;
+					}
+				}
 
 				// Bail if "Upgrade to Pro" menu item is not registered.
 				if ( null === $upgrade_link_position ) {
@@ -171,10 +213,10 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 				}
 
 				// Add the PRO badge to the menu item.
-				if ( isset( $submenu['loginpress-settings'][ $upgrade_link_position ][4] ) ) {
-					$submenu['loginpress-settings'][ $upgrade_link_position ][4] .= ' loginpress-sidebar-upgrade-pro'; // phpcs:ignore
+				if ( isset( $submenu['loginpress-dashboard'][ $upgrade_link_position ][4] ) ) {
+					$submenu['loginpress-dashboard'][ $upgrade_link_position ][4] .= ' loginpress-sidebar-upgrade-pro'; // phpcs:ignore
 				} else {
-					$submenu['loginpress-settings'][ $upgrade_link_position ][] = 'loginpress-sidebar-upgrade-pro'; // phpcs:ignore
+					$submenu['loginpress-dashboard'][ $upgrade_link_position ][] = 'loginpress-sidebar-upgrade-pro'; // phpcs:ignore
 				}
 
 				$current_screen      = get_current_screen();
@@ -183,10 +225,10 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 				$upgrade_utm_content = empty( $_GET['tab'] ) ? $upgrade_utm_content : $upgrade_utm_content . ': ' . sanitize_key( $_GET['tab'] ); // phpcs:ignore
 
 				// Parse the existing URL and manually add utm_content to maintain parameter order.
-				$existing_url = $submenu['loginpress-settings'][ $upgrade_link_position ][2];
+				$existing_url = $submenu['loginpress-dashboard'][ $upgrade_link_position ][2];
 
 				// Simply append utm_content with & since the URL already has query parameters from loginpress_admin_upgrade_link.
-				$submenu['loginpress-settings'][ $upgrade_link_position ][2] = esc_url( // phpcs:ignore
+				$submenu['loginpress-dashboard'][ $upgrade_link_position ][2] = esc_url( // phpcs:ignore
 					$existing_url . '&utm_content=' . rawurlencode( $upgrade_utm_content )
 				);
 			}
@@ -196,15 +238,25 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 				__( 'LoginPress', 'loginpress' ),
 				'LoginPress',
 				'manage_options',
-				'loginpress-settings',
-				array( $this, 'plugin_page' ),
+				'loginpress-dashboard',
+				array( 'LoginPress_Dashboard', 'loginpress_overview_dashboard' ),
 				'',
 				50
 			);
 
+			// Create Submenu for LoginPress > Dashboard Page.
+			add_submenu_page(
+				'loginpress-dashboard',
+				__( 'Dashboard', 'loginpress' ),
+				__( 'Dashboard', 'loginpress' ),
+				'manage_options',
+				'loginpress-dashboard',
+				array( 'LoginPress_Dashboard', 'loginpress_overview_dashboard' )
+			);
+
 			// Create Submenu for LoginPress > Settings Page.
 			add_submenu_page(
-				'loginpress-settings',
+				'loginpress-dashboard',
 				__( 'Settings', 'loginpress' ),
 				__( 'Settings', 'loginpress' ),
 				'manage_options',
@@ -212,9 +264,25 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 				array( $this, 'plugin_page' )
 			);
 
+			/**
+			 * Show the Integrations link (loginpress.pro, new tab) below Settings.
+			 *
+			 * @since 7.0.0
+			 * @param bool $show Whether to show the Integrations menu item.
+			 */
+			if ( apply_filters( 'loginpress_show_integrations_menu', true ) ) {
+				add_submenu_page(
+					'loginpress-dashboard',
+					__( 'Integrations', 'loginpress' ),
+					esc_html__( 'Integrations', 'loginpress' ) . '<sup class="loginpress-new-tag">' . esc_html__( 'New', 'loginpress' ) . '</sup>',
+					'manage_options',
+					loginpress_integrations_menu_link()
+				);
+			}
+
 			// Create Submenu for LoginPress > Customizer Page.
 			add_submenu_page(
-				'loginpress-settings',
+				'loginpress-dashboard',
 				__( 'Customizer', 'loginpress' ),
 				__( 'Customizer', 'loginpress' ),
 				'manage_options',
@@ -224,7 +292,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 
 			// Create Submenu for LoginPress > Help Page.
 			add_submenu_page(
-				'loginpress-settings',
+				'loginpress-dashboard',
 				__( 'Help', 'loginpress' ),
 				__( 'Help', 'loginpress' ),
 				'manage_options',
@@ -234,7 +302,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 
 			// Create Submenu for LoginPress > Import / Export Page.
 			add_submenu_page(
-				'loginpress-settings',
+				'loginpress-dashboard',
 				__( 'Import/Export LoginPress Settings', 'loginpress' ),
 				__( 'Import / Export', 'loginpress' ),
 				'manage_options',
@@ -244,7 +312,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 
 			// Create Submenu for LoginPress > Add-Ons Page.
 			add_submenu_page(
-				'loginpress-settings',
+				'loginpress-dashboard',
 				__( 'Add-Ons', 'loginpress' ),
 				__( 'Add-Ons', 'loginpress' ),
 				'manage_options',
@@ -254,7 +322,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 			// Add Upgrade to Pro menu item only if not Pro version.
 			if ( ! loginpress_is_pro() ) {
 				add_submenu_page(
-					'loginpress-settings',
+					'loginpress-dashboard',
 					__( 'Upgrade to Pro', 'loginpress' ),
 					__( 'Upgrade to Pro', 'loginpress' ),
 					'manage_options',
@@ -267,7 +335,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 		 * Render the settings section for LoginPress.
 		 *
 		 * @since 1.0.0
-		 * @version 3.0.0
+		 * @version 7.0.0
 		 * @return array<string, mixed> The settings sections array.
 		 */
 		public function get_settings_sections() {
@@ -306,41 +374,63 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 			 */
 			if ( ! has_action( 'loginpress_pro_add_template' ) ) {
 
-				include LOGINPRESS_DIR_PATH . 'classes/class-loginpress-promotion-tabs.php';
+				include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-promotion-tabs.php';
 			}
 
-			$sections = apply_filters( 'loginpress_settings_tab', $loginpress_general_tab );
-
-			return $sections;
+			return apply_filters( 'loginpress_settings_tab', $loginpress_general_tab );
 		}
 
 		/**
 		 * Returns all the settings fields
 		 *
 		 * @since 1.0.9
-		 * @version 6.2.3
+		 * @version 7.0.0
 		 * @return array<string, mixed> Settings fields array.
 		 */
 		public function get_settings_fields() {
 
-			$apply_strength_options = array(
-				'register' => __( 'Register Form', 'loginpress' ),
-				'reset'    => __( 'Password Reset Form', 'loginpress' ),
-			);
+			$free_fields = $this->get_free_settings_fields();
 
-			if ( class_exists( 'woocommerce' ) ) {
-
-				$woo_strength_options   = array(
-					'wc_forms' => __( 'WooCommerce Reset Form', 'loginpress' ),
-				);
-				$apply_strength_options = array_merge( $apply_strength_options, $woo_strength_options );
+			/**
+			 * Add option to remove language switcher option
+			 *
+			 * @since 1.5.11
+			 */
+			if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_available_languages() ) ) {
+				$free_fields = $this->loginpress_language_switcher( $free_fields );
 			}
+
+			/**
+			 * Add WooCommerce lostpassword_url field.
+			 *
+			 * @since 1.1.7
+			 */
+			if ( class_exists( 'WooCommerce' ) ) {
+				$free_fields = $this->loginpress_woocommerce_lostpasword_url( $free_fields );
+			}
+
+			// Add loginpress_uninstall field in version 1.1.9.
+			$free_fields     = $this->loginpress_uninstallation_tool( $free_fields );
+			$settings_fields = apply_filters( 'loginpress_pro_settings', $free_fields );
+			$settings_fields = array( 'loginpress_setting' => $settings_fields );
+			return apply_filters( 'loginpress_settings_fields', $settings_fields );
+		}
+
+		/**
+		 * Build free (Lite) settings fields.
+		 *
+		 * @since 7.0.0
+		 * @return array<array<string, mixed>> Free settings fields.
+		 */
+		private function get_free_settings_fields() {
+			$apply_strength_options = $this->get_password_strength_form_options();
+
 			/**
 			 * Array of free fields.
 			 *
 			 * @var array<array<string, mixed>> $free_fields array of free fields.
 			 */
-			$free_fields = array(
+			return array(
 				array(
 					'name'       => 'enable_password_reset',
 					'label'      => __( 'Force Password Reset', 'loginpress' ),
@@ -377,7 +467,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 					'max'               => loginpress_session_expiration_max(),
 					'step'              => '1',
 					'type'              => 'number',
-					'default'           => 'Title',
+					'default'           => 0,
 					'sanitize_callback' => 'absint',
 				),
 				array(
@@ -423,9 +513,10 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 					'label'   => __( 'Password Strength Options', 'loginpress' ),
 					'type'    => 'multicheck',
 					'options' => array(
-						'lower_upper_char_must' => __( '[a-z | A-Z] At least one lower & upper case character.', 'loginpress' ),
-						'special_char_must'     => __( '[ @,#,$,% etc ] At least one special character.', 'loginpress' ),
-						'integer_no_must'       => __( '[0-9] At least one integer number.', 'loginpress' ),
+						'lower_upper_char_must'   => __( '[a-z | A-Z] At least one lower & upper case character.', 'loginpress' ),
+						'special_char_must'       => __( '[ @,#,$,% etc ] At least one special character.', 'loginpress' ),
+						'integer_no_must'         => __( '[0-9] At least one integer number.', 'loginpress' ),
+						'extra_special_char_must' => __( '[ -_ []{}<>~`+=,.;:/?| ] At least one extra special character.', 'loginpress' ),
 					),
 				),
 				array(
@@ -439,6 +530,15 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 					'label'   => __( 'Enable Password Strength on', 'loginpress' ),
 					'type'    => 'multicheck',
 					'options' => $apply_strength_options,
+				),
+				array(
+					'name'  => 'register_with_email_only',
+					'label' => __( 'Register with only Email', 'loginpress' ),
+					'desc'  => __(
+						'Only an email address, no username field. Username is set to the email.',
+						'loginpress'
+					),
+					'type'  => 'checkbox',
 				),
 				array(
 					'name'    => 'login_order',
@@ -474,32 +574,28 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 					'type'  => 'checkbox',
 				),
 			);
+		}
 
-			/**
-			 * Add option to remove language switcher option
-			 *
-			 * @since 1.5.11
-			 */
-			if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_available_languages() ) ) {
-				$free_fields = $this->loginpress_language_switcher( $free_fields );
+		/**
+		 * Password strength form options, including WooCommerce when present.
+		 *
+		 * @since 7.0.0
+		 * @return array<string, string> Strength form options.
+		 */
+		private function get_password_strength_form_options() {
+			$apply_strength_options = array(
+				'register' => __( 'Register Form', 'loginpress' ),
+				'reset'    => __( 'Password Reset Form', 'loginpress' ),
+			);
+
+			if ( class_exists( 'woocommerce' ) ) {
+				$woo_strength_options   = array(
+					'wc_forms' => __( 'WooCommerce Reset Form', 'loginpress' ),
+				);
+				$apply_strength_options = array_merge( $apply_strength_options, $woo_strength_options );
 			}
 
-			/**
-			 * Add WooCommerce lostpassword_url field.
-			 *
-			 * @since 1.1.7
-			 */
-			if ( class_exists( 'WooCommerce' ) ) {
-				$free_fields = $this->loginpress_woocommerce_lostpasword_url( $free_fields );
-			}
-
-			// Add loginpress_uninstall field in version 1.1.9.
-			$free_fields     = $this->loginpress_uninstallation_tool( $free_fields );
-			$settings_fields = apply_filters( 'loginpress_pro_settings', $free_fields );
-			$settings_fields = array( 'loginpress_setting' => $settings_fields );
-			$tab             = apply_filters( 'loginpress_settings_fields', $settings_fields );
-
-			return $tab;
+			return $apply_strength_options;
 		}
 
 
@@ -507,6 +603,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 		 * Get all roles for force reset password after six months in settings section
 		 *
 		 * @since 3.0.0
+		 * @version 7.0.0
 		 * @return array<string, string> Array of user roles.
 		 */
 		public function get_all_roles() {
@@ -514,7 +611,7 @@ if ( ! trait_exists( 'LoginPress_Settings_Trait' ) ) {
 			global $wp_roles;
 			$loginpress_force_reset_roles = array();
 
-			foreach ( $wp_roles->roles as $role => $val ) {
+			foreach ( $wp_roles->roles as $val ) {
 
 				$loginpress_force_reset_roles[ $val['name'] ] = sanitize_text_field( $val['name'] );
 			}

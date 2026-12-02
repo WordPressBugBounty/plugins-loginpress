@@ -12,14 +12,14 @@
 		return;
 	}
 
-	var api = wp.customize, OldPreview;
+	let api = wp.customize, OldPreview;
 
 	// Custom Customizer Preview class (attached to the Customize API)
 	api.myCustomizerPreview = {
 		// Init
 		init: function () {
 
-			var $body     = $( 'body' ),
+			let $body     = $( 'body' ),
 				$body_bg  = $( '#login h1' ),
 				$form     = $( '#login form' ),
 				$button   = $( '#login .submit' ),
@@ -101,7 +101,7 @@
 				'.loginpress-partial.customize-partial-edit-shortcut',
 				function (e) {
 
-					var $el     = $( this ),
+					let $el     = $( this ),
 					$event      = $el.children().data( 'customizer-event' ),
 					$title      = ' .accordion-section-title',
 					$title_btn  = ' .accordion-section-title button',
@@ -152,18 +152,18 @@
 			/**
 			 * Add spans to labels
 			 */
-			$( window ).on(
+			$( globalThis ).on(
 				'load',
 				function () {
 					$( 'label' ).each(
 						function () {
 							// console.log($(this).html());
-							var headerClone = $( this ).clone();
+							let headerClone = $( this ).clone();
 							$( headerClone ).find( 'br' ).remove();
 							$( headerClone ).find( 'input' ).remove();
-							var currentText = $( headerClone ).html().replace( /(\r\n|\n|\r|\t)/gm, "" );
+							let currentText = $( headerClone ).html().replace( /(\r\n|\n|\r|\t)/gm, "" );
 
-							var newHtml = $( this ).html().replace( currentText, "<span>" + currentText + "</span>" );
+							let newHtml = $( this ).html().replace( currentText, "<span>" + currentText + "</span>" );
 							$( this ).html( newHtml );
 						}
 					);
@@ -176,16 +176,16 @@
 			);
 
 			/* remove border around all input elements */
-			if (navigator.userAgent.toLowerCase().indexOf( "chrome" ) >= 0) {
-				$( window ).on(
+			if (navigator.userAgent.toLowerCase().includes( "chrome" )) {
+				$( globalThis ).on(
 					'load',
 					function () {
 						$( 'input:-webkit-autofill' ).each(
 							function () {
 								// console.log($(this).length);
-								var text  = $( this ).val();
-								var sText = text.substring( text.length - 1, text.length );
-								var id    = $( this ).attr( 'id' );
+								let text  = $( this ).val();
+								let sText = text.substring( text.length - 1, text.length );
+								let id    = $( this ).attr( 'id' );
 								$( this ).after( this.outerHTML ).remove();
 								$( 'input[id=' + id + ']' ).val( text.slice( 0, -1 ) );
 								setTimeout(
@@ -225,4 +225,4 @@
 			api.myCustomizerPreview.init();
 		}
 	);
-})( window.wp, jQuery );
+})( globalThis.wp, jQuery );

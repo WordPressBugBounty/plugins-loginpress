@@ -1,0 +1,72 @@
+{
+    "translation-revision-date": "2026-11-26 08:52+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/welcome.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr-FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Upgrade to Pro": [
+                "Passer \u00e0 Pro"
+            ],
+            "LoginPress customizer walkthrough": [
+                "Guide de personnalisation de LoginPress"
+            ],
+            "Play customizer walkthrough video": [
+                "Regarder la vid\u00e9o de guide de personnalisation"
+            ],
+            "Customizer walkthrough preview": [
+                "Aper\u00e7u du guide de personnalisation"
+            ],
+            "Build your first branded login page": [
+                "Cr\u00e9ez votre premi\u00e8re page de connexion de marque"
+            ],
+            "Start from a pre-designed template, drop in your logo and background, pick a Google Font, and preview it live (no code, no CSS).": [
+                "Commencez \u00e0 partir d'un mod\u00e8le pr\u00e9d\u00e9fini, ajoutez votre logo et votre arri\u00e8re-plan, choisissez une police Google et visualisez-la en direct (pas de code, pas de CSS)."
+            ],
+            "Customize": [
+                "Personnaliser"
+            ],
+            "Guided setup": [
+                "Configuration guid\u00e9e"
+            ],
+            "Could not save your welcome progress. Please try again or use the link below.": [
+                "Impossible de sauvegarder vos progr\u00e8s de bienvenue. Veuillez r\u00e9essayer ou utiliser le lien ci-dessous."
+            ],
+            "Hello": [
+                "Bonjour"
+            ],
+            "Let's make your login page": [
+                "Cr\u00e9ons votre page de connexion"
+            ],
+            "Yours": [
+                "La v\u00f4tre"
+            ],
+            "Stop bots and brute-force attacks:": [
+                "Arr\u00eatez les bots et les attaques par force brute :"
+            ],
+            "Captchas, IP Intelligence & more with Pro.": [
+                "Captchas, Intelligence IP & plus avec Pro."
+            ],
+            "Continue to Settings without saving": [
+                "Continuer vers les param\u00e8tres sans sauvegarder"
+            ],
+            "Please wait\u2026": [
+                "Veuillez patienter\u2026"
+            ],
+            "Go to Settings": [
+                "Aller aux param\u00e8tres"
+            ],
+            "Keep me posted on new features and updates.": [
+                "Tenez-moi inform\u00e9 des nouvelles fonctionnalit\u00e9s et des mises \u00e0 jour."
+            ],
+            "No Spam, I promise.": [
+                "Pas de spam, je promets."
+            ]
+        }
+    }
+}

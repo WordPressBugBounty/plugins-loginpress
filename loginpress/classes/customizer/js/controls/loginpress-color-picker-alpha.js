@@ -14,40 +14,38 @@
 	api.AlphaColorControl = api.Control.extend(
 		/** @lends wp.customize.AlphaColorControl.prototype */        {
 			ready: function () {
-				var control = this,
-				isHueSlider = ( this.params.mode === 'hue' ),
+				let isHueSlider = ( this.params.mode === 'hue' ),
 				picker      = this.container.find( '.color-picker-customize' ),
-				inited      = false,
-				color       = picker.val().replace( /\s+/g, '' );
-				picker.val( control.setting() ).wpColorPicker(
+				color       = picker.val().replaceAll( /\s+/g, '' );
+				picker.val( this.setting() ).wpColorPicker(
 					{
-						change: function ( event, ui ) {
-							var current = ( isHueSlider ? ui.color.h() : picker.iris( 'color' ) );
+						change: ( event, ui ) => {
+							let current = ( isHueSlider ? ui.color.h() : picker.iris( 'color' ) );
 							// It is only updated if they are different values.
-							if ( color !== current.replace( /\s+/g, '' ) ) {
-								control.setting.set( current );
+							if ( color !== current.replaceAll( /\s+/g, '' ) ) {
+								this.setting.set( current );
 							}
 						},
-						clear: function ( event ) {
+						clear: ( event ) => {
 							// Set setting because not change if empty.
-							if ( ! control.setting.get() ) {
-								control.setting.set( ' ' );
+							if ( ! this.setting.get() ) {
+								this.setting.set( ' ' );
 							}
-							control.setting.set( '' );
+							this.setting.set( '' );
 						}
 					}
 				);
 
 				if ( picker.hasClass( 'wp-color-picker' ) ) {
 					// Collapse color picker when hitting Esc instead of collapsing the current section.
-					control.container.on(
+					this.container.on(
 						'keydown',
-						function ( event ) {
+						( event ) => {
 							if ( 27 === event.which ) { // Esc.
-								var pickerContainer = control.container.find( '.wp-picker-container' );
+								let pickerContainer = this.container.find( '.wp-picker-container' );
 								if ( pickerContainer.hasClass( 'wp-picker-active' ) ) {
 									picker.wpColorPicker( 'close' );
-									control.container.find( '.wp-color-result' ).focus();
+									this.container.find( '.wp-color-result' ).focus();
 									event.stopPropagation(); // Prevent section from being collapsed.
 								}
 							}

@@ -14,7 +14,7 @@
 .customize-control-loginpress-range .loginpress-range-reset::after {
 	content: "\f531";
 	cursor: pointer;
-	font: 100 20px/1 dashicons;
+	font: 100 20px/1 dashicons, sans-serif;
 	left: 0;
 	position: relative;
 	top: 2px;
@@ -66,39 +66,69 @@
 .loginpress-range-slider_range:active::-moz-range-thumb {
 	background: #0085ba;
 }
-.customize-control-loginpress-range:is(
+/* "New" badge: also covers the color picker controls added in 7.0.0. */
+.customize-control:is(
     #customize-control-loginpress_customization-customize_logo_width_mobile,
     #customize-control-loginpress_customization-customize_logo_height_mobile,
-    #customize-control-loginpress_customization-customize_form_width_mobile
+    #customize-control-loginpress_customization-customize_form_width_mobile,
+    #customize-control-loginpress_customization-body_text_color,
+    #customize-control-loginpress_customization-message_text_color,
+    #customize-control-loginpress_customization-error_background_color,
+    #customize-control-loginpress_customization-error_text_color,
+    #customize-control-loginpress_customization-error_border_color,
+    #customize-control-loginpress_customization-message_border_color,
+    #customize-control-loginpress_customization-warning_border_color,
+    #customize-control-loginpress_customization-warning_background_color,
+    #customize-control-loginpress_customization-warning_text_color
 ) .customize-control-title {
     position: relative;
 	max-width: fit-content;
 	overflow: hidden;
 }
-.customize-control-loginpress-range:is(#customize-control-loginpress_customization-customize_logo_width_mobile, #customize-control-loginpress_customization-customize_logo_height_mobile, #customize-control-loginpress_customization-customize_form_width_mobile) .customize-control-title:after {
+.customize-control:is(
+    #customize-control-loginpress_customization-customize_logo_width_mobile,
+    #customize-control-loginpress_customization-customize_logo_height_mobile,
+    #customize-control-loginpress_customization-customize_form_width_mobile,
+    #customize-control-loginpress_customization-body_text_color,
+    #customize-control-loginpress_customization-message_text_color,
+    #customize-control-loginpress_customization-error_background_color,
+    #customize-control-loginpress_customization-error_text_color,
+    #customize-control-loginpress_customization-error_border_color,
+    #customize-control-loginpress_customization-message_border_color,
+    #customize-control-loginpress_customization-warning_border_color,
+    #customize-control-loginpress_customization-warning_background_color,
+    #customize-control-loginpress_customization-warning_text_color
+) .customize-control-title:after {
 	background: #E33B3B;
 	border-radius: 2px;
 	display: inline-block;
 	font-size: 10px;
 	font-weight: 600;
-	text-align: left;
 	text-align: center;
 	color: #fff;
 	line-height: 1;
 	padding: 4px;
 	overflow: hidden;
 	content: 'New';
-	display: inline-block;
 	vertical-align: middle;
     position: relative;
     top: -2px;
     margin-left: 5px;
 }
 
-.customize-control-loginpress-range:is(
+.customize-control:is(
     #customize-control-loginpress_customization-customize_logo_width_mobile,
     #customize-control-loginpress_customization-customize_logo_height_mobile,
-    #customize-control-loginpress_customization-customize_form_width_mobile
+    #customize-control-loginpress_customization-customize_form_width_mobile,
+    #customize-control-loginpress_customization-body_text_color,
+    #customize-control-loginpress_customization-message_text_color,
+    #customize-control-loginpress_customization-error_background_color,
+    #customize-control-loginpress_customization-error_text_color,
+    #customize-control-loginpress_customization-error_border_color,
+    #customize-control-loginpress_customization-message_border_color,
+    #customize-control-loginpress_customization-warning_border_color,
+    #customize-control-loginpress_customization-warning_background_color,
+    #customize-control-loginpress_customization-warning_text_color
 ) .customize-control-title:before {
     content: "";
     position: absolute;

@@ -1,13 +1,112 @@
 (function ($) {
 	'use strict';
-$(window).on('load resize', function() {
-		$('.toplevel_page_loginpress-settings #wpcontent').css('--container-offset', 0+'px');
-		$('.toplevel_page_loginpress-settings #wpcontent').css('--container-height', 0+'px');
-		setTimeout(function() {
-			if($('.toplevel_page_loginpress-settings #wpcontent .loginpress-main-wrapper').length > 0 && $('.toplevel_page_loginpress-settings #wpcontent').length > 0) {
-				$('.toplevel_page_loginpress-settings #wpcontent').css('--container-offset', $('.toplevel_page_loginpress-settings #wpcontent .loginpress-main-wrapper').offset().top+'px');
+
+	/**
+	 * True when the event target lives inside the React add-ons root (skip legacy jQuery handlers).
+	 *
+	 * @param {Event} e Click event.
+	 * @return {boolean}
+	 */
+	function loginpress_addons_event_from_react_root( e ) {
+		return !!( e?.target?.closest?.( '#loginpress-addons-root' ) );
+	}
+
+	/**
+	 * Hide a jQuery element after a delay.
+	 *
+	 * @param {jQuery} $el Element to hide.
+	 * @param {number} delay Delay in ms.
+	 * @return {void}
+	 */
+	function loginpress_hide_after( $el, delay ) {
+		setTimeout(
+			function () {
+				$el.hide();
+			},
+			delay
+		);
+	}
+
+	/**
+	 * Show a temporary wrong-state message on an add-on card.
+	 *
+	 * @param {jQuery} addonWrapper Add-on card wrapper.
+	 * @return {void}
+	 */
+	function loginpress_show_addon_error( addonWrapper ) {
+		addonWrapper.find( '.loginpress-uninstalling' ).hide();
+		addonWrapper.find( '.loginpress-uninstall' ).hide();
+		addonWrapper.find( '.loginpress-addon-enable' ).hide();
+		addonWrapper.find( '.loginpress-wrong' ).show();
+		loginpress_hide_after( addonWrapper.find( '.loginpress-wrong' ), 2000 );
+	}
+
+	/**
+	 * Download a text blob via msSaveBlob or an anchor click.
+	 *
+	 * @param {string} content File contents.
+	 * @param {string} filename Download filename.
+	 * @param {string} mime Mime type / data URI prefix.
+	 * @return {void}
+	 */
+	function loginpress_download_text_file( content, filename, mime ) {
+		if ( globalThis.navigator.msSaveOrOpenBlob ) {
+			globalThis.navigator.msSaveBlob( new Blob( [ content ] ), filename );
+			return;
+		}
+		$(
+			'<a />',
+			{
+				download: filename,
+				href: mime + encodeURIComponent( content ),
 			}
-			$('.toplevel_page_loginpress-settings #wpcontent').css('--container-height', $('.toplevel_page_loginpress-settings #wpcontent').height()+'px');
+		).appendTo( 'body' )
+		.click(
+			function () {
+				$( this ).remove();
+			}
+		)[0].click();
+	}
+
+	/**
+	 * Append an import error notice to the import status text.
+	 *
+	 * @param {number} index Index from jQuery.html callback.
+	 * @param {string} currentContent Current HTML.
+	 * @return {string}
+	 */
+	function loginpress_append_import_image_error( index, currentContent ) {
+		return currentContent + ' <span style="color: red;">Images could not be imported.</span>';
+	}
+
+	/**
+	 * Fade out a status text element after a delay.
+	 *
+	 * @param {string} selector jQuery selector.
+	 * @param {number} delay Delay in ms.
+	 * @param {Function} [after] Optional callback after fade starts.
+	 * @return {void}
+	 */
+	function loginpress_fade_out_after( selector, delay, after ) {
+		setTimeout(
+			function () {
+				$( selector ).fadeOut();
+				if ( typeof after === 'function' ) {
+					after();
+				}
+			},
+			delay
+		);
+	}
+
+$(globalThis).on('load resize', function() {
+		$('.toplevel_page_loginpress-dashboard #wpcontent, .loginpress_page_loginpress-settings #wpcontent').css('--container-offset', 0+'px');
+		$('.toplevel_page_loginpress-dashboard #wpcontent, .loginpress_page_loginpress-settings #wpcontent').css('--container-height', 0+'px');
+		setTimeout(function() {
+			if($('.toplevel_page_loginpress-dashboard #wpcontent .loginpress-main-wrapper, .loginpress_page_loginpress-settings #wpcontent .loginpress-main-wrapper').length > 0) {
+				$('.toplevel_page_loginpress-dashboard #wpcontent, .loginpress_page_loginpress-settings #wpcontent').css('--container-offset', $('.toplevel_page_loginpress-dashboard #wpcontent .loginpress-main-wrapper, .loginpress_page_loginpress-settings #wpcontent .loginpress-main-wrapper').offset().top+'px');
+			}
+			$('.toplevel_page_loginpress-dashboard #wpcontent, .loginpress_page_loginpress-settings #wpcontent').css('--container-height', $('.toplevel_page_loginpress-dashboard #wpcontent, .loginpress_page_loginpress-settings #wpcontent').height()+'px');
 		}, 50);
 	});
 	$(
@@ -23,13 +122,17 @@ $(window).on('load resize', function() {
 				'.loginpress-install-pro-addon',
 				function (e) {
 
+					if ( loginpress_addons_event_from_react_root( e ) ) {
+						return;
+					}
+
 					e.preventDefault();
 					e.stopPropagation();
-					var addonBtn     = $( this );
-					var addonWrapper = $( this ).closest( '.loginpress-extension' );
-					var nonce        = addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val();
-					var pluginSlug   = addonWrapper.find( 'input[name="loginpress_pro_addon_slug"]' ).val();
-					var pluginID     = addonWrapper.find( 'input[name="loginpress_pro_addon_id"]' ).val();
+					let addonBtn     = $( this );
+					let addonWrapper = $( this ).closest( '.loginpress-extension' );
+					let nonce        = addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val();
+					let pluginSlug   = addonWrapper.find( 'input[name="loginpress_pro_addon_slug"]' ).val();
+					let pluginID     = addonWrapper.find( 'input[name="loginpress_pro_addon_id"]' ).val();
 
 					$.ajax(
 						{
@@ -49,17 +152,7 @@ $(window).on('load resize', function() {
 							activateAddon( pluginSlug, nonce, addonWrapper, addonBtn );
 						},
 						error  : function () {
-							// console.log(res);
-								addonWrapper.find( '.loginpress-uninstalling' ).hide();
-								addonWrapper.find( '.loginpress-uninstall' ).hide();
-								addonWrapper.find( '.loginpress-addon-enable' ).hide();
-								addonWrapper.find( '.loginpress-wrong' ).show();
-								setTimeout(
-									function () {
-										addonWrapper.find( '.loginpress-wrong' ).hide();
-									},
-									2000
-								);
+								loginpress_show_addon_error( addonWrapper );
 							}
 						}
 					);
@@ -77,12 +170,16 @@ $(window).on('load resize', function() {
 				'.loginpress-uninstall-pro-addon',
 				function (e) {
 
+					if ( loginpress_addons_event_from_react_root( e ) ) {
+						return;
+					}
+
 					e.preventDefault();
 					e.stopPropagation();
-					var addonBtn     = $( this );
-					var addonWrapper = $( this ).closest( '.loginpress-extension' );
-					var nonce        = addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val();
-					var pluginSlug   = addonWrapper.find( 'input[name="loginpress_pro_addon_slug"]' ).val();
+					let addonBtn     = $( this );
+					let addonWrapper = $( this ).closest( '.loginpress-extension' );
+					let nonce        = addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val();
+					let pluginSlug   = addonWrapper.find( 'input[name="loginpress_pro_addon_slug"]' ).val();
 
 					$.ajax(
 						{
@@ -97,31 +194,17 @@ $(window).on('load resize', function() {
 								addonWrapper.find( '.loginpress-uninstalling' ).show();
 							},
 							success: function (res) {
-								var newNonce = res;
+								let newNonce = res;
 
 								addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val( newNonce );
 								addonWrapper.find( '.loginpress-uninstalling' ).hide();
 								addonWrapper.find( '.loginpress-uninstall' ).show();
 								addonBtn.addClass( 'button button-primary' ).removeClass( 'loginpress-install-pro-addon' ).html( 'Activate' );
 					addonBtn.removeClass( 'loginpress-uninstall-pro-addon' ).addClass( 'loginpress-active-pro-addon' );
-								setTimeout(
-									function () {
-										addonWrapper.find( '.loginpress-uninstall' ).hide();
-									},
-									3000
-								);
+								loginpress_hide_after( addonWrapper.find( '.loginpress-uninstall' ), 3000 );
 						},
 						error: function () {
-							// console.log(res);
-								addonWrapper.find( '.loginpress-uninstalling' ).hide();
-								addonWrapper.find( '.loginpress-uninstall' ).hide();
-								addonWrapper.find( '.loginpress-wrong' ).show();
-								setTimeout(
-									function () {
-										addonWrapper.find( '.loginpress-wrong' ).hide();
-									},
-									2000
-								);
+								loginpress_show_addon_error( addonWrapper );
 							}
 						}
 					);
@@ -139,12 +222,16 @@ $(window).on('load resize', function() {
 				'.loginpress-active-pro-addon',
 				function (e) {
 
+					if ( loginpress_addons_event_from_react_root( e ) ) {
+						return;
+					}
+
 					e.preventDefault();
 					e.stopPropagation();
-					var addonBtn     = $( this );
-					var addonWrapper = $( this ).closest( '.loginpress-extension' );
-					var nonce        = addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val();
-					var pluginSlug   = addonWrapper.find( 'input[name="loginpress_pro_addon_slug"]' ).val();
+					let addonBtn     = $( this );
+					let addonWrapper = $( this ).closest( '.loginpress-extension' );
+					let nonce        = addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val();
+					let pluginSlug   = addonWrapper.find( 'input[name="loginpress_pro_addon_slug"]' ).val();
 
 					activateAddon( pluginSlug, nonce, addonWrapper, addonBtn );
 
@@ -175,7 +262,7 @@ $(window).on('load resize', function() {
 							addonWrapper.find( '.loginpress-addon-enable' ).show();
 						},
 						success: function (res) {
-							var newNonce = res;
+							let newNonce = res;
 
 							addonWrapper.find( '.loginpress-addon-enable' ).hide();
 							addonWrapper.find( '.loginpress-install' ).show();
@@ -183,24 +270,10 @@ $(window).on('load resize', function() {
 					addonBtn.removeClass( 'loginpress-active-pro-addon' ).addClass( 'loginpress-uninstall-pro-addon' );
 							addonWrapper.find( 'input[name="loginpress_pro_addon_nonce"]' ).val( newNonce );
 
-							setTimeout(
-								function () {
-										addonWrapper.find( '.loginpress-install' ).hide();
-								},
-								3000
-							);
+							loginpress_hide_after( addonWrapper.find( '.loginpress-install' ), 3000 );
 					},
 					error  : function () {
-						// console.log('Ajax Not Working');
-							addonWrapper.find( '.loginpress-uninstalling' ).hide();
-							addonWrapper.find( '.loginpress-uninstall' ).hide();
-							addonWrapper.find( '.loginpress-wrong' ).show();
-							setTimeout(
-								function () {
-										addonWrapper.find( '.loginpress-wrong' ).hide();
-								},
-								2000
-							);
+							loginpress_show_addon_error( addonWrapper );
 						}
 					}
 				);
@@ -212,7 +285,7 @@ $(window).on('load resize', function() {
 				'click',
 				function (e) {
 					e.preventDefault();
-					var target = $( this ).data( 'video-id' );
+					let target = $( this ).data( 'video-id' );
 					$( '#' + target ).fadeIn();
 				}
 			);
@@ -225,13 +298,13 @@ $(window).on('load resize', function() {
 		);
 
 			// Code for Video Popup
-			var videoBtn = document.querySelectorAll( '.video a' );
-			for (var i = 0; i < videoBtn.length; i++) {
-				videoBtn[i].addEventListener(
+			let videoBtn = document.querySelectorAll( '.video a' );
+			for ( let btn of videoBtn ) {
+				btn.addEventListener(
 					'click',
 					function (e) {
 						e.preventDefault();
-						var getLink = this.getAttribute( 'href' );
+						let getLink = this.getAttribute( 'href' );
 						document.querySelector( '#loginpress-video' ).setAttribute( 'src', getLink.replace( 'watch?v=', 'embed/' ) + '?autoplay=1' );
 						document.querySelector( 'html' ).classList.add( 'loginpress-video-play' );
 					}
@@ -257,31 +330,21 @@ $(window).on('load resize', function() {
 				);
 			}
 
-			// $("#wpb-loginpress_setting\\[enable_recaptcha_promo\\]").on('click', function() {
-			//
-			// var promotion = $('#wpb-loginpress_setting\\[enable_recaptcha_promo\\]');
-			// if ( promotion.is(":checked") ) {
-			// $('tr.recaptcha-promo-img').show();
-			// } else {
-			// $('tr.recaptcha-promo-img').hide();
-			// }
-			// }); // on click promo checkbox.
-
 			// Remove Disabled attribute from Import Button.
 			$( '#loginPressImport' ).on(
 				'change',
 				function (event) {
 
 					event.preventDefault();
-					var loginpressFileImp = $( '#loginPressImport' ).val();
+					let loginpressFileImp = $( '#loginPressImport' ).val();
 					$( this ).prev( 'span' ).html( loginpressFileImp.split( '\\' ).pop() );
-					var loginpressFileExt = loginpressFileImp.substr(
+					let loginpressFileExt = loginpressFileImp.substr(
 						loginpressFileImp.lastIndexOf( '.' ) + 1
 					);
 
 					$( '.loginpress-import' ).attr( "disabled", "disabled" );
 
-					if ( 'json' == loginpressFileExt && loginpressFileImp.split( /(\\|\/)/g ).pop().substring( 0, 10 ) === 'loginpress' ) {
+					if ( 'json' === loginpressFileExt && loginpressFileImp.split( /[\\/]/g ).pop().substring( 0, 10 ) === 'loginpress' ) {
 						$( ".import_setting .wrong-import" ).html( "" );
 						$( '.loginpress-import' ).removeAttr( "disabled" );
 					} else {
@@ -290,11 +353,11 @@ $(window).on('load resize', function() {
 				}
 			);
 
-			$( "#wpb-loginpress_setting\\[enable_privacy_policy\\]" ).on(
+			$( String.raw`#wpb-loginpress_setting\[enable_privacy_policy\]` ).on(
 				'click',
 				function () {
 
-					var privacy_editor = $( '#wpb-loginpress_setting\\[enable_privacy_policy\\]' );
+					let privacy_editor = $( String.raw`#wpb-loginpress_setting\[enable_privacy_policy\]` );
 					if (privacy_editor.is( ":checked" )) {
 							$( 'tr.privacy_policy' ).show();
 					} else {
@@ -310,7 +373,7 @@ $(window).on('load resize', function() {
 			 */
 			function loginPressForceChangePasswordSettings() {
 
-				if ( $( '#wpb-loginpress_setting\\[enable_password_reset\\]' ).is( ":checked" ) ) {
+				if ( $( String.raw`#wpb-loginpress_setting\[enable_password_reset\]` ).is( ":checked" ) ) {
 					$( 'tr.roles_for_password_reset' ).show();
 					$( 'tr.loginpress_password_reset_time_limit' ).show();
 
@@ -319,7 +382,7 @@ $(window).on('load resize', function() {
 					$( 'tr.loginpress_password_reset_time_limit' ).hide();
 				}
 			}
-			$( "#wpb-loginpress_setting\\[enable_password_reset\\]" ).on(
+			$( String.raw`#wpb-loginpress_setting\[enable_password_reset\]` ).on(
 				'click',
 				function () {
 					loginPressForceChangePasswordSettings();
@@ -332,7 +395,7 @@ $(window).on('load resize', function() {
 		 * @since 4.0.0
 		 */
 		function LoginpressPasswordStrengthSettings() {
-			if ( $( '#wpb-loginpress_setting\\[enable_pass_strength\\]' ).is( ":checked" ) ) {
+			if ( $( String.raw`#wpb-loginpress_setting\[enable_pass_strength\]` ).is( ":checked" ) ) {
 				$( 'tr.minimum_pass_char' ).show();
 				$( 'tr.pass_strength' ).show();
 				$( 'tr.password_strength_meter' ).show();
@@ -346,41 +409,24 @@ $(window).on('load resize', function() {
 		}
 
 		/**
-		 * This function is used to show/hide the password strength settings section and
-		 * all of its sub fields based on the enable registration password field setting.
+		 * Show and hide password strength settings and sub-fields.
 		 *
 		 * @since 4.0.0
+		 * @version 7.0.0
 		 */
 		function LoginpressEnablePasswordStregth() {
+			$( 'tr.enable_pass_strength' ).show();
 
-			if ( $( '#wpb-loginpress_setting\\[enable_reg_pass_field\\]' ).is( ":checked" ) ) {
-				$( 'tr.enable_pass_strength' ).show();
-
-				$( "#wpb-loginpress_setting\\[enable_pass_strength\\]" ).on(
-					'click',
-					function () {
-						LoginpressPasswordStrengthSettings();
-					}
-				);
-				LoginpressPasswordStrengthSettings();
-
-			} else {
-				$( 'tr.enable_pass_strength' ).hide();
-				$( 'tr.minimum_pass_char' ).hide();
-				$( 'tr.pass_strength' ).hide();
-				$( 'tr.password_strength_meter' ).hide();
-				$( 'tr.enable_pass_strength_forms' ).hide();
-			}
-
-		}
-			$( "#wpb-loginpress_setting\\[enable_reg_pass_field\\]" ).on(
-				'click',
+			$( String.raw`#wpb-loginpress_setting\[enable_pass_strength\]` ).off( 'click.loginpressPassStrength' ).on(
+				'click.loginpressPassStrength',
 				function () {
-					LoginpressEnablePasswordStregth();
+					LoginpressPasswordStrengthSettings();
 				}
 			);
+			LoginpressPasswordStrengthSettings();
+		}
 
-			$( window ).on(
+			$( globalThis ).on(
 				'load',
 				function () {
 
@@ -388,12 +434,12 @@ $(window).on('load resize', function() {
 
 					$( '<tr class="recaptcha-promo-img"><th class="recaptcha-promo" colspan="2"><img src="' + loginpress_script.plugin_url + '/loginpress/img/promo/recaptcha_promo.png"><a class="recaptcha-promo-link" href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=recaptcha-settings&amp;utm_campaign=pro-upgrade" target="_blank"><span>Unlock Premium Feature</span></a></th></tr>' ).insertAfter( $( ".enable_recaptcha_promo" ).closest( 'tr' ) );
 
-					var promotion = $( '#wpb-loginpress_setting\\[enable_recaptcha_promo\\]' );
+					let promotion = $( String.raw`#wpb-loginpress_setting\[enable_recaptcha_promo\]` );
 					if (promotion.is( ":checked" )) {
 							$( 'tr.recaptcha-promo-img' ).show();
 					}
 
-					var privacy_editor = $( '#wpb-loginpress_setting\\[enable_privacy_policy\\]' );
+					let privacy_editor = $( String.raw`#wpb-loginpress_setting\[enable_privacy_policy\]` );
 					if (privacy_editor.is( ":checked" )) {
 						$( 'tr.privacy_policy' ).show();
 					}
@@ -403,6 +449,42 @@ $(window).on('load resize', function() {
 
 				}
 			); // Window on load.
+
+			$( '.loginpress-log-copy' ).on(
+				'click',
+				function ( event ) {
+					event.preventDefault();
+
+					let $textarea = $( '#loginpress-sysinfo-log' );
+					if ( ! $textarea.length ) {
+						return;
+					}
+
+					let logText = $textarea.val();
+
+					let showCopied = function () {
+						$( '.log-copy-text' ).show().delay( 3000 ).fadeOut();
+					};
+
+					let fallbackCopy = function () {
+						$textarea.trigger( 'focus' ).trigger( 'select' );
+						try {
+							// Deprecated API kept as fallback when Clipboard API is unavailable (e.g. HTTP).
+							document.execCommand( 'copy' ); // NOSONAR
+							showCopied();
+						} catch ( err ) {
+							// Clipboard fallback unavailable in this environment.
+						}
+					};
+
+					if ( navigator.clipboard?.writeText ) {
+						navigator.clipboard.writeText( logText ).then( showCopied ).catch( fallbackCopy );
+						return;
+					}
+
+					fallbackCopy();
+				}
+			);
 
 			$( '.loginpress-log-file' ).on(
 				'click',
@@ -428,43 +510,22 @@ $(window).on('load resize', function() {
 								$( ".log-file-text" ).show();
 
 								// Generate timestamp for filename
-								var now = new Date();
-								var year = now.getFullYear();
-								var month = String(now.getMonth() + 1).padStart(2, '0');
-								var day = String(now.getDate()).padStart(2, '0');
-								var hours = String(now.getHours()).padStart(2, '0');
-								var minutes = String(now.getMinutes()).padStart(2, '0');
-								var seconds = String(now.getSeconds()).padStart(2, '0');
-								var timestamp = year + '-' + month + '-' + day + '_' + hours + '-' + minutes + '-' + seconds;
-								var filename = 'loginpress-log-' + timestamp + '.txt';
+								let now = new Date();
+								let year = now.getFullYear();
+								let month = String(now.getMonth() + 1).padStart(2, '0');
+								let day = String(now.getDate()).padStart(2, '0');
+								let hours = String(now.getHours()).padStart(2, '0');
+								let minutes = String(now.getMinutes()).padStart(2, '0');
+								let seconds = String(now.getSeconds()).padStart(2, '0');
+								let timestamp = year + '-' + month + '-' + day + '_' + hours + '-' + minutes + '-' + seconds;
+								let filename = 'loginpress-log-' + timestamp + '.txt';
 
-								if ( ! window.navigator.msSaveOrOpenBlob) { // If msSaveOrOpenBlob() is supported, then so is msSaveBlob().
-									$(
-										"<a />",
-										{
-											"download": filename,
-											"href": "data:text/plain;charset=utf-8," +
-											encodeURIComponent( response ),
-										}
-									).appendTo( "body" )
-									.click(
-										function () {
-											$( this ).remove()
-										}
-									)[0].click()
-								} else {
-									var blobObject = new Blob( [response] );
-									window.navigator.msSaveBlob(
-										blobObject,
-										filename
-									);
-								}
-								setTimeout(
-									function () {
-										$( ".log-file-text" ).fadeOut()
-									},
-									3000
+								loginpress_download_text_file(
+									response,
+									filename,
+									'data:text/plain;charset=utf-8,'
 								);
+								loginpress_fade_out_after( '.log-file-text', 3000 );
 							}
 						}
 					);
@@ -478,12 +539,12 @@ $(window).on('load resize', function() {
 
 					event.preventDefault();
 
-					var dateObj      = new Date();
-					var month        = dateObj.getUTCMonth() + 1; // months from 1-12
-					var day          = dateObj.getUTCDate();
-					var year         = dateObj.getUTCFullYear();
-					var newdate      = year + "-" + month + "-" + day;
-					var export_nonce = $( '.loginpress_export_nonce' ).val();
+					let dateObj      = new Date();
+					let month        = dateObj.getUTCMonth() + 1; // months from 1-12
+					let day          = dateObj.getUTCDate();
+					let year         = dateObj.getUTCFullYear();
+					let newdate      = year + "-" + month + "-" + day;
+					let export_nonce = $( '.loginpress_export_nonce' ).val();
 
 					$.ajax(
 						{
@@ -502,31 +563,12 @@ $(window).on('load resize', function() {
 								$( ".export_setting .export-sniper" ).hide();
 								$( ".export_setting .export-text" ).show();
 
-								if ( ! window.navigator.msSaveOrOpenBlob ) { // If msSaveOrOpenBlob() is supported, then so is msSaveBlob().
-									$(
-										"<a />",
-										{
-											"download": "loginpress-export-" + newdate +
-											".json",
-											"href": "data:application/json;charset=utf-8," +
-											encodeURIComponent( response ),
-										}
-									).appendTo( "body" )
-									.click(
-										function () {
-											$( this ).remove()
-										}
-									)[0].click()
-								} else {
-									var blobObject = new Blob( [response] );
-									window.navigator.msSaveBlob( blobObject, "loginpress-export-" + newdate + ".json" );
-								}
-								setTimeout(
-									function () {
-										$( ".export_setting .export-text" ).fadeOut()
-									},
-									3000
+								loginpress_download_text_file(
+									response,
+									'loginpress-export-' + newdate + '.json',
+									'data:application/json;charset=utf-8,'
 								);
+								loginpress_fade_out_after( '.export_setting .export-text', 3000 );
 							}
 						}
 					);
@@ -539,10 +581,10 @@ $(window).on('load resize', function() {
 
 					event.preventDefault();
 
-					var file         = $( '#loginPressImport' );
-					var import_nonce = $( '.loginpress_import_nonce' ).val();
-					var fileObj      = new FormData();
-					var content      = file[0].files[0];
+					let file         = $( '#loginPressImport' );
+					let import_nonce = $( '.loginpress_import_nonce' ).val();
+					let fileObj      = new FormData();
+					let content      = file[0].files[0];
 
 					fileObj.append( 'file', content );
 					fileObj.append( 'name', content['name'] );
@@ -563,35 +605,23 @@ $(window).on('load resize', function() {
 								$( '.loginpress-import' ).attr( "disabled", "disabled" );
 							},
 							success: function (response) {
-								// console.log(response);
 								$( ".import_setting .import-sniper" ).hide();
-								// $(".import_setting .import-text").fadeIn();
-								if ('error' == response) {
+								if ('error' === response) {
 									$( ".import_setting .wrong-import" ).html(
 										"JSON File is not Valid."
 									);
 								} else {
-									if (response == '') {
+									if (response === '') {
 										$( ".import_setting .import-text" ).show();
 									} else if (response.data.status === 'error') {
-										// Add an error message in red to the .import-text element
 										$( ".import_setting .import-text" )
-										.html(
-											function (index, currentContent) {
-												return currentContent + ' <span style="color: red;">Images could not be imported.</span>';
-											}
-										)
+										.html( loginpress_append_import_image_error )
 										.show();
 									}
 
-									setTimeout(
-										function () {
-											$( ".import_setting .import-text" ).fadeOut();
-											// $(".import_setting .wrong-import").html("");
-											file.val( '' );
-										},
-										3000
-									);
+									loginpress_fade_out_after( '.import_setting .import-text', 3000, function () {
+										file.val( '' );
+									} );
 								}
 
 							}
@@ -603,16 +633,19 @@ $(window).on('load resize', function() {
 	);
 	$( document ).ready(
 		function () {
-			
+
 			// run the select code for all selects
 			if ($( '[name="loginpress_captcha_settings[captchas_type]"]' ).length > 0) {
-					const urlParams   = new URLSearchParams( window.location.search );
+					const urlParams   = new URLSearchParams( globalThis.location.search );
 					const captchaType = urlParams.get( 'captcha_type' );
 				if (captchaType) {
 					$( '[name="loginpress_captcha_settings[captchas_type]"]' ).val( captchaType );
 				}
 			}
-			generate_select( 'select:not(.gfield_select)' );
+			// Only transform selects on LoginPress Settings (admin-custom.js also loads on Help/Users).
+			if ( document.body.classList.contains( 'loginpress_page_loginpress-settings' ) ) {
+				generate_select( 'select:not(.gfield_select)' );
+			}
 			$( ".tabs-toggle" ).on(
 				"click",
 				function () {
@@ -622,15 +655,15 @@ $(window).on('load resize', function() {
 			$( ".settings-tabs-list" ).on(
 				"click",
 				function () {
-					if (window.matchMedia( '(max-width: 767px)' ).matches === true) {
+					if (globalThis.matchMedia( '(max-width: 767px)' ).matches === true) {
 							$( this ).closest( ".loginpress-tabs-wrapper" ).slideUp();
 							$( ".tabs-toggle" ).removeClass( "active" );
 					}
 				}
 			);
-			$( '.loginpress-notification-close' ).on(
+			$( document ).on(
 				'click',
-				function () {
+				'.loginpress-notification-close', function () {
 
 					$( this ).closest( '.loginpress-notification-bar' ).hide();
 					// Send AJAX request to mark it as dismissed
@@ -647,22 +680,111 @@ $(window).on('load resize', function() {
 			$( '.loginpress-notification-bar' ).addClass( 'loginpress-notification-loaded' );
 		}
 	)
-	$( window ).on(
+	$( globalThis ).on(
 		'load scroll',
 		function () {
-			if ($( window ).scrollTop() > 10) {
+			if ($( globalThis ).scrollTop() > 10) {
 				$( '.loginpress-notification-bar' ).addClass( 'loginpress-notification-scrolled' );
 			} else {
 				$( '.loginpress-notification-bar' ).removeClass( 'loginpress-notification-scrolled' );
 			}
 		}
 	);
+
+	/**
+	 * Position a styled select list above or below the trigger based on viewport space.
+	 *
+	 * @param {jQuery} $styledSelect Styled select trigger.
+	 * @param {jQuery} $list Options list.
+	 * @return {void}
+	 */
+	function loginpress_position_select_list( $styledSelect, $list ) {
+		const maxHeight = 300;
+		const wasVisible = $list.is( ':visible' );
+
+		$list.removeClass( 'is-dropup' );
+
+		if ( ! wasVisible ) {
+			$list.css( { display: 'block', visibility: 'hidden' } );
+		}
+
+		const listHeight = Math.min( $list[0].scrollHeight, maxHeight );
+		const triggerRect = $styledSelect[0].getBoundingClientRect();
+		const spaceBelow = window.innerHeight - triggerRect.bottom - 8;
+		const spaceAbove = triggerRect.top - 8;
+
+		if ( spaceBelow < listHeight && spaceAbove > spaceBelow ) {
+			$list.addClass( 'is-dropup' );
+		}
+
+		if ( ! wasVisible ) {
+			$list.css( { display: 'none', visibility: '' } );
+		}
+	}
+
+	/**
+	 * Close any open styled select menus.
+	 *
+	 * @return {void}
+	 */
+	function loginpress_close_styled_selects() {
+		$( 'div.styledSelect.active' ).each(
+			function () {
+				$( this ).removeClass( 'active' ).next( 'ul.options' ).slideUp();
+			}
+		);
+	}
+
+	/**
+	 * Wire click handlers for one styled select instance.
+	 *
+	 * @param {jQuery} $this Original select.
+	 * @param {jQuery} $styledSelect Styled select trigger.
+	 * @param {jQuery} $list Options list.
+	 * @param {jQuery} $listItems Option items.
+	 * @return {void}
+	 */
+	function loginpress_bind_styled_select( $this, $styledSelect, $list, $listItems ) {
+		$styledSelect.click(
+			function (e) {
+				e.stopPropagation();
+				if ( $( this ).hasClass( 'active' ) ) {
+					loginpress_close_styled_selects();
+				} else {
+					loginpress_close_styled_selects();
+					$( this ).toggleClass( 'active' );
+					loginpress_position_select_list( $( this ), $( this ).next( 'ul.options' ) );
+					$( this ).next( 'ul.options' ).stop( true ).slideToggle();
+				}
+			}
+		);
+
+		$listItems.click(
+			function (e) {
+				e.stopPropagation();
+				$styledSelect.empty().append( $( '<span class="text-ellipses valueAdded"></span>' ).text( $( this ).text() ) ).removeClass( 'active' );
+				let value = $( this ).attr( 'rel' ).toString();
+				$( $this ).val( value );
+				$( $this ).trigger( 'change' );
+				$( 'ul.options' ).slideUp();
+				$( this ).addClass( 'active' ).siblings().removeClass( 'active' );
+			}
+		);
+
+		$( document ).click(
+			function () {
+				$styledSelect.removeClass( 'active' );
+				$list.slideUp();
+			}
+		);
+	}
+
 	function generate_select(selector) {
 		$( selector ).each(
 			function () {
 
 				// Cache the number of options
-				var $this       = $( this ),
+				let $this       = $( this ),
 				activeValue     = $this.val(),
 				classselect     = $this.attr( "class" ),
 				numberOfOptions = $( this ).children( "option" ).length;
@@ -677,25 +799,19 @@ $(window).on('load resize', function() {
 				$this.after( '<div class="styledSelect"></div>' );
 
 				// Cache the styled div
-				var $styledSelect = $this.next( "div.styledSelect" );
+				let $styledSelect = $this.next( "div.styledSelect" );
 
-				var getHTML = $this.children( 'option[value="' + $this.val() + '"]' ).text();
+				let getHTML = $this.children( 'option[value="' + $this.val() + '"]' ).text();
 
-				// if ($this.children('option[value="' + $this.val() + '"]').length > 1) {
-				// var getHTML = $this
-				// .children("option")
-				// .eq(0)
-				// .text();
-				// }
 				// Show the first select option in the styled div
 				$styledSelect.html( '<span class="text-ellipses">' + getHTML + '</span>' );
 
 				// Insert an unordered list after the styled div and also cache the list
-				var $list = $( "<ul />", { class: "options" } ).insertAfter( $styledSelect );
+				let $list = $( "<ul />", { class: "options" } ).insertAfter( $styledSelect );
 
 				// Insert a list item into the unordered list for each select option
-				for (var i = 0; i < numberOfOptions; i++) {
-					var Cls = $this.children( "option" ).eq( i ).attr( 'class' );
+				for (let i = 0; i < numberOfOptions; i++) {
+					let Cls = $this.children( "option" ).eq( i ).attr( 'class' );
 					if (Cls == undefined) {
 						Cls = '';
 					}
@@ -720,54 +836,9 @@ $(window).on('load resize', function() {
 				}
 
 				// Cache the list items
-				var $listItems = $list.children( "li" );
+				let $listItems = $list.children( "li" );
 
-				// Show the unordered list when the styled div is clicked (also hides it if the div is clicked again)
-				$styledSelect.click(
-					function (e) {
-						e.stopPropagation();
-						if ( ! $( this ).hasClass( 'active' )) {
-							$( 'div.styledSelect.active' ).each(
-								function () {
-									$( this ).removeClass( 'active' ).next( 'ul.options' ).slideUp();
-									// return false;
-								}
-							);
-							$( this ).toggleClass( "active" );
-							$( this ).next( "ul.options" ).stop( true ).slideToggle();
-						} else {
-							$( 'div.styledSelect.active' ).each(
-								function () {
-									$( this ).removeClass( 'active' ).next( 'ul.options' ).slideUp();
-									// return false;
-								}
-							);
-						}
-					}
-				);
-
-				// Hides the unordered list when a list item is clicked and updates the styled div to show the selected list item
-				// Updates the select element to have the value of the equivalent option
-				$listItems.click(
-					function (e) {
-						e.stopPropagation();
-						$styledSelect.html( '<span class="text-ellipses valueAdded">' + $( this ).text() + '</span>' ).removeClass( "active" );
-						var value = $( this ).attr( "rel" ).toString();
-						$( $this ).val( value );
-						$( $this ).trigger( "change" );
-						$( 'ul.options' ).slideUp();
-						$( this ).addClass( "active" ).siblings().removeClass( "active" );
-						/* alert($this.val()); Uncomment this for demonstration! */
-					}
-				);
-
-				// Hides the unordered list when clicking outside of it
-				$( document ).click(
-					function () {
-						$styledSelect.removeClass( "active" );
-						$list.slideUp();
-					}
-				);
+				loginpress_bind_styled_select( $this, $styledSelect, $list, $listItems );
 
 			}
 		);

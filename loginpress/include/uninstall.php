@@ -7,58 +7,21 @@
  *
  * @package LoginPress
  * @since 1.1.9
- * @version 6.2.0
+ * @version 7.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$loginpress_setting   = get_option( 'loginpress_setting' );
-$loginpress_uninstall = isset( $loginpress_setting['loginpress_uninstall'] ) ? $loginpress_setting['loginpress_uninstall'] : 'off';
-if ( 'on' !== $loginpress_uninstall ) {
-	return;
+if ( ! class_exists( 'LoginPress_Options_Registry' ) ) {
+	require_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-options-registry.php';
 }
 
-// Array of Plugin's Option.
-$loginpress_uninstall_options = array(
-	'loginpress_customization',
-	'loginpress_setting',
-	'loginpress_addon_active_time',
-	'loginpress_addon_dismiss_1',
-	'loginpress_review_dismiss',
-	'loginpress_active_time',
-	'_loginpress_optin',
-	'loginpress_friday_sale_active_time',
-	'loginpress_friday_sale_dismiss',
-	'loginpress_friday_21_sale_dismiss',
-	'_transient_timeout_loginpress_rdn_fetch_notifications',
-	'_transient_loginpress_rdn_fetch_notifications',
-	'loginpress_pro_intro_dismiss',
-	'loginpress_premium',
-	'loginpress_autologin',
-	'loginpress_hidelogin',
-	'loginpress_limit_login_attempts',
-	'loginpress_login_redirects',
-	'loginpress_social_logins',
-	'wpb_sdk_module_id',
-	'wpb_sdk_loginpress',
-	'wpb_sdk_loginpress_fallback_verify_token',
-	'wpb_sdk_loginpress_initial_log_sent',
-	'wpb_sdk_loginpress_legacy_upgrade_optin',
-	'wpb_sdk_loginpress_uninstall_manifest',
-	'wpb_sdk_module_slug',
-	'_transient_loginpress_pro_pop_up',
-);
+$loginpress_uninstall_options = LoginPress_Options_Registry::loginpress_get_uninstall_option_keys();
 
 if ( ! is_multisite() ) {
-	// Handle the delete loginpress force rest password for all users.
-	loginpress_force_reset_password_remove();
-
-	// Delete all plugin Options.
-	foreach ( $loginpress_uninstall_options as $loginpress_option ) {
-		delete_option( $loginpress_option );
-	}
+	loginpress_run_uninstall_for_current_blog( $loginpress_uninstall_options, false );
 } else {
 
 	global $wpdb;
@@ -68,26 +31,64 @@ if ( ! is_multisite() ) {
 	foreach ( $loginpress_blog_ids as $loginpress_blog_id ) {
 
 		switch_to_blog( $loginpress_blog_id );
-
-		// Handle the delete loginpress force rest password for all users.
-		loginpress_force_reset_password_remove();
-
-		// Pull the LoginPress page from options.
-		$loginpress         = new LoginPress();
-		$loginpress_page    = $loginpress->get_loginpress_page();
-		$loginpress_page_id = $loginpress_page->ID;
-
-		wp_trash_post( $loginpress_page_id );
-
-		// Delete all plugin Options.
-		foreach ( $loginpress_uninstall_options as $loginpress_option ) {
-			delete_option( $loginpress_option );
-		}
-
+		loginpress_run_uninstall_for_current_blog( $loginpress_uninstall_options, true );
 		restore_current_blog();
 	}
 }
 
+
+/**
+ * Uninstall LoginPress data for the current blog when opted in.
+ *
+ * @since 7.0.0
+ * @param string[] $loginpress_uninstall_options Option keys to delete.
+ * @param bool     $trash_loginpress_page        Whether to trash the LoginPress page.
+ * @return void
+ */
+function loginpress_run_uninstall_for_current_blog( $loginpress_uninstall_options, $trash_loginpress_page ) {
+	// Error logs are diagnostics, not settings: remove them and their cron even when settings are kept.
+	wp_clear_scheduled_hook( 'loginpress_cleanup_error_logs' );
+	if ( function_exists( 'loginpress_delete_error_logs_directory' ) ) {
+		loginpress_delete_error_logs_directory();
+	}
+
+	$loginpress_setting   = get_option( 'loginpress_setting' );
+	$loginpress_uninstall = isset( $loginpress_setting['loginpress_uninstall'] ) ? $loginpress_setting['loginpress_uninstall'] : 'off';
+	if ( 'on' !== $loginpress_uninstall ) {
+		return;
+	}
+
+	loginpress_force_reset_password_remove();
+
+	if ( $trash_loginpress_page ) {
+		$loginpress_page_id = 0;
+		if ( is_array( $loginpress_setting ) && ! empty( $loginpress_setting['loginpress_page'] ) ) {
+			$loginpress_page_id = absint( $loginpress_setting['loginpress_page'] );
+		}
+		if ( $loginpress_page_id ) {
+			wp_trash_post( $loginpress_page_id );
+		}
+	}
+
+	foreach ( $loginpress_uninstall_options as $loginpress_option ) {
+		delete_option( $loginpress_option );
+	}
+
+	$loginpress_transients = array( 'loginpress_api_addons', loginpress_addons_catalog_transient_key(), 'loginpress_hcaptcha_key_mismatch' );
+	foreach ( $loginpress_transients as $loginpress_transient ) {
+		delete_transient( $loginpress_transient );
+	}
+
+	$loginpress_user_meta_keys = array(
+		LoginPress_Dashboard::DASHBOARD_LAYOUT_META_KEY,
+		LoginPress_Dashboard::LEGACY_WIDGET_ORDER_META_KEY,
+		LoginPress_Notifications::REVIEW_DISMISS_META_KEY,
+		LoginPress_Notifications::REVIEW_ACTIVE_TIME_META_KEY,
+	);
+	foreach ( $loginpress_user_meta_keys as $loginpress_meta_key ) {
+		delete_metadata( 'user', 0, $loginpress_meta_key, '', true );
+	}
+}
 
 /**
  * Handle the delete loginpress force reset password for all users.

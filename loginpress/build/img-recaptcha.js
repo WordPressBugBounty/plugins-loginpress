@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkloginpress||=[]).push([["img-recaptcha"],{4537(p,s,a){p.exports=a.p+"images/recaptcha.d021d524.png"}}]);

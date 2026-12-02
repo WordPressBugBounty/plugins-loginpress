@@ -22,8 +22,8 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 	 *
 	 * Handles customizer form functionality for LoginPress.
 	 *
-	 * @package   LoginPress
-	 * @subpackage Traits\Customizer
+ * @package   LoginPress
+ * @subpackage Traits\Customizer
 	 * @since     6.1.0
 	 */
 	trait LoginPress_Customizer_Form {
@@ -31,9 +31,9 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 		/**
 		 * Setup form section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.2.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_form_section( $wp_customize ) {
@@ -50,6 +50,22 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 					'panel'       => 'loginpress_panel',
 				)
 			);
+
+			$this->setup_form_background_controls( $wp_customize );
+			$this->setup_form_layout_controls( $wp_customize );
+			$this->setup_form_input_controls( $wp_customize );
+			$this->setup_form_label_controls( $wp_customize );
+		}
+
+		/**
+		 * Form transparency, background image, and form background color.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_form_background_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_form', 2, 4 );
 
@@ -110,8 +126,37 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 			$wp_customize->register_control_type( LoginPress_Color_Picker_Alpha::class );
 
 			$this->loginpress_color_setting( $wp_customize, $loginpress_form_color_control, $loginpress_form_color_label, 'section_form', 0, 7 );
+		}
 
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 0, 15 );
+		/**
+		 * Form width, height, radius, shadow, opacity, padding, and margin.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_form_layout_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
+
+			$form_range_config = array(
+				'attrs'   => $loginpress_form_range_attrs,
+				'unit'    => $loginpress_form_range_unit,
+				'section' => 'section_form',
+			);
+
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array_merge(
+					$form_range_config,
+					array(
+						'index'    => 0,
+						'priority' => 15,
+					)
+				)
+			);
 
 			$wp_customize->add_setting(
 				'loginpress_customization[customize_form_width_mobile]',
@@ -143,41 +188,55 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 				)
 			);
 
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 1, 20 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 2, 25 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 3, 30 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 4, 35 );
-			// Add settings for padding and margin.
-			$wp_customize->add_setting(
-				'loginpress_customization[padding]',
-				array(
-					'default'           => array(
-						'top'    => 0,
-						'left'   => 0,
-						'right'  => 0,
-						'bottom' => 0,
-						'unit'   => 'px',
-						'lock'   => 0,
-					),
-					'type'              => 'option',
-					'capability'        => 'manage_options',
-					'transport'         => 'postMessage',
-					'sanitize_callback' => 'sanitize_text_field', // Update with appropriate sanitization function.
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array_merge(
+					$form_range_config,
+					array(
+						'index'    => 1,
+						'priority' => 20,
+					)
 				)
 			);
-
-			$wp_customize->add_control(
-				new LoginPress_Spacing_Control(
-					$wp_customize,
-					'loginpress_customization-customize_form_padding_controls',
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array_merge(
+					$form_range_config,
 					array(
-						'label'            => __( 'Padding', 'loginpress' ),
-						'description'      => __( 'Set the padding values.', 'loginpress' ),
-						'section'          => 'section_form',
-						'settings'         => 'loginpress_customization[padding]',
-						'is_margin'        => false, // For padding.
-						'priority'         => 40,
-						'loginpresstarget' => 'customize-control-loginpress_customization-customize_form_padding',
+						'index'    => 2,
+						'priority' => 25,
+					)
+				)
+			);
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array_merge(
+					$form_range_config,
+					array(
+						'index'    => 3,
+						'priority' => 30,
+					)
+				)
+			);
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array_merge(
+					$form_range_config,
+					array(
+						'index'    => 4,
+						'priority' => 35,
 					)
 				)
 			);
@@ -209,49 +268,53 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 				++$form_padding;
 			endwhile;
 
-			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_form', 3, 41 );
-
-			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_form', 0, 45 );
-			// Add settings for margin.
-			$wp_customize->add_setting(
-				'loginpress_customization[margin]',
-				array(
-					'default'           => array(
-						'top'    => 0,
-						'left'   => 0,
-						'right'  => 0,
-						'bottom' => 0,
-						'unit'   => 'px',
-						'lock'   => 0,
-					),
-					'type'              => 'option',
-					'capability'        => 'manage_options',
-					'transport'         => 'postMessage',
-					'sanitize_callback' => 'sanitize_text_field', // Update with appropriate sanitization function.
-				)
-			);
-
-			// Add control for margin.
 			$wp_customize->add_control(
 				new LoginPress_Spacing_Control(
 					$wp_customize,
-					'loginpress_customization-customize_form_margin',
+					'loginpress_customization-customize_form_padding_controls',
 					array(
-						'label'            => __( 'Margin', 'loginpress' ),
-						'description'      => __( 'Set the margin values.', 'loginpress' ),
+						'label'            => __( 'Padding', 'loginpress' ),
+						'description'      => __( 'Set the padding values.', 'loginpress' ),
 						'section'          => 'section_form',
-						'settings'         => 'loginpress_customization[margin]',
-						'is_margin'        => true, // For margin.
-						'priority'         => 49, // Adjust priority as needed.
-						'loginpresstarget' => 'customize-control-loginpress_customization-textfield_margin',
+						'settings'         => 'loginpress_customization[customize_form_padding]',
+						'is_margin'        => false,
+						'priority'         => 40,
+						'loginpresstarget' => 'customize-control-loginpress_customization-customize_form_padding',
 					)
 				)
 			);
 
+			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_form', 3, 41 );
+
+			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_form', 0, 45 );
+		}
+
+		/**
+		 * Form input field colors, width, and padding controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_form_input_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
+
 			$this->loginpress_color_setting( $wp_customize, $loginpress_form_color_control, $loginpress_form_color_label, 'section_form', 1, 50 );
 			$this->loginpress_color_setting( $wp_customize, $loginpress_form_color_control, $loginpress_form_color_label, 'section_form', 2, 55 );
 
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 5, 60 );
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array(
+					'attrs'    => $loginpress_form_range_attrs,
+					'unit'     => $loginpress_form_range_unit,
+					'section'  => 'section_form',
+					'index'    => 5,
+					'priority' => 60,
+				)
+			);
 
 			// @version 6.2.0. Created color setting for visibility_icon_color.
 			$this->loginpress_color_setting(
@@ -292,26 +355,84 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 				++$input_padding;
 			endwhile;
 
+			$wp_customize->add_control(
+				new LoginPress_Spacing_Control(
+					$wp_customize,
+					'loginpress_customization-customize_form_margin',
+					array(
+						'label'            => __( 'Margin', 'loginpress' ),
+						'description'      => __( 'Set the margin values.', 'loginpress' ),
+						'section'          => 'section_form',
+						'settings'         => 'loginpress_customization[textfield_margin]',
+						'is_margin'        => true,
+						'priority'         => 49,
+						'loginpresstarget' => 'customize-control-loginpress_customization-textfield_margin',
+					)
+				)
+			);
+
 			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_form', 4, 86 );
+		}
+
+		/**
+		 * Form label and remember-me color/size controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_form_label_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
+
 			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_form', 1, 90 );
 
 			// @since 6.2.0. used WP_Customize_Color_Control for eye button/eye icon.
 			$this->loginpress_color_setting( $wp_customize, $loginpress_form_color_control, $loginpress_form_color_label, 'section_form', 4, 95 );
 			$this->loginpress_color_setting( $wp_customize, $loginpress_form_color_control, $loginpress_form_color_label, 'section_form', 5, 100 );
 
+			$form_range_config = array(
+				'attrs'   => $loginpress_form_range_attrs,
+				'unit'    => $loginpress_form_range_unit,
+				'section' => 'section_form',
+			);
+
 			// customize_form_label.
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 9, 105 );
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array_merge(
+					$form_range_config,
+					array(
+						'index'    => 9,
+						'priority' => 105,
+					)
+				)
+			);
 			// remember_me_font_size.
-			$this->loginpress_range_setting( $wp_customize, $loginpress_form_range_control, $loginpress_form_range_default, $loginpress_form_range_label, $loginpress_form_range_attrs, $loginpress_form_range_unit, 'section_form', 10, 110 );
+			$this->loginpress_range_setting(
+				$wp_customize,
+				$loginpress_form_range_control,
+				$loginpress_form_range_default,
+				$loginpress_form_range_label,
+				array_merge(
+					$form_range_config,
+					array(
+						'index'    => 10,
+						'priority' => 110,
+					)
+				)
+			);
 			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_form', 5, 111 );
 		}
 
 		/**
 		 * Setup forget form section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.0.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_forget_form_section( $wp_customize ) {
@@ -383,9 +504,9 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 		/**
 		 * Setup button section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.2.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_button_section( $wp_customize ) {
@@ -411,13 +532,27 @@ if ( ! trait_exists( 'LoginPress_Customizer_Form' ) ) {
 			$this->loginpress_color_setting( $wp_customize, $loginpress_button_control, $loginpress_button_label, 'section_button', 5, 30 );
 			$this->loginpress_color_setting( $wp_customize, $loginpress_button_control, $loginpress_button_label, 'section_button', 6, 35 );
 
-			$this->loginpress_range_setting( $wp_customize, $loginpress_button_range_control, $loginpress_button_range_default, $loginpress_button_range_label, $loginpress_button_range_attrs, $loginpress_button_range_unit, 'section_button', 0, 35 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_button_range_control, $loginpress_button_range_default, $loginpress_button_range_label, $loginpress_button_range_attrs, $loginpress_button_range_unit, 'section_button', 1, 40 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_button_range_control, $loginpress_button_range_default, $loginpress_button_range_label, $loginpress_button_range_attrs, $loginpress_button_range_unit, 'section_button', 2, 45 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_button_range_control, $loginpress_button_range_default, $loginpress_button_range_label, $loginpress_button_range_attrs, $loginpress_button_range_unit, 'section_button', 3, 50 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_button_range_control, $loginpress_button_range_default, $loginpress_button_range_label, $loginpress_button_range_attrs, $loginpress_button_range_unit, 'section_button', 4, 55 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_button_range_control, $loginpress_button_range_default, $loginpress_button_range_label, $loginpress_button_range_attrs, $loginpress_button_range_unit, 'section_button', 5, 60 );
-			$this->loginpress_range_setting( $wp_customize, $loginpress_button_range_control, $loginpress_button_range_default, $loginpress_button_range_label, $loginpress_button_range_attrs, $loginpress_button_range_unit, 'section_button', 6, 65 );
+			$button_range_config     = array(
+				'attrs'   => $loginpress_button_range_attrs,
+				'unit'    => $loginpress_button_range_unit,
+				'section' => 'section_button',
+			);
+			$button_range_priorities = array( 35, 40, 45, 50, 55, 60, 65 );
+			foreach ( $button_range_priorities as $button_range_index => $button_range_priority ) {
+				$this->loginpress_range_setting(
+					$wp_customize,
+					$loginpress_button_range_control,
+					$loginpress_button_range_default,
+					$loginpress_button_range_label,
+					array_merge(
+						$button_range_config,
+						array(
+							'index'    => $button_range_index,
+							'priority' => $button_range_priority,
+						)
+					)
+				);
+			}
 		}
 	}
 }

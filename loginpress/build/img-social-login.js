@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkloginpress||=[]).push([["img-social-login"],{561(s,i,a){s.exports=a.p+"images/social-login.83a8ca7c.png"}}]);

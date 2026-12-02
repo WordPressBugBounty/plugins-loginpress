@@ -50,7 +50,7 @@ if ( ! class_exists( 'LoginPress_Page_Create' ) ) :
 		 * @return void
 		 */
 		public function hooks() {
-			add_action( 'wpmu_new_blog', array( $this, 'loginpress_new_site_created' ), 10, 6 );
+			add_action( 'wpmu_new_blog', array( $this, 'loginpress_new_site_created' ), 10, 1 );
 		}
 
 		/**
@@ -81,6 +81,7 @@ if ( ! class_exists( 'LoginPress_Page_Create' ) ) :
 		/**
 		 * Run the LoginPress install process.
 		 *
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function loginpress_run_install() {
@@ -99,7 +100,7 @@ if ( ! class_exists( 'LoginPress_Page_Create' ) ) :
 				)
 			);
 
-			foreach ( $pages as $key => $page ) {
+			foreach ( $pages as $page ) {
 				$this->loginpress_create_page( esc_sql( $page['name'] ), 'loginpress_page', $page['title'], $page['content'] );
 			}
 		}
@@ -107,6 +108,7 @@ if ( ! class_exists( 'LoginPress_Page_Create' ) ) :
 		/**
 		 * Create a page and store the ID in an option.
 		 *
+		 * @version 7.0.0
 		 * @param mixed  $slug Slug for the new page.
 		 * @param string $option Option name to store the page's ID.
 		 * @param string $page_title (default: '') Title for the new page.
@@ -130,11 +132,13 @@ if ( ! class_exists( 'LoginPress_Page_Create' ) ) :
 			if ( $option_value > 0 ) {
 				$page_object = get_post( $option_value );
 			}
-			if ( $page_object ) {
-				if ( 'page' === $page_object->post_type && ! in_array( $page_object->post_status, array( 'pending', 'trash', 'future', 'auto-draft' ), true ) ) {
-					// Valid page is already in place.
-					return $page_object->ID;
-				}
+			if (
+				$page_object
+				&& 'page' === $page_object->post_type
+				&& ! in_array( $page_object->post_status, array( 'pending', 'trash', 'future', 'auto-draft' ), true )
+			) {
+				// Valid page is already in place.
+				return $page_object->ID;
 			}
 
 			// Search for an existing page with the specified page slug.
@@ -148,9 +152,7 @@ if ( ! class_exists( 'LoginPress_Page_Create' ) ) :
 				if ( $option ) {
 
 					$options['loginpress_page'] = $loginpress_page_found;
-					$loginpress_page_found      = $loginpress_page_found;
-					$merged_options             = array_merge( $loginpress_setting, $options );
-					$loginpress_setting         = $merged_options;
+					$loginpress_setting         = array_merge( $loginpress_setting, $options );
 
 					update_option( 'loginpress_setting', $loginpress_setting );
 				}
@@ -188,9 +190,7 @@ if ( ! class_exists( 'LoginPress_Page_Create' ) ) :
 			if ( $option ) {
 
 				$options['loginpress_page'] = $page_id;
-				$page_id                    = $page_id;
-				$merged_options             = array_merge( $loginpress_setting, $options );
-				$loginpress_setting         = $merged_options;
+				$loginpress_setting         = array_merge( $loginpress_setting, $options );
 
 				update_option( 'loginpress_setting', $loginpress_setting );
 			}

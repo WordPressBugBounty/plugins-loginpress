@@ -21,7 +21,7 @@
 	padding: 15px 20px;
 	border-radius: 5px;
 	margin-top: 20px;
-	margin-right: 18px;
+	margin-inline-end: 18px;
 	font-size: 14px;
 	line-height: 24px;
 	font-weight: 400;
@@ -53,7 +53,7 @@
 	display: none;
 }
 
-.toplevel_page_loginpress-settings .inside [class*="tab-wrapper"]:after {
+.loginpress_page_loginpress-settings .inside [class*="tab-wrapper"]:after {
 	content: "";
 	display: block;
 	border-bottom: 1px solid #3C50E0;
@@ -172,7 +172,6 @@ body .add_white_list:hover:before,
 tr.rename_login_slug .regular-text {
 	align-items: center;
 	padding: 13px 15px;
-	line-height: 2;
 	min-height: 30px;
 	border: 2px solid #D2DDF2;
 	height: 50px;
@@ -238,15 +237,10 @@ body #loginpress_reset_login_slug:hover {
 	background-color: #07003B;
 }
 
-.bulk_option_wrapper #loginpress_limit_bulk_blacklist_submit {
-	margin-left: 10px;
-}
-
 .bulk_option_wrapper #loginpress_limit_bulk_blacklist_submit,
 .bulk_option_wrapper #loginpress_limit_bulk_attempts_submit,
 .bulk_option_wrapper #loginpress_limit_bulk_blacklists_submit,
 .bulk_option_wrapper #loginpress_limit_bulk_whitelists_submit {
-	border: none;
 	background-color: #515E81;
 	padding: 14px 20px;
 	font-size: 14px;
@@ -272,12 +266,11 @@ body #loginpress_reset_login_slug:hover {
 	width: 100%;
 }
 
-.toplevel_page_loginpress-settings select {
+.loginpress_page_loginpress-settings select {
 	background-color: #fff;
 	cursor: pointer;
 	vertical-align: middle;
 	padding: 12px 15px;
-	line-height: 2;
 	min-height: 30px;
 	border: 2px solid #D2DDF2;
 	height: 50px;
@@ -290,18 +283,17 @@ body #loginpress_reset_login_slug:hover {
 	-webkit-appearance: none;
 	appearance: none;
 	border-radius: 5px;
-	box-shadow: none;
 	outline: none !important;
 	box-shadow: none !important;
 }
 
-.toplevel_page_loginpress-settings .dataTable {
+.loginpress_page_loginpress-settings .dataTable {
 	padding-top: 30px;
 }
 
-.toplevel_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-whitelist,
-.toplevel_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-blacklist,
-.toplevel_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-unlock {
+.loginpress_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-whitelist,
+.loginpress_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-blacklist,
+.loginpress_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-unlock {
 	font-size: 12px;
 	line-height: 1;
 	padding: 5px 5px !important;
@@ -311,8 +303,8 @@ body #loginpress_reset_login_slug:hover {
 	border-radius: 4px !important;
 }
 
-.toplevel_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-whitelist,
-.toplevel_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-blacklist {
+.loginpress_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-whitelist,
+.loginpress_page_loginpress-settings #loginpress_limit_login_log tbody .loginpress-attempts-blacklist {
 	padding-top: 5px;
 }
 
@@ -327,13 +319,9 @@ body #loginpress_reset_login_slug:hover {
 }
 
 body .loginpress-accordions {
-	display: block;
-	padding: 10px;
-	color: #000;
 	font-size: 22px;
 	font-weight: 600;
 	line-height: 33px;
-	text-decoration: none;
 	position: relative;
 	color: #516885 !important;
 	font-family: Poppins, sans-serif;
@@ -395,7 +383,7 @@ input[type="file"] {
 	background-color: #fff;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="tab"] {
+.loginpress_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="tab"] {
 	border: 1px solid #EAEDF4;
 	border-bottom: 0;
 	background-color: #EAEDF4;
@@ -414,7 +402,7 @@ input[type="file"] {
 	position: relative;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="tab"][class*="active"]:after {
+.loginpress_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="tab"][class*="active"]:after {
 	background: #fff !important;
 	content: "";
 	height: 2px;
@@ -424,15 +412,15 @@ input[type="file"] {
 	width: 100%;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="active"],
-.toplevel_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="tab"]:hover {
+.loginpress_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="active"],
+.loginpress_page_loginpress-settings #wpbody-content .inside [class*="tab-wrapper"] [class*="tab"]:hover {
 	background-color: #ffff;
 	color: #3C50E0 !important;
 	text-decoration: none;
 	border-color: #3C50E0;
 }
 
-.toplevel_page_loginpress-settings ul.ui-autocomplete {
+.loginpress_page_loginpress-settings ul.ui-autocomplete {
 	border-left: 2px solid #D2DDF2 !important;
 	border-right: 2px solid #D2DDF2 !important;
 	border-bottom: 2px solid #D2DDF2 !important;
@@ -493,7 +481,7 @@ html[dir="rtl"] .row-per-page {
 
 .upload-file span::before {
 	content: "\f317";
-	font-family: dashicons;
+	font-family: dashicons, sans-serif;
 	display: inline-block;
 	line-height: 1;
 	font-weight: 400;
@@ -503,7 +491,6 @@ html[dir="rtl"] .row-per-page {
 	text-rendering: auto;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	vertical-align: top;
 	text-align: center;
 	transition: color .1s ease-in;
 	margin-right: 4px;
@@ -515,7 +502,6 @@ html[dir="rtl"] .row-per-page {
 	background: none;
 	min-height: 30px;
 	border: 2px solid #D2DDF2;
-	height: 46px;
 	width: 100%;
 	font-family: Poppins, sans-serif;
 	max-width: 450px;
@@ -615,7 +601,6 @@ html[dir="rtl"] .row-per-page {
 
 .wpbrigade-heading {
 	font-size: 16px;
-	margin-bottom: 20px;
 	font-weight: 400;
 	margin: 0;
 	padding: 9px 0 4px;
@@ -754,7 +739,6 @@ html[dir="rtl"] .loginpress-premium {
 	display: inline-block;
 	width: 20px;
 	height: 20px;
-	display: inline-block;
 	margin-right: 10px;
 	background: url(../img/icons-sprite.png) -8px -80px no-repeat;
 	background-size: 190px;
@@ -814,7 +798,6 @@ html[dir="rtl"] .loginpress-premium {
 .import_setting .wrong-import {
 	padding: 5px;
 	color: #ff0000;
-	/*display: none;*/
 }
 
 /*************config-page*******/
@@ -825,6 +808,15 @@ html[dir="rtl"] .loginpress-premium {
 	padding-top: 15px;
 }
 
+.loginpress-log-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.loginpress-log-copy,
 .loginpress-log-file {
 	background: #0085ba !important;
 	border-color: #0073aa #006799 #006799 !important;
@@ -835,19 +827,21 @@ html[dir="rtl"] .loginpress-premium {
 	text-shadow: 0 -1px 1px #006799, 1px 0 1px #006799, 0 1px 1px #006799, -1px 0 1px #006799;
 }
 
+.loginpress-log-copy span,
 .loginpress-log-file span {
 	vertical-align: middle;
 }
 
 .log-file-sniper {
-	padding: 5px;
 	display: none;
+	padding: 5px;
 }
 
+.log-copy-text,
 .log-file-text {
-	padding: 5px;
-	display: none;
 	color: #009306;
+	display: none;
+	padding: 5px;
 }
 
 /**************help-page***************/
@@ -912,8 +906,10 @@ p {
 /* new Styling */
 
 /* Layout Styling Start */
-body.toplevel_page_loginpress-settings,
-.toplevel_page_loginpress-settings #wpcontent,
+body.toplevel_page_loginpress-dashboard,
+.toplevel_page_loginpress-dashboard #wpcontent,
+body.loginpress_page_loginpress-settings,
+.loginpress_page_loginpress-settings #wpcontent,
 .loginpress_page_loginpress-help,
 .loginpress_page_loginpress-help #wpcontent,
 .loginpress_page_loginpress-import-export,
@@ -923,12 +919,12 @@ body.toplevel_page_loginpress-settings,
 	background-color: #F2F5F6;
 }
 
-body a.toplevel_page_loginpress-settings {
+body.toplevel_page_loginpress-dashboard {
 	background-color: transparent;
 }
 
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_length label,
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_filter label {
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_length label,
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_filter label {
 	white-space: pre;
 	display: flex;
 	align-items: center;
@@ -940,13 +936,13 @@ body a.toplevel_page_loginpress-settings {
 	margin-top: 15px;
 }
 
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_length select,
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_filter select {
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_length select,
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_filter select {
 	margin: 0 5px;
 
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting {
 	display: flex;
 	flex-wrap: wrap;
@@ -957,13 +953,13 @@ body a.toplevel_page_loginpress-settings {
 	box-sizing: border-box;
 }
 
-.toplevel_page_loginpress-settings .bulk_option_wrapper select {
+.loginpress_page_loginpress-settings .bulk_option_wrapper select {
 	max-width: 190px;
 	width: calc(100% - 130px);
 	margin-right: 10px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting h2:not(.nav-tab-wrapper),
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting h2:not(.nav-tab-wrapper),
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting h2:not(.nav-tab-wrapper) {
 	font-family: Poppins, sans-serif;
 	color: #516885;
@@ -993,7 +989,7 @@ h3 {
 	display: none;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 	width: 250px;
 	padding-top: 40px;
@@ -1005,7 +1001,7 @@ h3 {
 	aspect-ratio: 16/9;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list {
 	display: block;
 	width: 100%;
@@ -1013,9 +1009,8 @@ h3 {
 	cursor: pointer;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab {
-	display: block;
 	float: none;
 	margin: 0;
 	background-color: transparent;
@@ -1037,20 +1032,20 @@ h3 {
 	min-height: 77px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab span:empty,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab span:empty,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab span:empty {
 	display: none;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab.nav-tab-active,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab.nav-tab-active,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab.nav-tab-active {
 	background-color: #fff;
 	color: #F6366A;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after {
 	content: "";
 	position: absolute;
@@ -1059,121 +1054,139 @@ h3 {
 	width: 30px;
 	height: 30px;
 	background-image: url(../img/icons-sprite.png);
+	/*rtl:ignore*/
 	background-position: -87px -62px;
 	background-repeat: no-repeat;
 	background-size: auto;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -116px -62px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab:after {
+	/*rtl:ignore*/
 	background-position: 0 0;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -29px 0;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after {
+	/*rtl:ignore*/
 	background-position: -94px -31px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -124px -31px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after {
+	/*rtl:ignore*/
 	background-position: -41px -31px;
 	width: 27px;
 	height: 30px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -66px -31px;
 	width: 27px;
 	height: 30px;
 	left: 16px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after {
+	/*rtl:ignore*/
 	background-position: -25px -62px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -57px -61px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after {
+	/*rtl:ignore*/
 	background-position: -149px -62px;
 }
 
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -180px -62px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after {
+	/*rtl:ignore*/
 	background-position: -149px -120px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -180px -120px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after {
+	/*rtl:ignore*/
 	background-position: -157px -32px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -188px -32px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after {
+	/*rtl:ignore*/
 	background-position: -150px -90px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after {
+	/*rtl:ignore*/
 	background-position: -181px -91px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span {
 	display: block;
 	word-break: break-word;
@@ -1190,9 +1203,8 @@ h3 {
 
 /* Settings styling Start */
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
 .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting > .loginpress-settings {
-	background-color: transparent;
 	width: calc(100% - 265px);
 	margin-top: 40px;
 	padding-left: 40px;
@@ -1202,7 +1214,7 @@ h3 {
 	min-height: calc(100vh - 380px);
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .inside {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .inside {
 	font-size: 14px;
 	line-height: 24px;
 	color: #07003B;
@@ -1211,15 +1223,15 @@ h3 {
 	margin: 15px 0 0;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .inside a:hover {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .inside a:hover {
 	text-decoration: underline;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table {
 	margin-top: 15px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr th {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr th {
 	font-size: 16px;
 	line-height: 24px;
 	color: #07003B;
@@ -1231,8 +1243,8 @@ h3 {
 
 /* Checkbox styling Start */
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label p,
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label p,
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label {
 	font-size: 14px;
 	line-height: 24px;
 	color: #07003B;
@@ -1242,7 +1254,7 @@ h3 {
 	margin-top: 0;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label:has(input[type="checkbox"]) {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label:has(input[type="checkbox"]) {
 	padding: 0 !important;
 }
 
@@ -1464,31 +1476,31 @@ input[type="file"]::placeholder {
 	line-height: 24px;
 }
 
-.toplevel_page_loginpress-settings textarea:disabled,
-.toplevel_page_loginpress-settings textarea:read-only,
-.toplevel_page_loginpress-settings input[type=date]:disabled,
-.toplevel_page_loginpress-settings input[type=date]:read-only,
-.toplevel_page_loginpress-settings input[type=datetime-local]:disabled,
-.toplevel_page_loginpress-settings input[type=datetime]:disabled,
-.toplevel_page_loginpress-settings input[type=email]:disabled,
-.toplevel_page_loginpress-settings input[type=email]:read-only,
-.toplevel_page_loginpress-settings input[type=month]:disabled,
-.toplevel_page_loginpress-settings input[type=month]:read-only,
-.toplevel_page_loginpress-settings input[type=number]:disabled,
-.toplevel_page_loginpress-settings input[type=number]:read-only,
-.toplevel_page_loginpress-settings input[type=password]:disabled,
-.toplevel_page_loginpress-settings input[type=search]:disabled,
-.toplevel_page_loginpress-settings input[type=tel]:disabled,
-.toplevel_page_loginpress-settings input[type=tel]:read-only,
-.toplevel_page_loginpress-settings input[type=text]:disabled,
-.toplevel_page_loginpress-settings input[type=text]:read-only,
-.toplevel_page_loginpress-settings input[type=time]:disabled,
-.toplevel_page_loginpress-settings input[type=url]:disabled,
-.toplevel_page_loginpress-settings input[type=url]:read-only,
-.toplevel_page_loginpress-settings input[type=week]:disabled,
-.toplevel_page_loginpress-settings input[type=week]:read-only,
-.toplevel_page_loginpress-settings input[type="file"]:disabled,
-.toplevel_page_loginpress-settings input[type="file"]:read-only {
+.loginpress_page_loginpress-settings textarea:disabled,
+.loginpress_page_loginpress-settings textarea:read-only,
+.loginpress_page_loginpress-settings input[type=date]:disabled,
+.loginpress_page_loginpress-settings input[type=date]:read-only,
+.loginpress_page_loginpress-settings input[type=datetime-local]:disabled,
+.loginpress_page_loginpress-settings input[type=datetime]:disabled,
+.loginpress_page_loginpress-settings input[type=email]:disabled,
+.loginpress_page_loginpress-settings input[type=email]:read-only,
+.loginpress_page_loginpress-settings input[type=month]:disabled,
+.loginpress_page_loginpress-settings input[type=month]:read-only,
+.loginpress_page_loginpress-settings input[type=number]:disabled,
+.loginpress_page_loginpress-settings input[type=number]:read-only,
+.loginpress_page_loginpress-settings input[type=password]:disabled,
+.loginpress_page_loginpress-settings input[type=search]:disabled,
+.loginpress_page_loginpress-settings input[type=tel]:disabled,
+.loginpress_page_loginpress-settings input[type=tel]:read-only,
+.loginpress_page_loginpress-settings input[type=text]:disabled,
+.loginpress_page_loginpress-settings input[type=text]:read-only,
+.loginpress_page_loginpress-settings input[type=time]:disabled,
+.loginpress_page_loginpress-settings input[type=url]:disabled,
+.loginpress_page_loginpress-settings input[type=url]:read-only,
+.loginpress_page_loginpress-settings input[type=week]:disabled,
+.loginpress_page_loginpress-settings input[type=week]:read-only,
+.loginpress_page_loginpress-settings input[type="file"]:disabled,
+.loginpress_page_loginpress-settings input[type="file"]:read-only {
 	opacity: .5;
 }
 
@@ -1525,14 +1537,14 @@ body textarea.regular-text {
 	margin: 0 !important;
 }
 
-.toplevel_page_loginpress-settings span.loginpress-settings-span {
+.loginpress_page_loginpress-settings span.loginpress-settings-span {
 	display: block;
 	font-style: italic;
 	padding-top: 3px;
 	font-size: 13px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td .description {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td .description {
 	font-family: Poppins, sans-serif;
 	color: #515E81;
 	font-size: 14px;
@@ -1542,12 +1554,12 @@ body textarea.regular-text {
 	width: 100%;
 }
 
-.toplevel_page_loginpress-settings .form-table td fieldset label:has(.loginpress-check-hidden) {
+.loginpress_page_loginpress-settings .form-table td fieldset label:has(.loginpress-check-hidden) {
 	padding: 0 !important;
 	margin: 5px 0 0 !important;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table .ip_add_remove .description {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table .ip_add_remove .description {
 	padding-left: 0;
 }
 
@@ -1557,12 +1569,10 @@ body textarea.regular-text {
 
 /* Submit Button styling Start */
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .submit input[type="submit"],
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .submit input[type="submit"],
 .loginpress_page_loginpress-license .form-table input[type="submit"] {
 	max-width: 400px;
 	min-width: 180px;
-	border: none;
-	/* width: 100%; */
 	background-color: #3C50E0;
 	border: 1px solid #3C50E0;
 	padding: 13px 20px;
@@ -1595,7 +1605,7 @@ body textarea.regular-text {
 	padding: 13px 12px;
 }
 
-.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .submit input[type="submit"]:hover {
+.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .submit input[type="submit"]:hover {
 	background-color: #fff;
 	border: 1px solid #3C50E0;
 	color: #3C50E0;
@@ -1641,7 +1651,6 @@ input[type=radio]::before {
 	width: 8px !important;
 	height: 8px !important;
 	margin: 0 !important;
-	/* background-color: #D2DDF2; */
 	line-height: 1.14285714;
 	display: block;
 	position: absolute;
@@ -1662,23 +1671,23 @@ input[type=radio]:checked::before {
 
 /* Select styling Start */
 
-.toplevel_page_loginpress-settings select:focus {
+.loginpress_page_loginpress-settings select:focus {
 	border-color: #5C7697;
 }
 
 /* Select styling End */
 
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_length label {
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_length label {
 	text-transform: capitalize;
 }
 
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_length label select,
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_filter label input {
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_length label select,
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_filter label input {
 	height: 40px;
 
 }
 
-.toplevel_page_loginpress-settings .dataTables_wrapper .dataTables_length label select {
+.loginpress_page_loginpress-settings .dataTables_wrapper .dataTables_length label select {
 	padding-top: 6px;
 	padding-bottom: 8px;
 	min-width: 100px;
@@ -1697,17 +1706,17 @@ input[type=radio]:checked::before {
 	text-decoration: none !important;
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate {
+html .loginpress_page_loginpress-settings .dataTables_paginate {
 	display: flex;
 	align-items: center;
 	padding-top: 17px;
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate span {
+html .loginpress_page_loginpress-settings .dataTables_paginate span {
 	display: flex;
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button {
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button {
 	background: #D2DDF2;
 	border: 0 !important;
 	border-radius: 5px;
@@ -1723,22 +1732,21 @@ html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button {
 	align-items: center;
 	width: 30px;
 	height: 30px;
-	display: inline-block;
 	cursor: pointer !important;
 
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button:hover {
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button:hover {
 	background-color: #5C7697 !important;
 	color: #fff;
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button.next,
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button.previous {
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button.next,
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button.previous {
 	font-size: 0 !important;
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button.next {
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button.next {
 	background-image: url(../img/pagination-right-arrow.svg) !important;
 	background-color: #fff !important;
 	background-position: center center !important;
@@ -1759,21 +1767,27 @@ html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button.ne
 	background-repeat: no-repeat !important;
 }
 
+/* RTL: Previous sits on the right and Next on the left, so mirror both arrows. */
+[dir="rtl"] .loginpress-pagination button:first-child::before,
+[dir="rtl"] .loginpress-pagination button:last-child::after {
+	transform: scaleX(-1);
+}
 
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button.previous {
+
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button.previous {
 	background-image: url(../img/pagination-left-arrow.svg) !important;
 	background-color: #fff !important;
 	background-position: center center !important;
 	background-repeat: no-repeat !important;
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button.current,
-html .toplevel_page_loginpress-settings .dataTables_paginate .paginate_button.current:hover {
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button.current,
+html .loginpress_page_loginpress-settings .dataTables_paginate .paginate_button.current:hover {
 	background: #516885 !important;
 	color: #fff !important;
 }
 
-html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:hover {
+html .loginpress_page_loginpress-settings .dataTables_paginate a.paginate_button:hover {
 	background: #d3ddf1;
 }
 
@@ -1792,7 +1806,7 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	background-size: auto;
 	container-name: loginpress-header-wrapper;
 	container-type: inline-size;
-	margin: 0 0 0 -20px;
+	margin-inline-start: -20px;
 	width: calc(100% + 20px);
 }
 
@@ -1804,13 +1818,6 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	padding: 43px 20px 43px 180px;
 }
 
-@container loginpress-header-wrapper (width >= 1550px) {
-	#wpcontent .loginpress-header-wrapper .loginpress-header-container {
-		padding: 43px 20px 43px 20px;
-		max-width: 1240px;
-		margin-inline: auto;
-	}
-}
 #wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-logo {
 	width: 40%;
 }
@@ -1838,8 +1845,7 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 }
 
 #wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a {
-	max-width: 180px;
-	border: none;
+	max-width: 100%;
 	background-color: #07003B;
 	padding: 10px 20px;
 	font-size: 16px;
@@ -1851,7 +1857,6 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	border-radius: 5px;
 	cursor: pointer;
 	text-decoration: none;
-	max-width: 100%;
 	display: inline-block;
 	text-align: center;
 	outline: none;
@@ -1881,6 +1886,22 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	background-color: #fff;
 }
 
+#wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a.loginpress-welcome-screen-link {
+	background-color: #eff6ff;
+	border: 1px solid #bfdbfe;
+	color: #1d4ed8;
+}
+
+#wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a.loginpress-welcome-screen-link:hover {
+	background-color: #dbeafe;
+	color: #1e40af;
+}
+
+#wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a.loginpress-welcome-screen-link:before,
+#wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a.loginpress-welcome-screen-link:after {
+	display: none;
+}
+
 #wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a:after {
 	content: "";
 	display: block;
@@ -1893,7 +1914,6 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	display: inline-block;
 	width: 20px;
 	height: 20px;
-	display: inline-block;
 	margin-inline-end: 10px;
 	background: url(../img/icons-sprite.png) -8px -81px no-repeat;
 	background-size: 190px;
@@ -1902,12 +1922,12 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 }
 
 #wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a.loginpress-documentation:before {
-	background-position: -86px 0;
-	background: url(../img/icons-sprite.png) -101px -1px no-repeat;
+	background: url(../img/documentation-icon.svg) no-repeat;
+	background-size: contain;
 }
 
 #wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a.loginpress-documentation:hover:before {
-	background-position: -78px -1px;
+	filter: brightness(0) saturate(100%) invert(13%) sepia(87%) saturate(1603%) hue-rotate(223deg) brightness(96%) contrast(101%);
 }
 
 /* Video Popup Styling */
@@ -1916,7 +1936,7 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	position: relative;
 }
 
-.toplevel_page_loginpress-settings #wpcontent .inside .video a {
+.loginpress_page_loginpress-settings #wpcontent .inside .video a {
 	position: absolute;
 	top: -25px;
 	right: 0;
@@ -1934,13 +1954,13 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	border: 1px solid currentColor;
 }
 
-.toplevel_page_loginpress-settings #wpcontent .inside .video a:hover {
+.loginpress_page_loginpress-settings #wpcontent .inside .video a:hover {
 	background-color: #515E81;
 	text-decoration: none !important;
 	color: #fff;
 }
 
-.toplevel_page_loginpress-settings #wpcontent .inside .video a:before {
+.loginpress_page_loginpress-settings #wpcontent .inside .video a:before {
 	content: "";
 	position: absolute;
 	top: 50%;
@@ -1952,11 +1972,11 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	transform: translateY(-50%);
 }
 
-.toplevel_page_loginpress-settings #wpcontent .inside .video a:hover:before {
+.loginpress_page_loginpress-settings #wpcontent .inside .video a:hover:before {
 	background-position: -77px -93px;
 }
 
-.toplevel_page_loginpress-settings #wpcontent .inside .desc p {
+.loginpress_page_loginpress-settings #wpcontent .inside .desc p {
 	font-size: 14px;
 	font-weight: 400;
 	line-height: 24px;
@@ -1964,9 +1984,9 @@ html .toplevel_page_loginpress-settings .dataTables_paginate a.paginate_button:h
 	font-family: Poppins, sans-serif;
 }
 
-.toplevel_page_loginpress-settings #wpcontent .inside .desc .loginpress-addon-promotion-desc.prom-content,
-.toplevel_page_loginpress-settings #wpcontent .inside .desc .loginpress-addon-promotion-video,
-.toplevel_page_loginpress-settings .loginpress-promotion-big-button {
+.loginpress_page_loginpress-settings #wpcontent .inside .desc .loginpress-addon-promotion-desc.prom-content,
+.loginpress_page_loginpress-settings #wpcontent .inside .desc .loginpress-addon-promotion-video,
+.loginpress_page_loginpress-settings .loginpress-promotion-big-button {
 	padding-right: 0 !important;
 }
 
@@ -2012,16 +2032,15 @@ div.loginpress-multi-select {
 	background: #fff url(../img/dropdown-arrow-icon.svg) right 15px center no-repeat;
 }
 
-.styledSelect {
+/* Custom select UI — settings page only (style.css also loads on Help/Users). */
+.loginpress_page_loginpress-settings .styledSelect {
 	cursor: pointer;
 	vertical-align: middle;
-	padding: 13px 15px 13px 15px;
+	padding: 12px 15px 13px 15px;
 	padding-inline-end: 40px;
-	line-height: 2;
 	min-height: 30px;
 	border: 2px solid #D2DDF2;
 	height: 50px;
-	width: 100%;
 	font-family: Poppins, sans-serif;
 	max-width: 450px;
 	color: #5C7697;
@@ -2031,35 +2050,34 @@ div.loginpress-multi-select {
 	-moz-appearance: none;
 	appearance: none;
 	border-radius: 5px;
-	box-shadow: none;
 	outline: none !important;
 	box-shadow: none !important;
 	width: 100%;
 	background: #fff url(../img/dropdown-arrow-icon.svg) right 15px center no-repeat;
 }
 
-html[dir="rtl"] .styledSelect {
+html[dir="rtl"] .loginpress_page_loginpress-settings .styledSelect {
 	background: #fff url(../img/dropdown-arrow-icon.svg) left 15px center no-repeat;
 }
 
-.styledSelect:hover {
+.loginpress_page_loginpress-settings .styledSelect:hover {
 	border-color: #B0C4EC;
 }
 
-.styledSelect.active {
+.loginpress_page_loginpress-settings .styledSelect.active {
 	border-color: #5C7697 !important;
 	box-shadow: none;
 }
 
-.s-hidden {
+.loginpress_page_loginpress-settings .s-hidden {
 	display: none !important;
 }
 
-.select {
+.loginpress_page_loginpress-settings .select {
 	position: relative;
 }
 
-body .options {
+.loginpress_page_loginpress-settings .options {
 	display: none;
 	position: absolute;
 	top: calc(100% + 2px);
@@ -2086,7 +2104,12 @@ body .options {
 	max-width: 450px;
 }
 
-body .options li {
+.loginpress_page_loginpress-settings .options.is-dropup {
+	top: auto;
+	bottom: calc(100% + 2px);
+}
+
+.loginpress_page_loginpress-settings .options li {
 	margin: 0;
 	padding: 10px 15px;
 	font-size: 14px;
@@ -2100,31 +2123,43 @@ body .options li {
 	text-align: start;
 }
 
-body .options li:first-child {
+.loginpress_page_loginpress-settings .options li .loginpress-select-option {
+	background: none;
+	border: none;
+	color: inherit;
+	cursor: pointer;
+	display: block;
+	font: inherit;
+	padding: 0;
+	text-align: inherit;
+	width: 100%;
+}
+
+.loginpress_page_loginpress-settings .options li:first-child {
 	border-top: 0;
 }
 
-body .options li:hover,
-body .options li.active {
+.loginpress_page_loginpress-settings .options li:hover,
+.loginpress_page_loginpress-settings .options li.active {
 	background-color: #f1f5fe;
 	text-decoration: none;
 	position: relative;
 }
 
-.options li::before {
+.loginpress_page_loginpress-settings .options li::before {
 	display: none !important;
 }
 
-.options li[rel=""] {
+.loginpress_page_loginpress-settings .options li[rel=""] {
 	display: none;
 }
 
-.styledSelect .text-ellipses {
+.loginpress_page_loginpress-settings .styledSelect .text-ellipses {
 	color: rgba(92, 119, 151, 0.5);
 	font-size: 14px;
 }
 
-.styledSelect .text-ellipses.valueAdded {
+.loginpress_page_loginpress-settings .styledSelect .text-ellipses.valueAdded {
 	color: #5C7697;
 }
 
@@ -2142,7 +2177,6 @@ body .options li.active {
 .loginpress-license-settings table tr td .description {
 	font-size: 14px;
 	font-family: Poppins, sans-serif;
-	font-size: 14px;
 	line-height: 24px;
 	margin: 4px 0 0 1px;
 	max-width: 450px;
@@ -2150,7 +2184,6 @@ body .options li.active {
 }
 
 .loginpress-license-settings table tr td .button-secondary {
-	border: none;
 	background-color: #516885 !important;
 	border: 1px solid #516885 !important;
 	padding: 13px 25px;
@@ -2172,7 +2205,6 @@ body .options li.active {
 }
 
 .loginpress-license-settings table tr .loginpress-license-desc {
-	font-size: 14px;
 	font-family: Poppins, sans-serif;
 	color: #5C7697;
 	font-size: 14px;
@@ -2246,12 +2278,13 @@ body .options li.active {
 	cursor: pointer
 }
 
-.loginpress_page_loginpress-help #wpcontent .loginpress-help-page .loginpress-log-file {
+.loginpress_page_loginpress-help .loginpress-help-page .loginpress-log-copy,
+.loginpress_page_loginpress-help .loginpress-help-page .loginpress-log-file {
 	border: 1px solid #07003B !important;
 	background-color: #2c3d53 !important;
-	padding: 13px 25px;
+	padding: 10px 25px;
 	font-size: 16px;
-	line-height: 24px;
+	line-height: 36px !important;
 	font-weight: 600;
 	color: #fff !important;
 	font-family: Poppins, sans-serif;
@@ -2261,7 +2294,10 @@ body .options li.active {
 	text-shadow: none;
 	box-shadow: none !important;
 }
-
+.loginpress_page_loginpress-help .loginpress-help-page :is(.loginpress-log-copy, .loginpress-log-file) .dashicons{
+	color: inherit !important;
+}
+.loginpress_page_loginpress-help #wpcontent .loginpress-help-page .loginpress-log-copy:hover,
 .loginpress_page_loginpress-help #wpcontent .loginpress-help-page .loginpress-log-file:hover {
 	background-color: #fff !important;
 	color: #2c3d53 !important;
@@ -2314,7 +2350,6 @@ body .options li.active {
 
 .loginpress_page_loginpress-import-export #wpcontent .loginpress-import-export-page .export_setting .loginpress-export,
 .loginpress_page_loginpress-import-export #wpcontent .loginpress-import-export-page .import_setting .loginpress-import {
-	border: none;
 	background-color: #2c3d53;
 	padding: 12px 24px;
 	font-size: 16px;
@@ -2343,7 +2378,7 @@ body .options li.active {
 	display: none;
 }
 
-.toplevel_page_loginpress-settings #loginpress_limit_login_log tbody tr:last-child th {
+.loginpress_page_loginpress-settings #loginpress_limit_login_log tbody tr:last-child th {
 	border-bottom: 1px solid #D2DDF2 !important;
 }
 
@@ -2373,23 +2408,31 @@ html[dir="rtl"] .folded .loginpress-video-popup {
 }
 
 .loginpress-cross {
+	appearance: none;
+	background: none;
+	border: none;
 	cursor: pointer;
-	position: fixed;
-	inset-inline-end: 32px;
-	top: 44px;
-	width: 32px;
 	height: 32px;
+	inset-inline-end: 32px;
 	opacity: 1;
-	z-index: 2;
+	padding: 0;
+	position: fixed;
+	top: 44px;
 	transition: all 0.3s;
+	width: 32px;
+	z-index: 2;
 }
 
 .loginpress-video-overlay {
+	appearance: none;
+	background: none;
+	border: none;
+	height: 100%;
+	left: 0;
+	padding: 0;
 	position: fixed;
 	top: 0;
-	left: 0;
 	width: 100%;
-	height: 100%;
 }
 
 
@@ -2466,7 +2509,9 @@ html[dir="rtl"] .folded .loginpress-video-popup {
 	line-height: 32px;
 	font-family: Poppins, sans-serif;
 }
-
+.loginpress_page_loginpress-addons #wpcontent .loginpress-addons-wrap > h2 + #loginpress-notices-container:empty + #loginpress-addons-root{
+	margin-top: 20px;
+}
 body.loginpress_page_loginpress-addons .main_notice_msg {
 	margin: 0 0 40px;
 	color: #424A67;
@@ -2482,7 +2527,103 @@ body.loginpress_page_loginpress-addons .main_notice_msg {
 	display: flex;
 	flex-wrap: wrap;
 	box-sizing: border-box;
-	gap: 28px;
+	gap: 30px;
+}
+
+/* Pre-React Add-ons skeleton (mirrors .loginpress-extension card grid). */
+#loginpress-addons-root .loginpress-addons-skeleton__card {
+	background: #fff;
+	border-radius: 8px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 289px;
+	padding: 25px;
+	width: calc(33.33333% - 20px);
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__header {
+	align-items: center;
+	border-bottom: 1px solid #424a6726;
+	display: flex;
+	gap: 16px;
+	padding-bottom: 17px;
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__bone {
+	background: #e2e5e7;
+	border-radius: 4px;
+	display: block;
+	overflow: hidden;
+	position: relative;
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__bone::before {
+	animation: loginpress-addons-skeleton-shimmer 1.2s infinite;
+	background: linear-gradient(to right, transparent 0%, #f4f4f4 50%, transparent 100%);
+	content: "";
+	height: 100%;
+	left: -150px;
+	position: absolute;
+	top: 0;
+	width: 150px;
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__thumb {
+	flex-shrink: 0;
+	height: 64px;
+	width: 80px;
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__title {
+	flex: 1;
+	height: 20px;
+	max-width: 160px;
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__line {
+	height: 14px;
+	width: 100%;
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__line--short {
+	width: 72%;
+}
+
+#loginpress-addons-root .loginpress-addons-skeleton__button {
+	border-radius: 5px;
+	height: 48px;
+	margin-top: auto;
+	width: 100%;
+}
+
+@keyframes loginpress-addons-skeleton-shimmer {
+	0% {
+		left: -150px;
+	}
+
+	100% {
+		left: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#loginpress-addons-root .loginpress-addons-skeleton__bone::before {
+		animation: none;
+	}
+}
+
+@media screen and (max-width: 950px) {
+	#loginpress-addons-root .loginpress-addons-skeleton__card {
+		width: calc(50% - 15px);
+	}
+}
+
+@media screen and (max-width: 600px) {
+	#loginpress-addons-root .loginpress-addons-skeleton__card {
+		width: 100%;
+	}
 }
 
 #loginpress_limit_login_attempts .ip_add_remove .regular-text {
@@ -2495,7 +2636,7 @@ body.loginpress_page_loginpress-addons .main_notice_msg {
 .loginpress-extension {
 	float: none;
 	box-sizing: border-box;
-	width: calc(33% - 15px);
+	width: calc(33.33333% - 20px);
 	display: inline-flex;
 	flex-direction: column;
 	height: auto;
@@ -2508,10 +2649,11 @@ body.loginpress_page_loginpress-addons .main_notice_msg {
 	overflow: hidden;
 	padding: 25px;
 }
-.loginpress-extension p:has(.button){
+.loginpress-extension p:has(.button),
+.loginpress-extension p:has(a.button-primary) {
 	margin-top: auto;
-	padding-top: 30px;
 	padding-bottom: 0;
+	padding-top: 30px;
 }
 #wpbody-content .loginpress-extension button.loginpress-uninstall-pro-addon{
 	margin-top: auto;
@@ -2552,23 +2694,65 @@ position: static;
 transform: translate(0);
 }
 #wpbody-content .loginpress-extension button.loginpress-active-pro-addon:hover,
-#wpbody-content .loginpress-extension button.loginpress-active-pro-addon:focus,
-#wpbody-content .loginpress-extension p button.loginpress-active-pro-addon:hover,
-#wpbody-content .loginpress-extension p button.loginpress-active-pro-addon:focus{
-	background-color: #1F693F;
+#wpbody-content .loginpress-extension p button.loginpress-active-pro-addon:hover {
+	background-color: #1f693f;
 	color: #fff;
 }
-#wpbody-content .loginpress-extension p button.loginpress-uninstall-pro-addon:focus,
-#wpbody-content .loginpress-extension button.loginpress-uninstall-pro-addon:focus,
+
+#wpbody-content .loginpress-extension button.loginpress-active-pro-addon:focus-visible,
+#wpbody-content .loginpress-extension p button.loginpress-active-pro-addon:focus-visible {
+	outline: 2px solid #1f693f;
+	outline-offset: 2px;
+}
+
 #wpbody-content .loginpress-extension button.loginpress-uninstall-pro-addon:hover,
-#wpbody-content .loginpress-extension p button.loginpress-uninstall-pro-addon:hover{
-	background-color: #07003B;
+#wpbody-content .loginpress-extension p button.loginpress-uninstall-pro-addon:hover {
+	background-color: #07003b;
 	color: #fff;
 }
-body.loginpress_page_loginpress-addons .loginpress-extension .loginpress_addons_links {
+
+#wpbody-content .loginpress-extension button.loginpress-uninstall-pro-addon:focus-visible,
+#wpbody-content .loginpress-extension p button.loginpress-uninstall-pro-addon:focus-visible {
+	outline: 2px solid #07003b;
+	outline-offset: 2px;
+}
+body.loginpress_page_loginpress-addons .loginpress-extension .loginpress_addons_links,
+body.loginpress_page_loginpress-addons .loginpress-extension .logoinpress_addons_links {
 	position: relative;
-	background-color: #DEE5F2;
 	text-decoration: none !important;
+}
+
+/* Add-Ons React: card height, free ribbon, thumbs (PHP legacy loads these via addon_html inline CSS). */
+body.loginpress_page_loginpress-addons #wpbody-content #loginpress-addons-root .loginpress-extension {
+	min-height: 289px;
+}
+
+body.loginpress_page_loginpress-addons #wpbody-content #loginpress-addons-root .loginpress-free-add-ons h3::after {
+	background-color: #14ae5c;
+	color: #fff;
+	content: "Free";
+	font-family: Poppins, Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	font-weight: 600;
+	height: 30px;
+	line-height: 30px;
+	position: absolute;
+	right: -50px;
+	text-align: center;
+	top: -15px;
+	transform: rotate(45deg);
+	width: 100px;
+}
+
+body.loginpress_page_loginpress-addons #wpbody-content #loginpress-addons-root .loginpress-extension .logoinpress_addons_thumbnails,
+body.loginpress_page_loginpress-addons #wpbody-content #loginpress-addons-root .loginpress-extension .loginpress_addons_thumbnails {
+	height: auto;
+	margin-inline-end: 20px;
+	margin-top: 0;
+	max-height: 75px;
+	max-width: 100px;
+	vertical-align: middle;
+	width: auto;
 }
 
 .loginpress-extension h3 {
@@ -2590,37 +2774,51 @@ body.loginpress_page_loginpress-addons .loginpress-extension .loginpress_addons_
 	display: block;
 }
 
-#wpbody-content .loginpress-extension p:has(.button) {
+#wpbody-content .loginpress-extension p:has(.button),
+#wpbody-content .loginpress-extension p:has(a.button-primary) {
 	margin-top: auto;
-	padding-top: 30px;
 	padding-bottom: 0;
-}
-#wpbody-content .loginpress-extension .button-primary {
-	border: 0;
-	text-shadow: none;
-	background: #516885;
-	padding: 12px 18px;
-	height: auto;
-	font-size: 15px;
-	cursor: pointer;
-	box-shadow: none;
-	border-radius: 5px;
-	transition: background-color .3s;
-	font-size: 16px;
-	line-height: 24px;
-	color: #fff;
-	font-family: Poppins, sans-serif;
-	font-weight: 500;
-	text-decoration: none;
-	margin-top: auto;
+	padding-top: 30px;
+	text-align: center;
 }
 
-#wpbody-content .loginpress-extension .button-primary:active,
-#wpbody-content .loginpress-extension .button-primary:hover,
-#wpbody-content .loginpress-extension .button-primary:focus {
-	background: #07003B;
+#wpbody-content .loginpress-extension .button-primary {
+	background: #516885;
+	border: 0;
+	border-radius: 5px;
 	box-shadow: none;
-	outline: none;
+	box-sizing: border-box;
+	color: #fff;
+	cursor: pointer;
+	display: block;
+	font-family: Poppins, Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	font-weight: 500;
+	height: auto;
+	line-height: 1.5;
+	margin-top: auto;
+	padding: 12px 20px;
+	text-align: center;
+	text-decoration: none;
+	text-shadow: none;
+	transition: background-color .3s;
+	width: 100%;
+}
+
+#wpbody-content .loginpress-extension .button-primary:hover {
+	background: #07003b;
+	box-shadow: none;
+}
+
+#wpbody-content .loginpress-extension .button-primary:active {
+	background: #07003b;
+	box-shadow: none;
+}
+
+#wpbody-content .loginpress-extension .button-primary:focus-visible {
+	box-shadow: none;
+	outline: 2px solid #07003b;
+	outline-offset: 2px;
 }
 
 body #loginpress_limit_login_attempts [id*="loginpress_limit_log"] tbody td,
@@ -2709,8 +2907,8 @@ tr.list-active {
 
 /* Right to left content styling */
 
-[dir="rtl"] .toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .inside .loginpress-social-login-tab-wrapper,
-[dir="rtl"] .toplevel_page_loginpress-settings .inside [class*="tab-wrapper"] {
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .inside .loginpress-social-login-tab-wrapper,
+[dir="rtl"] .loginpress_page_loginpress-settings .inside [class*="tab-wrapper"] {
 	display: flex;
 	width: 100%;
 	flex-wrap: wrap;
@@ -2736,7 +2934,7 @@ tr.list-active {
 	left: -15px;
 }
 
-[dir="rtl"] .toplevel_page_loginpress-settings #wpcontent .inside .video a {
+[dir="rtl"] .loginpress_page_loginpress-settings #wpcontent .inside .video a {
 	right: auto;
 	left: 0;
 }
@@ -2760,9 +2958,10 @@ tr.list-active {
 	left: 0;
 }
 
-[dir="rtl"] .loginpress_page_loginpress-addons #wpbody-content .addon_cards_wraper .loginpress_addons_links .loginpress_addons_thumbnails {
-	margin-right: 0;
+[dir="rtl"] .loginpress_page_loginpress-addons #wpbody-content .addon_cards_wraper .loginpress_addons_links .loginpress_addons_thumbnails,
+[dir="rtl"] .loginpress_page_loginpress-addons #wpbody-content .addon_cards_wraper .logoinpress_addons_links .loginpress_addons_thumbnails {
 	margin-left: 20px;
+	margin-right: 0;
 }
 
 tr.enable_pass_strength,
@@ -2776,22 +2975,8 @@ body[class*="page_loginpress"] #wpbody-content .loginpress-addons-wrap{
     max-width: 1260px;
     margin-inline: auto;
 	width: 100%;
+	padding-inline-end: 20px;
 }
-/* @media (min-width: 1380px) {
-	body[class*="page_loginpress"] #wpbody-content .wrap {
-		max-width: 1370px;
-		width: 100%;
-		margin: auto;
-	}
-}
-
-@media (max-width: 1650px) {
-	body[class*="page_loginpress"] #wpbody-content .wrap {
-		max-width: 1170px;
-		width: 100%;
-		margin: auto;
-	}
-} */
 
 .loginpress-new-tag {
 	background: #E33B3B;
@@ -2799,7 +2984,6 @@ body[class*="page_loginpress"] #wpbody-content .loginpress-addons-wrap{
 	display: inline-block;
 	font-size: 10px;
 	font-weight: 600;
-	text-align: left;
 	text-align: center;
 	color: #fff;
 	top: 10px;
@@ -2838,15 +3022,14 @@ body[class*="page_loginpress"] #wpbody-content .loginpress-addons-wrap{
 }
 
 .loginpress-notification-bar {
-	margin-left: -20px;
+	margin-inline-start: -20px;
 	order: -3;
 	position: sticky;
 	top: 32px;
 	border-top: 3px solid #F6366A;
-	background: #F3F5FD;
 	color: #3C50E0;
 	text-align: center;
-	z-index: 1;
+	z-index: 10;
 	padding-inline: 40px;
 	transition: all 0.3s ease;
 	background: #F0F0F0;
@@ -2857,7 +3040,7 @@ body[class*="page_loginpress"] #wpbody-content .loginpress-addons-wrap{
 	margin-top: 0;
 }
 
-#wpcontent:has(.loginpress-notification-bar) .loginpress-header-wrapper {
+body:not(.toplevel_page_loginpress-dashboard, .admin_page_loginpress-welcome) #wpcontent:has(.loginpress-notification-bar) .loginpress-header-wrapper {
 	margin-top: -32px;
 	position: relative;
 	z-index: 2;
@@ -2955,10 +3138,14 @@ body[class*="page_loginpress"] #wpbody-content .loginpress-addons-wrap{
 	margin-block: 17px 15px;
 }
 
-body.toplevel_page_loginpress-settings {
+body.loginpress_page_loginpress-settings {
 	overflow-y: scroll;
 }
 
+
+#loginpress-settings-root, #loginpress-dashboard-container {
+	min-height: 700px;
+}
 .loginpress-integration-body h3 {
 	font-weight: 600;
 	font-size: 16px;
@@ -2975,30 +3162,6 @@ body.toplevel_page_loginpress-settings {
 	width: 100% !important;
 }
 
-
-#wpbody-content .loginpress-admin-setting .loginpress-integration-button,
-.loginpress-integration-comingsoon {
-	border-radius: 4px;
-	padding-top: 7px;
-	padding-right: 10px;
-	padding-bottom: 7px;
-	padding-left: 10px;
-	display: inline-block;
-	background: #3C50E0;
-	color: #fff;
-	font-family: Poppins;
-	font-weight: 500;
-	font-size: 14px;
-	line-height: 1;
-	cursor: pointer;
-	border: 1px solid #3C50E0;
-	text-decoration: none;
-}
-
-.loginpress-integration-comingsoon {
-	cursor: default;
-}
-
 .loginpress-integration-foot {
 	margin-top: auto;
 }
@@ -3007,7 +3170,7 @@ body.toplevel_page_loginpress-settings {
 	background: #fff;
 	color: #3C50E0;
 }
-.toplevel_page_loginpress-settings #loginpress_autologin_users tbody tr .loginpress_autologin_code input{
+.loginpress_page_loginpress-settings #loginpress_autologin_users tbody tr .loginpress_autologin_code input{
 	opacity: 1;
 }
 .loginpress-shortcode-field input[type=text]:is(:read-only,:disabled) {
@@ -3048,7 +3211,7 @@ body.toplevel_page_loginpress-settings {
 
 @media screen and (min-width: 768px) {
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 		display: flex !important;
 		flex-direction: column;
@@ -3066,7 +3229,7 @@ body.toplevel_page_loginpress-settings {
 		width: 100%;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting > .loginpress-settings {
 		background-color: #fff;
 		width: calc(100% - 225px);
@@ -3074,14 +3237,13 @@ body.toplevel_page_loginpress-settings {
 		padding-right: 20px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 		width: 210px;
 	}
 
-	.toplevel_page_loginpress-settings #wpcontent .inside .video a {
+	.loginpress_page_loginpress-settings #wpcontent .inside .video a {
 		padding: 15px 15px 15px 45px;
-		top: -45px;
 		font-size: 14px;
 		line-height: 22px;
 		position: relative;
@@ -3090,15 +3252,15 @@ body.toplevel_page_loginpress-settings {
 		margin: 0;
 	}
 
-	.toplevel_page_loginpress-settings #wpcontent .inside .video a:before {
+	.loginpress_page_loginpress-settings #wpcontent .inside .video a:before {
 		left: 10px;
 	}
 
-	.toplevel_page_loginpress-settings #wpcontent .inside .desc > * {
+	.loginpress_page_loginpress-settings #wpcontent .inside .desc > * {
 		padding-right: 0;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr th,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr th,
 	.loginpress-license-settings table tr th,
 	.loginpress-import-export-page table tr th {
 		font-size: 14px;
@@ -3128,28 +3290,28 @@ body.toplevel_page_loginpress-settings {
 		padding: 7px 10px;
 	}
 
-	.toplevel_page_loginpress-settings #wpcontent .inside .desc p {
+	.loginpress_page_loginpress-settings #wpcontent .inside .desc p {
 		font-size: 14px;
 		line-height: 20px;
 		margin-top: 0;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab {
 		font-size: 13px;
 		line-height: 20px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span {
 		font-size: 10px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-addon-promotion-video .inside {
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-addon-promotion-video .inside {
 		display: block;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td .description {
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td .description {
 		font-size: 13px;
 		line-height: 20px;
 	}
@@ -3161,10 +3323,6 @@ body.toplevel_page_loginpress-settings {
 	body #wpcontent input[type="file"] {
 		padding: 6px 15px;
 	}
-
-	/* body[class*="loginpress_page_loginpress"] #wpbody-content {
-		padding-top: 110px !important;
-	} */
 
 	#wpbody-content .loginpress-admin-setting a.loginpress-premium {
 		font-size: 13px;
@@ -3209,23 +3367,23 @@ body.toplevel_page_loginpress-settings {
 }
 
 @media screen and (min-width: 768px) {
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 		display: flex !important;
 	}
 }
 
 @media screen and (min-width: 1025px) {
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 		display: block !important;
 	}
 
-	[dir="rtl"] .toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
+	[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
 	[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab {
 		padding-right: 57px;
 		padding-left: 15px;
 	}
 
-	[dir="rtl"] .toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
+	[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
 	[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after {
 		left: auto;
 		right: 15px;
@@ -3234,35 +3392,35 @@ body.toplevel_page_loginpress-settings {
 
 @media screen and (max-width: 1024px) {
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting {
 		flex-direction: column;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-settings,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 		width: calc(100% - 20px);
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-settings {
 		margin-top: 0;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 		flex-direction: row;
 		padding-top: 0;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list {
 		display: flex;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab {
 		background-color: rgb(255 255 255 / 50%);
 		padding: 55px 5px 15px 5px;
@@ -3275,19 +3433,19 @@ body.toplevel_page_loginpress-settings {
 		padding-right: 30px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab:after {
 		left: 50%;
 		top: 15px;
 		transform: translateX(-50%);
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list span {
 		display: none;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset {
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset {
 		max-width: 100%;
 	}
 
@@ -3343,8 +3501,10 @@ body.toplevel_page_loginpress-settings {
 	}
 
 	#wpcontent .loginpress-header-wrapper .loginpress-header-container .loginpress-header-cta a.loginpress-documentation:before {
-		background-position: -78px -1px;
-		margin-right: 0;
+		filter: brightness(0) saturate(100%) invert(13%) sepia(87%) saturate(1603%) hue-rotate(223deg) brightness(96%) contrast(101%);
+		margin: 0;
+		width: 24px;
+		height: 24px;
 	}
 
 	#wpcontent .loginpress-header-wrapper {
@@ -3352,8 +3512,8 @@ body.toplevel_page_loginpress-settings {
 		background-size: 88px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after {
 		left: 50%;
@@ -3429,17 +3589,17 @@ body.toplevel_page_loginpress-settings {
 		height: 200px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting {
 		flex-direction: column;
 		padding: 0;
 	}
 
-	body.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting {
+	body.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting {
 		padding-right: 20px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper {
 		width: 100%;
 		padding-top: 0;
@@ -3454,7 +3614,7 @@ body.toplevel_page_loginpress-settings {
 		border-top: 1px solid #daddde;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-settings {
 		background-color: transparent;
 		width: 100%;
@@ -3467,12 +3627,12 @@ body.toplevel_page_loginpress-settings {
 		min-width: 230px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-main,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-main,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-main {
 		position: relative;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list {
 		display: block;
 		width: 100%;
@@ -3481,7 +3641,7 @@ body.toplevel_page_loginpress-settings {
 		min-width: fit-content;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab {
 		background-color: rgb(255 255 255 / 100%);
 		padding: 15px 15px 15px 46px;
@@ -3526,11 +3686,11 @@ body.toplevel_page_loginpress-settings {
 		transform: translateY(-50%) rotate(180deg);
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-settings-heading {
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-settings-heading {
 		display: none;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab:after {
 		left: 15px;
 		top: 50%;
@@ -3540,7 +3700,7 @@ body.toplevel_page_loginpress-settings {
 		background-size: 150px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr th,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr th,
 	.loginpress-license-settings table tr th,
 	.loginpress-import-export-page table tr th {
 		padding: 10px 0 0;
@@ -3578,8 +3738,8 @@ body.toplevel_page_loginpress-settings {
 		padding-left: 15px !important;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label p,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label {
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label p,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-settings .form-table tr td fieldset label {
 		font-size: 13px;
 	}
 
@@ -3589,58 +3749,58 @@ body.toplevel_page_loginpress-settings {
 		display: block;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after {
 		background-position: -61px -42px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after {
 		background-position: -81px -42px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after {
 		background-position: -20px 0;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after {
 		background-position: -64px -21px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after {
 		background-position: -85px -21px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after {
 		background-position: -102px -82px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after {
 		background-position: -123px -82px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after {
 		background-position: -30px -21px;
 		width: 16px;
 		height: 21px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after {
 		left: 15px;
@@ -3649,54 +3809,54 @@ body.toplevel_page_loginpress-settings {
 		height: 21px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after {
 		background-position: -17px -42px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after {
 		background-position: -39px -41px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after {
 		background-position: -102px -43px;
 		height: 20px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after {
 		background-position: -123px -43px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after {
 		background-position: -101px -63px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after {
 		background-position: -122px -64px;
 	}
 
-	.toplevel_page_loginpress-settings #wpcontent .rename_login_slug td .loginpress-hidelogin-slug-wrapper input {
+	.loginpress_page_loginpress-settings #wpcontent .rename_login_slug td .loginpress-hidelogin-slug-wrapper input {
 		padding-left: 5px !important;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after {
 		background-position: -107px -23px;
 	}
 
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
-	.toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
+	.loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
 	.loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after {
 		background-position: -128px -23px;
@@ -3714,12 +3874,12 @@ body.toplevel_page_loginpress-settings {
 		margin: 0 0 0 15px !important;
 	}
 
-	[dir="rtl"] .toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab {
+	[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab {
 		text-align: right;
 		padding: 15px 46px 15px 15px;
 	}
 
-	[dir="rtl"] .toplevel_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after {
+	[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after {
 		right: 15px;
 		left: auto;
 		top: 50%;
@@ -3744,6 +3904,17 @@ body.toplevel_page_loginpress-settings {
 	}
 }
 
+@media (max-width: 767px) {
+	.loginpress-integration-container {
+		flex-wrap: wrap;
+		gap: 30px;
+	}
+	.loginpress-integration-card {
+		width: calc(50% - 15px);
+		padding: 15px;
+	}
+}
+
 @media (max-width: 480px) {
 	.loginpress-integration-container {
 		flex-wrap: wrap;
@@ -3753,4 +3924,115 @@ body.toplevel_page_loginpress-settings {
 	.loginpress-integration-card {
 		width: 100%;
 	}
+	.loginpress-extension{
+		width: 100%;
+	}
+}
+/* RTL: keep icon sprite offsets from being mirrored. */
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .nav-tab:after {
+	background-position: -87px -62px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover .nav-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list .nav-tab.nav-tab-active:after {
+	background-position: -116px -62px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab:after {
+	background-position: 0 0 !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_autologin-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_autologin-tab.nav-tab-active:after {
+	background-position: -29px 0 !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab:after {
+	background-position: -94px -31px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_hidelogin-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_hidelogin-tab.nav-tab-active:after {
+	background-position: -124px -31px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab:after {
+	background-position: -41px -31px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_limit_login_attempts-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_limit_login_attempts-tab.nav-tab-active:after {
+	background-position: -66px -31px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab:after {
+	background-position: -25px -62px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_login_redirects-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_login_redirects-tab.nav-tab-active:after {
+	background-position: -57px -61px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab:after {
+	background-position: -149px -62px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_social_logins-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_social_logins-tab.nav-tab-active:after {
+	background-position: -180px -62px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab:after {
+	background-position: -149px -120px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_integration_settings-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_integration_settings-tab.nav-tab-active:after {
+	background-position: -180px -120px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab:after {
+	background-position: -157px -32px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_pro_license-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_pro_license-tab.nav-tab-active:after {
+	background-position: -188px -32px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab:after {
+	background-position: -150px -90px !important;
+}
+
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-settings #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list:hover #loginpress_captcha_settings-tab:after,
+[dir="rtl"] .loginpress_page_loginpress-license #wpbody-content .loginpress-admin-setting .loginpress-tabs-wrapper .settings-tabs-list #loginpress_captcha_settings-tab.nav-tab-active:after {
+	background-position: -181px -91px !important;
 }

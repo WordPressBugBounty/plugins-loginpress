@@ -1,11 +1,11 @@
 === LoginPress | wp-login Custom Login Page Customizer ===
-Requires at least: 4.0
-Tested up to: 7.0
+Requires at least: 6.6
+Tested up to: 7.2
 Contributors: WPBrigade, hiddenpearls, AbdulWahab610
 Donate link: https://loginpress.pro/pricing/?utm_source=loginpress-lite
 Author URI: https://wpbrigade.com/?utm_source=loginpress-lite&utm_medium=author-url-link
 Tags: wp-login, login, login customizer, custom login, wordpress login,
-Stable tag: 6.2.5
+Stable tag: 7.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,9 @@ We have a collection of great Free and Pro addons that makes LoginPress more pow
 After going through this extensive list of features you can imagine Why LoginPress is the best login page customizer in the WordPress market.
 
 > <strong>Beautify and Innovate your WordPress login page without any coding knowledge!</strong>
+
+
+If an administrator chooses **Allow & Continue**, this plugin sends the selected usage and diagnostic data categories described on the opt-in screen to WPBrigade. Choosing **Skip** sends one initial activation record, which may include administrator contact details, site and environment diagnostics, product settings, and active-plugin information; no ongoing telemetry is sent. Choosing opt-out disables future telemetry.
 
 == Languages compatible ==
 * Arabic
@@ -235,7 +238,73 @@ Please report security bugs found in the source code of the LoginPress plugin th
 32. Custom Login page (Photographers theme) Example #22 [Pro feature](hhttps://loginpress.pro/pricing?utm_source=wp-org&utm_medium=screenshots&utm_campaign=pro-upgrade&utm_content=Photographers+theme)
 33. Custom Login page (Company theme) Example #23 with Captcha [Pro feature](https://loginpress.pro/pricing?utm_source=wp-org&utm_medium=screenshots&utm_campaign=pro-upgrade&utm_content=Company+theme)
 
+== External services ==
+
+LoginPress connects to the following third-party services:
+
+= YouTube =
+Used for help and how-to videos on the LoginPress admin screens (Settings, Welcome screen, Customizer), and for the optional YouTube video background on the login page. When one of these screens is opened, or the login page has a YouTube background, the browser loads the YouTube IFrame Player API and embed (youtube.com) and video thumbnails (img.youtube.com). When an admin enters a YouTube background video in the Customizer, the site checks that the video's thumbnail exists at img.youtube.com. No personal data is sent beyond what any embedded video receives (IP address, browser data).
+Terms: https://www.youtube.com/t/terms - Privacy: https://policies.google.com/privacy
+
+= Google Fonts =
+The LoginPress admin screens load the Poppins font from fonts.googleapis.com / fonts.gstatic.com. The visitor's browser requests the font, which sends its IP address and user agent to Google.
+Terms: https://developers.google.com/fonts/terms - Privacy: https://policies.google.com/privacy
+
+= WPBrigade notifications =
+To show plugin notices in the WordPress admin, LoginPress periodically requests notifications from wpbrigade.com. The request includes the notification channel ID and key; no user data is sent.
+
+= WPBrigade deactivation feedback =
+If an admin chooses to send feedback when deactivating LoginPress, the selected reason, details, admin email, site URL, site language, and WordPress, PHP and LoginPress versions are sent to https://wpbrigade.com/. Nothing is sent unless the admin submits the form.
+
+= WPBrigade telemetry (opt-in) =
+If the site admin opts in, LoginPress sends non-sensitive usage data (site URL, WordPress/PHP/plugin versions, active theme and plugins, admin email) to https://app.telemetry.wpbrigade.com/. Nothing is sent without opt-in.
+
+Privacy policy for WPBrigade services: https://wpbrigade.com/privacy-policy/ - Terms: https://wpbrigade.com/terms-and-conditions/
+
 == Changelog ==
+
+= 7.0.0 – 2026-12-01 =
+* Major Update: LoginPress 7.0 brings a brand-new Dashboard, smarter registration options, built-in error logs, and stronger login security.
+* Notice: LoginPress 7.1 will no longer support LoginPress Pro 5.x and older. If you are using an older version of LoginPress Pro, please update to the latest version to keep all Pro features working.
+* New Feature: Introduced a new Dashboard with an at-a-glance overview of your settings, recent activity, and key stats. The LoginPress menu now opens the Dashboard, and Settings has its own submenu.
+* New Feature: Added a "Register with Email Only" option, so new users can sign up with just their email address.
+* New Feature: Added an Error Logs screen on the Help page to view, search, filter, download, and clear LoginPress errors, with automatic cleanup of old logs.
+* New Feature: Added a Welcome screen that guides you through setup after installing or updating LoginPress.
+* New Feature: Added new Customizer color controls for dark login designs: body text, message field, and error/warning message colors, with a low-contrast warning.
+* New Feature: Added Italian translation.
+* New Feature: Added the "Trust Proxy IP Headers" setting for sites behind Cloudflare or another reverse proxy. [Pro feature]
+* New Feature: Added TikTok Login, so visitors can sign up and log in with their TikTok account. [Pro feature]
+* New Feature: Introduced the Register Fields add-on to add extra fields (text, checkboxes, file uploads, and more) to the registration form with a drag-and-drop builder. [Pro feature]
+* New Feature: Added Honeypot spam protection that silently blocks bots on login, registration, and lost password forms. [Pro feature]
+* New Feature: Introduced Block by Country (powered by MaxMind) to block or allow visitors by country on the login page or across the entire site. [Pro feature]
+* New Feature: Added WooCommerce Block Checkout support for CAPTCHA, Honeypot, and Social Login. [Pro feature]
+* New Feature: Added Connected Accounts, so users can link or unlink their social accounts from their profile. [Pro feature]
+* New Feature: Added Last Login tracking on the Users screen and IP Geolocation for Limit Login Attempts. [Pro feature]
+* New Feature: Added IP address restriction and concurrent session limits for Auto Login links. [Pro feature]
+* Enhancement: Settings are now organized into Login, Registration, and Password tabs.
+* Enhancement: Import/Export now includes all LoginPress settings (excluding the site specific secrets).
+* Enhancement: Email domain restrictions now also apply to WooCommerce, Easy Digital Downloads, BuddyPress, BuddyBoss, LearnDash, and LifterLMS registration forms, and support international (Unicode) domains.
+* Enhancement: Password Strength now shows only the rules you have enabled, and each integration's toggle controls its registration form.
+* Enhancement: Login Order (Email only / Username only) no longer affects the WooCommerce My Account login.
+* Enhancement: Improved Customizer video background switching between YouTube, Vimeo, Dailymotion, and uploaded videos.
+* Enhancement: Improved text colors in the Default and Minimalist login designs so they are easier to read and meet accessibility standards.
+* Enhancement: Improved Multisite support, including extended username characters on network installs.
+* Enhancement: Improved right-to-left (RTL) language support and translations on the new admin screens.
+* Security: Error logs and settings exports are now protected from direct access, including on nginx servers.
+* Security: The Customizer shortcut link now only redirects administrators.
+* Security: Email domain restrictions can no longer be skipped on registration.
+* Security: Force Password Reset now also ends the active login session.
+* Bugfix: Fixed a "jQuery is not defined" error on the register and lost password screens.
+* Bugfix: Fixed Password Strength issues on Easy Digital Downloads and BuddyBoss forms, and it no longer affects Application Passwords.
+* Bugfix: Importing settings no longer changes or clears saved values, custom CSS/JS, or link placeholders.
+* Bugfix: Custom error messages now also appear on the Hide Login custom login URL.
+* Bugfix: The Customizer "Close" button now returns to the LoginPress settings page.
+* Bugfix: Restrict Domains now keeps every valid entry and clearly shows invalid ones.
+* Bugfix: Fixed the new user notification email losing its recipient when another plugin changes it.
+* Bugfix: The Dashboard login preview now shows the login page even when a security plugin redirects logged-in users.
+* Bugfix: A logo wider than the login form now stays inside the form.
+* Compatibility: Compatible with WordPress 7.2.
+* Compatibility: Compatible with PHP 8.5.
 
 = 6.2.5 – 2026-07-10 =
 * Enhancement: Refined admin notice handling so notifications appear only in the relevant context.
@@ -465,6 +534,10 @@ Please report security bugs found in the source code of the LoginPress plugin th
 For more detail on changelog visit [LoginPress.Pro](https://loginpress.pro/changelog/)
 
 == Upgrade Notice ==
+
+= 7.0.0 =
+* LoginPress Pro 7.0 requires LoginPress 7.0. Behind Cloudflare or a reverse proxy? Visitor IPs now come from REMOTE_ADDR; turn on Trust Proxy IP Headers in LoginPress > Settings if it was not turned on automatically.
+* LoginPress 7.1 will no longer support LoginPress Pro 5.x and older. Please update LoginPress Pro to the latest version.
 
 = 6.2.5 =
 * Upgrade Carefully, LoginPress 6.2 is packed with major enhancements and performance improvements.

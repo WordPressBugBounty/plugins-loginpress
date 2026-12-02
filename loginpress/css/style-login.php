@@ -19,8 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @var string $loginpress_preset Set the default preset value.
  * @since 3.0.5
  */
-$loginpress_preset        = get_option( 'customize_presets_settings', true );
-$loginpress_default_theme = true === $loginpress_preset && ( empty( $this->loginpress_key ) && empty( $this->loginpress_setting ) ) ? 'minimalist' : 'default1';
+$loginpress_preset = loginpress_get_customize_preset();
 
 /**
  * Get option array.
@@ -30,7 +29,6 @@ $loginpress_default_theme = true === $loginpress_preset && ( empty( $this->login
  * @since 3.0.3
  */
 $loginpress_array   = (array) get_option( 'loginpress_customization' );
-$loginpress_preset  = get_option( 'customize_presets_settings', $loginpress_default_theme );
 $loginpress_setting = get_option( 'loginpress_setting' );
 
 /**
@@ -49,50 +47,74 @@ if ( ! function_exists( 'loginpress_get_option_key' ) ) {
 	/**
 	 * Get option key value from array.
 	 *
+	 * @version 7.0.0
 	 * @param string $loginpress_key Key to search for.
 	 * @param array  $loginpress_array Array to search in.
 	 * @return string|false Value if found, false otherwise.
 	 */
 	function loginpress_get_option_key( $loginpress_key, $loginpress_array ) {
 
-		if ( array_key_exists( $loginpress_key, $loginpress_array ) ) {
-
-			if ( 'loginpress_custom_css' === $loginpress_key ) {
-				return $loginpress_array[ $loginpress_key ];
-			} else {
-				$value = $loginpress_array[ $loginpress_key ];
-
-				// Normalize checkbox values for known checkbox settings.
-				// Convert 1/'1' to true, 0/'0' to false for checkbox fields.
-				// This handles cases where WordPress stores boolean true as integer 1.
-				$checkbox_keys = array(
-					'setting_logo_display',
-					'setting_form_display_bg',
-					'loginpress_display_bg',
-					'loginpress_display_bg_video',
-					'loginpress_show_love',
-					'lp_random_bg_img_check',
-					'footer_display_text',
-					'back_display_text',
-					'login_copy_right_display',
-					'background_video_muted',
-				);
-
-				if ( ! is_bool( $value ) && in_array( $loginpress_key, $checkbox_keys, true ) ) {
-					if ( 1 === $value || '1' === $value ) {
-						$value = true;
-					} elseif ( 0 === $value || '0' === $value || false === $value || '' === $value ) {
-						$value = false;
-					}
-				}
-
-				// Preserve boolean and integer values, only escape strings.
-				if ( is_bool( $value ) || is_int( $value ) ) {
-					return $value;
-				}
-				return esc_js( $value );
-			}
+		if ( ! array_key_exists( $loginpress_key, $loginpress_array ) ) {
+			return;
 		}
+
+		if ( 'loginpress_custom_css' === $loginpress_key ) {
+			return $loginpress_array[ $loginpress_key ];
+		}
+
+		$value = loginpress_normalize_checkbox_option_value(
+			$loginpress_key,
+			$loginpress_array[ $loginpress_key ]
+		);
+
+		// Preserve boolean and integer values, only escape strings.
+		if ( is_bool( $value ) || is_int( $value ) ) {
+			return $value;
+		}
+		return esc_js( $value );
+	}
+}
+
+if ( ! function_exists( 'loginpress_normalize_checkbox_option_value' ) ) {
+	/**
+	 * Normalize known checkbox option values to booleans when stored as 1/0.
+	 *
+	 * @since 7.0.0
+	 * @param string $loginpress_key Option key.
+	 * @param mixed  $value          Stored value.
+	 * @return mixed
+	 */
+	function loginpress_normalize_checkbox_option_value( $loginpress_key, $value ) {
+		if ( is_bool( $value ) ) {
+			return $value;
+		}
+
+		$checkbox_keys = array(
+			'setting_logo_display',
+			'setting_form_display_bg',
+			'loginpress_display_bg',
+			'loginpress_display_bg_video',
+			'loginpress_show_love',
+			'lp_random_bg_img_check',
+			'footer_display_text',
+			'back_display_text',
+			'login_copy_right_display',
+			'background_video_muted',
+		);
+
+		if ( ! in_array( $loginpress_key, $checkbox_keys, true ) ) {
+			return $value;
+		}
+
+		if ( 1 === $value || '1' === $value ) {
+			return true;
+		}
+
+		if ( 0 === $value || '0' === $value || false === $value || '' === $value ) {
+			return false;
+		}
+
+		return $value;
 	}
 }
 
@@ -290,6 +312,7 @@ $loginpress_btn_hover_color             = loginpress_get_option_key( 'button_hov
 $loginpress_btn_hover_bg                = loginpress_get_option_key( 'button_hover_color', $loginpress_array );
 $loginpress_btn_hover_border            = loginpress_get_option_key( 'button_hover_border', $loginpress_array );
 $loginpress_background_color            = loginpress_get_option_key( 'setting_background_color', $loginpress_array );
+$loginpress_body_text_color             = loginpress_sanitize_color( loginpress_get_option_key( 'body_text_color', $loginpress_array ) );
 $loginpress_background_repeat           = loginpress_get_option_key( 'background_repeat_radio', $loginpress_array );
 $loginpress_background_position         = loginpress_get_option_key( 'background_position', $loginpress_array );
 $loginpress_background_position         = isset( $loginpress_background_position ) ? str_replace( '-', ' ', $loginpress_background_position ) : '';
@@ -313,6 +336,14 @@ $loginpress_form_field_label            = loginpress_get_option_key( 'textfield_
 $loginpress_form_remember_label         = loginpress_get_option_key( 'remember_me_label_size', $loginpress_array );
 $loginpress_welcome_bg_color            = loginpress_get_option_key( 'message_background_color', $loginpress_array );
 $loginpress_welcome_bg_border           = loginpress_get_option_key( 'message_background_border', $loginpress_array );
+$loginpress_welcome_text_color          = loginpress_sanitize_color( loginpress_get_option_key( 'message_text_color', $loginpress_array ) );
+$loginpress_error_bg_color              = loginpress_sanitize_color( loginpress_get_option_key( 'error_background_color', $loginpress_array ) );
+$loginpress_error_text_color            = loginpress_sanitize_color( loginpress_get_option_key( 'error_text_color', $loginpress_array ) );
+$loginpress_error_border_color          = loginpress_sanitize_color( loginpress_get_option_key( 'error_border_color', $loginpress_array ) );
+$loginpress_welcome_border_color        = loginpress_sanitize_color( loginpress_get_option_key( 'message_border_color', $loginpress_array ) );
+$loginpress_warning_border_color        = loginpress_sanitize_color( loginpress_get_option_key( 'warning_border_color', $loginpress_array ) );
+$loginpress_warning_bg_color            = loginpress_sanitize_color( loginpress_get_option_key( 'warning_background_color', $loginpress_array ) );
+$loginpress_warning_text_color          = loginpress_sanitize_color( loginpress_get_option_key( 'warning_text_color', $loginpress_array ) );
 $loginpress_footer_display              = loginpress_get_option_key( 'footer_display_text', $loginpress_array );
 $loginpress_footer_decoration           = loginpress_get_option_key( 'login_footer_text_decoration', $loginpress_array );
 $loginpress_footer_text_color           = loginpress_get_option_key( 'login_footer_color', $loginpress_array );
@@ -366,11 +397,33 @@ $loginpress_bg_video                    = wp_get_attachment_url( $loginpress_bg_
 $loginpress_bg_video_size               = loginpress_get_option_key( 'background_video_object', $loginpress_array );
 $loginpress_bg_video_position           = loginpress_get_option_key( 'video_obj_position', $loginpress_array );
 $loginpress_bg_video_muted              = loginpress_bg_option( 'background_video_muted', $loginpress_array );
-$loginpress_theme_tem                   = get_option( 'customize_presets_settings', true );
-$loginpress_theme_tem                   = 'default1' === $loginpress_theme_tem ? 'default1' : $loginpress_theme_tem;
+$loginpress_theme_tem                   = $loginpress_preset;
 $loginpress_video_voice                 = ( true === $loginpress_bg_video_muted ) ? 'muted' : '';
 $loginpress_login_copy_right_           = loginpress_get_option_key( 'login_copy_right_display', $loginpress_array );
+// Presets that put text on a light surface of their own; see the Body Text Color fallbacks below.
+$loginpress_light_card_presets = array( 'default1', 'default3', 'default4', 'default6', 'default7', 'default8', 'default10', 'default17' );
+$loginpress_light_form_presets = array_merge( $loginpress_light_card_presets, array( 'minimalist' ) );
+// The language switcher sits inside #login; on these presets that area is light.
+$loginpress_light_lang_presets = array( 'default3', 'default4', 'default6', 'default7', 'default8', 'default10', 'default17' );
+// Their light card can't be replaced by the form background (white !important card, white inner panel).
+$loginpress_fixed_card_presets = array( 'default6', 'default17' );
+$loginpress_light_page_presets = array( 'default3', 'default6', 'default8', 'default10', 'default17' );
+$loginpress_show_love_position = loginpress_get_option_key( 'show_love_position', $loginpress_array );
+$loginpress_page_is_light      = in_array( $loginpress_theme_tem, $loginpress_light_page_presets, true );
+$has_youtube_bg                = isset( $loginpress_bg_video_medium )
+	&& 'youtube' === $loginpress_bg_video_medium
+	&& ! empty( $loginpress_bg_yt_video_id );
+$has_media_bg                  = 'media' === $loginpress_bg_video_medium && ! empty( $loginpress_bg_video );
 
+if ( $loginpress_display_bg_video && ( $has_youtube_bg || $has_media_bg ) ) {
+	add_filter(
+		'login_body_class',
+		static function ( $classes ) {
+			$classes[] = 'loginpress-external-video-bg';
+			return $classes;
+		}
+	);
+}
 $loginpress_get_logo_width_mobile  = loginpress_get_option_key( 'customize_logo_width_mobile', $loginpress_array );
 $loginpress_get_logo_height_mobile = loginpress_get_option_key( 'customize_logo_height_mobile', $loginpress_array );
 $loginpress_get_form_width_mobile  = loginpress_get_option_key( 'customize_form_width_mobile', $loginpress_array );
@@ -378,10 +431,17 @@ $loginpress_get_form_width_mobile  = loginpress_get_option_key( 'customize_form_
 $loginpress_desktop_logo_w_int = absint( $loginpress_get_logo_width );
 $loginpress_desktop_logo_h_int = absint( $loginpress_get_logo_height );
 $loginpress_desktop_form_w_int = absint( $loginpress_form_width );
+// Enforce a usable form width floor (control may store lower values while typing).
+if ( $loginpress_desktop_form_w_int > 0 && $loginpress_desktop_form_w_int < 200 ) {
+	$loginpress_desktop_form_w_int = 200;
+}
 
 $loginpress_mobile_logo_w_int = absint( $loginpress_get_logo_width_mobile );
 $loginpress_mobile_logo_h_int = absint( $loginpress_get_logo_height_mobile );
 $loginpress_mobile_form_w_int = absint( $loginpress_get_form_width_mobile );
+if ( $loginpress_mobile_form_w_int > 0 && $loginpress_mobile_form_w_int < 200 ) {
+	$loginpress_mobile_form_w_int = 200;
+}
 
 $loginpress_effective_logo_w_mobile = $loginpress_mobile_logo_w_int > 0 ? $loginpress_mobile_logo_w_int : $loginpress_desktop_logo_w_int;
 $loginpress_effective_logo_h_mobile = $loginpress_mobile_logo_h_int > 0 ? $loginpress_mobile_logo_h_int : $loginpress_desktop_logo_h_int;
@@ -442,7 +502,7 @@ body.login{
 	--loginpress-logo-h-sm: <?php echo esc_attr( $loginpress_logo_height_sm ); ?>;
 	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_form_width ) ) : ?>
-	--loginpress-form-mw: <?php echo esc_attr( loginpress_check_px( $loginpress_form_width ) ); ?>;
+	--loginpress-form-mw: <?php echo esc_attr( loginpress_check_px( (string) $loginpress_desktop_form_w_int ) ); ?>;
 	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_form_width_sm ) ) : ?>
 	--loginpress-form-mw-sm: <?php echo esc_attr( $loginpress_form_width_sm ); ?>;
@@ -555,8 +615,11 @@ input[type=checkbox]:checked::before{
 }
 <?php endif; ?>
 <?php if ( 'minimalist' === $loginpress_theme_tem ) : ?>
+	#registerform,
+	#lostpasswordform,
+	#resetpassform,
 	#loginform, html body.login .wishlistmember-loginform div#login form#loginform{
-		
+
 		<?php if ( ! empty( $loginpress_form_display_bg ) && true === $loginpress_form_display_bg ) : ?>
 		background-color: transparent;
 		<?php endif; ?>
@@ -587,7 +650,7 @@ body.login #loginpress_video-background-wrapper{
 		width: calc(50% + 130px) !important;
 		height: 100% !important;
 		z-index: 1;
-		
+
 		transform: translate(0, 0 );
 
 	<?php endif; ?>
@@ -599,7 +662,7 @@ body.login #loginpress_video-background-wrapper{
 		width: 50% !important;
 		height: 100% !important;
 		z-index: 1;
-		
+
 		transform: translate(0, 0 );
 	<?php endif; ?>
 	<?php if ( 'default10' === $loginpress_theme_tem ) : ?>
@@ -694,6 +757,9 @@ body.login {
 	<?php if ( ! empty( $loginpress_background_color ) ) : ?>
 	background-color: <?php echo esc_attr( $loginpress_background_color ); ?>;
 	<?php endif; ?>
+	<?php if ( ! empty( $loginpress_body_text_color ) && ! $loginpress_page_is_light ) : ?>
+	color: <?php echo esc_attr( $loginpress_body_text_color ); ?>;
+	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_background_repeat ) ) : ?>
 	background-repeat: <?php echo esc_attr( $loginpress_background_repeat ); ?>;
 	<?php endif; ?>
@@ -705,6 +771,122 @@ body.login {
 	<?php endif; ?>
 	position: relative;
 }
+<?php
+/**
+ * Body text color fallbacks for text that presets and core color directly.
+ * Skipped when the element has its own color setting, so that setting wins.
+ * Labels need no check: the label color settings use more specific selectors.
+ *
+ * Body text color is meant for a dark page, so it only reaches text that sits on
+ * the page. Where a preset puts text on a light surface of its own, that text keeps
+ * the preset's (or core's) color:
+ * - Light card: #login, its form and the links below it sit on a light card or panel.
+ *   When the form has its own background (color, image or transparent), that background
+ *   replaces the card, so the text follows Body Text Color again. Default 6 (white
+ *   !important card) and Default 17 (white .login-container inside #login) keep their
+ *   light card: there a form color or image paints only the form, so only the labels follow.
+ * - Language switcher: it sits inside #login, so it is light wherever that area is.
+ * - Light form: as above, plus Minimalist, whose white form holds the labels while the
+ *   links sit on the page.
+ * - Light page: the page area around the form stays light whatever Background Color says
+ *   (the preset sends that color to its image panel or veils the form half).
+ * The info, error and warning boxes keep core's text while their background is the light default.
+ * Mirrored in customize-controls.js (loginpress_body_text_css); keep the preset lists in sync.
+ */
+if ( ! empty( $loginpress_body_text_color ) ) :
+	$loginpress_card_is_fixed = in_array( $loginpress_theme_tem, $loginpress_fixed_card_presets, true );
+	// The form's own background. A transparent form shows what is behind it, so it only counts
+	// where that is the (dark) page: not on a light page, nor on a fixed light card.
+	$loginpress_form_has_surface = true === $loginpress_form_display_bg
+		? ! $loginpress_page_is_light && ! $loginpress_card_is_fixed
+		: ( ! empty( $loginpress_form_background_clr ) || ! empty( $loginpress_form_background_img ) );
+	// On a fixed light card the form color paints the form only; the links stay on the card.
+	$loginpress_card_has_surface    = $loginpress_form_has_surface && ! $loginpress_card_is_fixed;
+	$loginpress_labels_on_page      = $loginpress_form_has_surface || ! in_array( $loginpress_theme_tem, $loginpress_light_form_presets, true );
+	$loginpress_links_on_page       = $loginpress_card_has_surface || ! in_array( $loginpress_theme_tem, $loginpress_light_card_presets, true );
+	$loginpress_body_text_selectors = array();
+	if ( $loginpress_card_has_surface || ! in_array( $loginpress_theme_tem, $loginpress_light_lang_presets, true ) ) {
+		$loginpress_body_text_selectors[] = 'body.login #language-switcher label';
+	}
+	if ( $loginpress_labels_on_page ) {
+		// Scoped to the area that is dark: the whole #login, or only the form on a fixed light card.
+		$loginpress_text_scope            = $loginpress_links_on_page ? 'body.login #login' : 'body.login #loginform';
+		$loginpress_body_text_selectors[] = $loginpress_text_scope;
+		$loginpress_body_text_selectors[] = $loginpress_text_scope . ' label';
+		if ( empty( $loginpress_form_remember_label ) ) {
+			// Some presets color Remember Me with a more specific selector.
+			$loginpress_body_text_selectors[] = 'body.login form .forgetmenot label';
+		}
+	}
+	if ( $loginpress_links_on_page ) {
+		if ( empty( $loginpress_footer_text_color ) ) {
+			$loginpress_body_text_selectors[] = 'body.login #nav';
+			$loginpress_body_text_selectors[] = 'body.login #nav a';
+		}
+		if ( empty( $loginpress_back_text_color ) ) {
+			$loginpress_body_text_selectors[] = 'body.login #backtoblog a';
+			$loginpress_body_text_selectors[] = 'body.login .privacy-policy-page-link > a.privacy-policy-link';
+		}
+	}
+	// The copyright strip has a light background of its own in the presets.
+	if ( empty( $loginpress_copyright_text_color ) && ! empty( $loginpress_copyright_background_color ) ) {
+		$loginpress_body_text_selectors[] = 'body.login .copyRight';
+	}
+	// With Copyright on, "Powered by" sits on the preset's strip and keeps the preset's colors
+	// (the free presets' strip is light #efefef). Without it, it sits on the page.
+	$loginpress_love_on_strip      = true === $loginpress_login_copy_right_ && empty( $loginpress_copyright_background_color );
+	$loginpress_love_on_light_page = in_array( $loginpress_theme_tem, array( 'default6', 'default10', 'default17' ), true )
+		|| ( 'left' === $loginpress_show_love_position && in_array( $loginpress_theme_tem, array( 'default3', 'default8' ), true ) );
+	$loginpress_love_on_body_text  = true === $loginpress_login_copy_right_ ? ! $loginpress_love_on_strip : ! $loginpress_love_on_light_page;
+	if ( empty( $loginpress_show_love_text_color ) && $loginpress_love_on_body_text ) {
+		$loginpress_body_text_selectors[] = 'body.login .loginpress-show-love';
+		$loginpress_body_text_selectors[] = 'body.login .loginpress-show-love a';
+	}
+	$loginpress_love_strip_fallback = $loginpress_love_on_strip && in_array( $loginpress_theme_tem, array( 'default1', 'minimalist' ), true );
+
+	$loginpress_card_text_selectors = array();
+	if ( ! $loginpress_labels_on_page ) {
+		$loginpress_card_text_selectors[] = 'body.login #login';
+	}
+	if ( empty( $loginpress_welcome_text_color ) && empty( $loginpress_welcome_bg_color ) ) {
+		$loginpress_card_text_selectors[] = 'body.login .message';
+		$loginpress_card_text_selectors[] = 'body.login .success';
+		$loginpress_card_text_selectors[] = 'body.login .custom-message';
+	}
+	if ( empty( $loginpress_error_text_color ) && empty( $loginpress_error_bg_color ) ) {
+		$loginpress_card_text_selectors[] = 'body.login #login_error';
+		$loginpress_card_text_selectors[] = 'body.login .notice-error';
+	}
+	if ( empty( $loginpress_warning_text_color ) && empty( $loginpress_warning_bg_color ) ) {
+		$loginpress_card_text_selectors[] = 'body.login .notice-warning';
+	}
+	?>
+	<?php if ( ! empty( $loginpress_body_text_selectors ) ) : ?>
+		<?php echo implode( ', ', $loginpress_body_text_selectors ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static selectors. ?> {
+	color: <?php echo esc_attr( $loginpress_body_text_color ); ?>;
+}
+	<?php endif; ?>
+	<?php if ( ! empty( $loginpress_card_text_selectors ) ) : ?>
+		<?php echo implode( ', ', $loginpress_card_text_selectors ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static selectors. ?> {
+	color: #3c434a;
+}
+	<?php endif; ?>
+	<?php if ( empty( $loginpress_copyright_text_color ) && empty( $loginpress_copyright_background_color ) ) : ?>
+/* Keeps the light preset strip readable; zero specificity, so a preset's own copyright color wins. */
+:where(body.login .copyRight) {
+	color: #3c434a;
+}
+	<?php endif; ?>
+	<?php if ( empty( $loginpress_show_love_text_color ) && $loginpress_love_strip_fallback ) : ?>
+/* "Powered by" on the light strip; zero specificity, so a preset's own show-love colors win. */
+:where(body.login .loginpress-show-love) {
+	color: #222;
+}
+:where(body.login .loginpress-show-love a) {
+	color: #263466;
+}
+	<?php endif; ?>
+<?php endif; ?>
 .login h1{
 	<?php if ( ! empty( $loginpress_logo_display ) && true === $loginpress_logo_display ) : ?>
 	display: none <?php echo esc_attr( loginpress_important() ); ?>;
@@ -739,8 +921,8 @@ body.login {
 }
 /**
  * WordPress 6.7 campatibility
- * @since 3.3.0 
- * @version 3.3.0 
+ * @since 3.3.0
+ * @version 3.3.0
 */
 .login h1 a,
 .login .wp-login-logo a{
@@ -751,6 +933,8 @@ body.login {
 	overflow: hidden;
 	white-space: nowrap;
 	margin-inline: auto;
+	/* A logo wider than the form would overflow to the right; keep it inside and centered. */
+	max-width: 100%;
 }
 <?php if ( ! empty( $loginpress_logo_img ) ) : ?>
 	.login h1 a.bb-login-title:has(.bs-cs-login-title), .login.bb-login #login>h1>a {
@@ -768,7 +952,7 @@ body.login {
 .wp-core-ui #login  .button-primary,
 body.wp-core-ui #login .two-factor-email-resend .button{
 	<?php if ( ! empty( $loginpress_btn_bg ) ) : ?>
-	background: <?php echo esc_attr( $loginpress_btn_bg ); ?>;
+	background-color: <?php echo esc_attr( $loginpress_btn_bg ); ?>;
 	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_btn_border ) ) : ?>
 	border-color: <?php echo esc_attr( $loginpress_btn_border ); ?>;
@@ -791,8 +975,9 @@ if ( ! function_exists( 'loginpress_rgba2hex' ) ) {
 	 *  - RGB/RGBA: numeric (0-255) or percentage (0% - 100%).
 	 *  - Alpha: 0-1 or percentage (e.g. 50%).
 	 *
+	 * @version 7.0.0
 	 * @param string $color Color string.
-	 * @param bool   $include_alpha If true, include alpha byte in returned HEX (always appended if input has alpha or rgba provided). Default false.
+	 * @param bool   $include_alpha If true, include_once alpha byte in returned HEX (always appended if input has alpha or rgba provided). Default false.
 	 * @return string|false HEX string like #RRGGBB or #RRGGBBAA, or false on invalid input.
 	 */
 	function loginpress_rgba2hex( $color, $include_alpha = false ) {
@@ -802,121 +987,159 @@ if ( ! function_exists( 'loginpress_rgba2hex' ) ) {
 
 		$color = trim( $color );
 
-		// HEX: #RGB, #RGBA, #RRGGBB, #RRGGBBAA.
-		if ( preg_match( '/^#([a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i', $color, $m ) ) {
-			$hex = $m[1];
-
-			// Expand short formats.
-			if ( strlen( $hex ) === 3 ) {
-				$r = str_repeat( $hex[0], 2 );
-				$g = str_repeat( $hex[1], 2 );
-				$b = str_repeat( $hex[2], 2 );
-				$a = null;
-			} elseif ( strlen( $hex ) === 4 ) {
-				$r = str_repeat( $hex[0], 2 );
-				$g = str_repeat( $hex[1], 2 );
-				$b = str_repeat( $hex[2], 2 );
-				$a = str_repeat( $hex[3], 2 );
-			} elseif ( strlen( $hex ) === 6 ) {
-				$r = substr( $hex, 0, 2 );
-				$g = substr( $hex, 2, 2 );
-				$b = substr( $hex, 4, 2 );
-				$a = null;
-			} else { // 8
-				$r = substr( $hex, 0, 2 );
-				$g = substr( $hex, 2, 2 );
-				$b = substr( $hex, 4, 2 );
-				$a = substr( $hex, 6, 2 );
-			}
-
-			$result = '#' . strtoupper( $r . $g . $b );
-
-			if ( $include_alpha ) {
-				if ( null === $a ) {
-					$result .= 'FF';
-				} else {
-					$result .= strtoupper( $a );
-				}
-			}
-
-			return $result;
+		$hex_result = loginpress_hex_color_to_hex( $color, $include_alpha );
+		if ( false !== $hex_result ) {
+			return $hex_result;
 		}
 
-		// rgb() or rgba(). Support formats like:
-		// rgb(255, 0, 0) | rgba(255,0,0,0.5) | rgb(100%,0%,0%) | rgba(100% 0% 0% / 50%).
-		// We'll normalize by replacing commas with spaces and handling slash alpha.
+		return loginpress_rgb_color_to_hex( $color, $include_alpha );
+	}
+}
+
+if ( ! function_exists( 'loginpress_hex_color_to_hex' ) ) {
+	/**
+	 * Convert a HEX color string to #RRGGBB or #RRGGBBAA.
+	 *
+	 * @since 7.0.0
+	 * @param string $color         Color string.
+	 * @param bool   $include_alpha Whether to append alpha.
+	 * @return string|false
+	 */
+	function loginpress_hex_color_to_hex( $color, $include_alpha = false ) {
+		if ( ! preg_match( '/^#([a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i', $color, $m ) ) {
+			return false;
+		}
+
+		$hex = $m[1];
+		$len = strlen( $hex );
+
+		if ( 3 === $len ) {
+			$r = str_repeat( $hex[0], 2 );
+			$g = str_repeat( $hex[1], 2 );
+			$b = str_repeat( $hex[2], 2 );
+			$a = null;
+		} elseif ( 4 === $len ) {
+			$r = str_repeat( $hex[0], 2 );
+			$g = str_repeat( $hex[1], 2 );
+			$b = str_repeat( $hex[2], 2 );
+			$a = str_repeat( $hex[3], 2 );
+		} elseif ( 6 === $len ) {
+			$r = substr( $hex, 0, 2 );
+			$g = substr( $hex, 2, 2 );
+			$b = substr( $hex, 4, 2 );
+			$a = null;
+		} else {
+			$r = substr( $hex, 0, 2 );
+			$g = substr( $hex, 2, 2 );
+			$b = substr( $hex, 4, 2 );
+			$a = substr( $hex, 6, 2 );
+		}
+
+		$result = '#' . strtoupper( $r . $g . $b );
+
+		if ( $include_alpha ) {
+			$result .= null === $a ? 'FF' : strtoupper( $a );
+		}
+
+		return $result;
+	}
+}
+
+if ( ! function_exists( 'loginpress_rgb_channel_to_int' ) ) {
+	/**
+	 * Convert an rgb/rgba channel (number or percent) to 0-255.
+	 *
+	 * @since 7.0.0
+	 * @param string $val Channel value.
+	 * @return int
+	 */
+	function loginpress_rgb_channel_to_int( $val ) {
+		$val = trim( $val );
+		if ( substr( $val, -1 ) === '%' ) {
+			$v = floatval( rtrim( $val, '%' ) );
+			$v = max( 0, min( 100, $v ) );
+			return (int) round( $v * 2.55 );
+		}
+
+		$v = floatval( $val );
+		$v = max( 0, min( 255, $v ) );
+		return (int) round( $v );
+	}
+}
+
+if ( ! function_exists( 'loginpress_parse_rgb_alpha' ) ) {
+	/**
+	 * Parse an rgb/rgba alpha token to 0.0-1.0.
+	 *
+	 * @since 7.0.0
+	 * @param string|null $alpha_raw Alpha token or null.
+	 * @return float
+	 */
+	function loginpress_parse_rgb_alpha( $alpha_raw ) {
+		if ( null === $alpha_raw ) {
+			return 1.0;
+		}
+
+		$alpha_raw = trim( $alpha_raw );
+		if ( substr( $alpha_raw, -1 ) === '%' ) {
+			$a = floatval( rtrim( $alpha_raw, '%' ) ) / 100.0;
+		} else {
+			$a = floatval( $alpha_raw );
+			if ( $a > 1 ) {
+				$a = min( 1.0, $a );
+			}
+		}
+
+		return max( 0.0, min( 1.0, $a ) );
+	}
+}
+
+if ( ! function_exists( 'loginpress_rgb_color_to_hex' ) ) {
+	/**
+	 * Convert rgb()/rgba() color strings to HEX.
+	 *
+	 * @since 7.0.0
+	 * @param string $color         Color string.
+	 * @param bool   $include_alpha Whether to append alpha.
+	 * @return string|false
+	 */
+	function loginpress_rgb_color_to_hex( $color, $include_alpha = false ) {
 		$norm = preg_replace( '/\s+/', ' ', trim( str_replace( ',', ' ', $color ) ) );
-		// Support slash-separated alpha (CSS4): "rgb(255 255 255 / 0.5)".
-		if ( preg_match( '/^rgba?\(\s*([^\)]+)\s*\)$/i', $norm, $parts ) ) {
-			$inside = $parts[1];
-
-			// If slash present, split channels and alpha.
-			$alpha = null;
-			if ( strpos( $inside, '/' ) !== false ) {
-				list( $channels_part, $alpha_part ) = array_map( 'trim', explode( '/', $inside, 2 ) );
-				$channels                           = preg_split( '/\s+/', $channels_part );
-				$alpha_raw                          = $alpha_part;
-			} else {
-				$chunks = preg_split( '/\s+/', $inside );
-				// Last element might be alpha if there are 4.
-				if ( count( $chunks ) === 4 ) {
-					$alpha_raw = array_pop( $chunks );
-					$channels  = $chunks;
-				} else {
-					$channels  = $chunks;
-					$alpha_raw = null;
-				}
-			}
-
-			if ( count( $channels ) !== 3 ) {
-				return false;
-			}
-
-			// Helper to convert a channel (either "255" or "50%") to 0-255 int.
-			$conv_channel = function ( $val ) {
-				$val = trim( $val );
-				if ( substr( $val, -1 ) === '%' ) {
-					$v = floatval( rtrim( $val, '%' ) );
-					$v = max( 0, min( 100, $v ) );
-					return (int) round( $v * 2.55 ); // 100% -> 255.
-				}
-				// numeric value.
-				$v = floatval( $val );
-				$v = max( 0, min( 255, $v ) );
-				return (int) round( $v );
-			};
-
-			$r = $conv_channel( $channels[0] );
-			$g = $conv_channel( $channels[1] );
-			$b = $conv_channel( $channels[2] );
-
-			// Alpha conversion: support "50%" or "0.5".
-			$a = 1.0;
-			if ( null !== $alpha_raw ) {
-				$alpha_raw = trim( $alpha_raw );
-				if ( substr( $alpha_raw, -1 ) === '%' ) {
-					$a = floatval( rtrim( $alpha_raw, '%' ) ) / 100.0;
-				} else {
-					$a = floatval( $alpha_raw );
-					// If somebody passed 50 by mistake for alpha, it's ambiguous; treat >1 as 1.
-					if ( $a > 1 ) {
-						$a = min( 1.0, $a );
-					}
-				}
-				$a = max( 0.0, min( 1.0, $a ) );
-			}
-
-			$hex = sprintf( '#%02X%02X%02X', $r, $g, $b );
-
-			if ( $include_alpha ) {
-				$alpha_hex = sprintf( '%02X', (int) round( $a * 255 ) );
-				$hex      .= $alpha_hex;
-			}
-
-			return $hex;
+		if ( ! preg_match( '/^rgba?\(\s*([^\)]+)\s*\)$/i', $norm, $parts ) ) {
+			return false;
 		}
 
-		return false;
+		$inside    = $parts[1];
+		$alpha_raw = null;
+
+		if ( strpos( $inside, '/' ) !== false ) {
+			list( $channels_part, $alpha_part ) = array_map( 'trim', explode( '/', $inside, 2 ) );
+			$channels                           = preg_split( '/\s+/', $channels_part );
+			$alpha_raw                          = $alpha_part;
+		} else {
+			$chunks = preg_split( '/\s+/', $inside );
+			if ( count( $chunks ) === 4 ) {
+				$alpha_raw = array_pop( $chunks );
+			}
+			$channels = $chunks;
+		}
+
+		if ( count( $channels ) !== 3 ) {
+			return false;
+		}
+
+		$hex = sprintf(
+			'#%02X%02X%02X',
+			loginpress_rgb_channel_to_int( $channels[0] ),
+			loginpress_rgb_channel_to_int( $channels[1] ),
+			loginpress_rgb_channel_to_int( $channels[2] )
+		);
+
+		if ( $include_alpha ) {
+			$hex .= sprintf( '%02X', (int) round( loginpress_parse_rgb_alpha( $alpha_raw ) * 255 ) );
+		}
+
+		return $hex;
 	}
 }
 ?>
@@ -981,7 +1204,7 @@ body .language-switcher{
 body.wp-core-ui #login .button-primary.button-large:hover, body.wp-core-ui #login .button-primary:hover, body.wp-core-ui #login .two-factor-email-resend .button:hover, .wp-core-ui #login .wp-generate-pw:hover,
 .wp-core-ui #login  .button-primary:hover{
 	<?php if ( ! empty( $loginpress_btn_hover_bg ) ) : ?>
-	background: <?php echo esc_attr( $loginpress_btn_hover_bg ); ?>;
+	background-color: <?php echo esc_attr( $loginpress_btn_hover_bg ); ?>;
 	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_btn_hover_border ) ) : ?>
 	border-color: <?php echo esc_attr( $loginpress_btn_hover_border ); ?>;
@@ -1031,10 +1254,11 @@ body.login .wishlistmember-loginform div#login form#loginform {
 	background: transparent;
 	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_form_background_img ) ) : ?>
-	background-image: url(<?php echo esc_url( $loginpress_form_background_img ); ?>);
+	--backgrond-desktop-image: url(<?php echo esc_url( $loginpress_form_background_img ); ?>);
 	background-size: cover;
 	background-position: center;
 	<?php endif; ?>
+	background-image: var(--backgrond-desktop-image);
 	<?php if ( true !== $loginpress_form_display_bg && ! empty( $loginpress_form_background_clr ) ) : ?>
 	background-color: <?php echo esc_attr( $loginpress_form_background_clr ); ?>;
 	<?php endif; ?>
@@ -1061,6 +1285,7 @@ box-shadow: <?php echo esc_attr( loginpress_box_shadow( $loginpress_textfield_sh
 	border-radius: <?php echo esc_attr( $loginpress_login_textfield_radius ) . 'px;'; ?>;
 	<?php endif; ?>
 	box-shadow: <?php echo esc_attr( loginpress_box_shadow( $loginpress_textfield_shadow, $loginpress_textfield_shadow_opacity, '0', $loginpress_inset ) ); ?>
+	margin-bottom: 0;
 }
 
 #lostpasswordform input[type="text"]{
@@ -1129,7 +1354,7 @@ body.login form.shake{
 }
 <?php endif; ?>
 
-.login label:not([for="rememberme"]) {
+.login form:not(#language-switcher) label:not([for="rememberme"]):not([for="pw-weak"]) {
 	<?php if ( ! empty( $loginpress_form_label_font_size ) && 'default2' !== $loginpress_preset ) : ?>
 	font-size: <?php echo esc_attr( $loginpress_form_label_font_size ) . 'px;'; ?>
 	<?php endif; ?>
@@ -1183,8 +1408,9 @@ body.login form.shake{
 	<?php endif; ?>
 	<?php $loginpress_forget_form_bg_img = apply_filters( 'loginpress_lostpassword_form_background_image', $loginpress_forget_form_bg_img ); ?>
 	<?php if ( ! empty( $loginpress_forget_form_bg_img ) ) : ?>
-	background-image: url(<?php echo esc_url( $loginpress_forget_form_bg_img ); ?>);
+	--backgrond-desktop-image: url(<?php echo esc_url( $loginpress_forget_form_bg_img ); ?>);
 	<?php endif; ?>
+	background-image: var(--backgrond-desktop-image);
 	<?php if ( ! empty( $loginpress_forget_form_bg_clr ) ) : ?>
 	background-color: <?php echo esc_attr( $loginpress_forget_form_bg_clr ); ?>;
 	<?php endif; ?>
@@ -1242,7 +1468,7 @@ body.login form.shake{
 	<?php if ( ! empty( $loginpress_welcome_bg_border ) ) : ?>
 	border: <?php echo esc_attr( $loginpress_welcome_bg_border ); ?>;
 	<?php else : ?>
-	border-left: 4px solid #00a0d2;
+	border-inline-start: 4px solid <?php echo esc_attr( ! empty( $loginpress_welcome_border_color ) ? $loginpress_welcome_border_color : '#00a0d2' ); ?>;
 	<?php endif; ?>
 
 	<?php if ( ! empty( $loginpress_welcome_bg_color ) ) : ?>
@@ -1251,12 +1477,62 @@ body.login form.shake{
 	background-color: #fff;
 	<?php endif; ?>
 
+	<?php if ( ! empty( $loginpress_welcome_text_color ) ) : ?>
+	color: <?php echo esc_attr( $loginpress_welcome_text_color ); ?>;
+	<?php endif; ?>
+
 	padding: 12px;
 	margin-left: 0;
 	margin-bottom: 20px;
 	-webkit-box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
 	box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
 }
+
+<?php if ( ! empty( $loginpress_welcome_text_color ) ) : ?>
+.login .message a, .login .success a, .login .custom-message a {
+	color: <?php echo esc_attr( $loginpress_welcome_text_color ); ?>;
+}
+<?php endif; ?>
+
+<?php if ( ! empty( $loginpress_error_bg_color ) || ! empty( $loginpress_error_text_color ) || ! empty( $loginpress_error_border_color ) ) : ?>
+.login #login_error, .login .notice-error {
+	<?php if ( ! empty( $loginpress_error_bg_color ) ) : ?>
+	background-color: <?php echo esc_attr( $loginpress_error_bg_color ); ?>;
+	<?php endif; ?>
+	<?php if ( ! empty( $loginpress_error_text_color ) ) : ?>
+	color: <?php echo esc_attr( $loginpress_error_text_color ); ?>;
+	<?php endif; ?>
+	<?php if ( ! empty( $loginpress_error_border_color ) ) : ?>
+	border-inline-start-color: <?php echo esc_attr( $loginpress_error_border_color ); ?>;
+	<?php endif; ?>
+}
+<?php endif; ?>
+
+<?php if ( ! empty( $loginpress_error_text_color ) ) : ?>
+.login #login_error a, .login .notice-error a {
+	color: <?php echo esc_attr( $loginpress_error_text_color ); ?>;
+}
+<?php endif; ?>
+
+<?php if ( ! empty( $loginpress_warning_bg_color ) || ! empty( $loginpress_warning_text_color ) || ! empty( $loginpress_warning_border_color ) ) : ?>
+.login .notice-warning {
+	<?php if ( ! empty( $loginpress_warning_bg_color ) ) : ?>
+	background-color: <?php echo esc_attr( $loginpress_warning_bg_color ); ?>;
+	<?php endif; ?>
+	<?php if ( ! empty( $loginpress_warning_text_color ) ) : ?>
+	color: <?php echo esc_attr( $loginpress_warning_text_color ); ?>;
+	<?php endif; ?>
+	<?php if ( ! empty( $loginpress_warning_border_color ) ) : ?>
+	border-inline-start-color: <?php echo esc_attr( $loginpress_warning_border_color ); ?>;
+	<?php endif; ?>
+}
+<?php endif; ?>
+
+<?php if ( ! empty( $loginpress_warning_text_color ) ) : ?>
+.login .notice-warning a {
+	color: <?php echo esc_attr( $loginpress_warning_text_color ); ?>;
+}
+<?php endif; ?>
 
 .login #nav {
 	font-family: inherit;
@@ -1269,7 +1545,7 @@ body.login form.shake{
 }
 
 .login #nav a, .login #nav, .privacy-policy-page-link>a{
-	
+
 	<?php if ( ! empty( $loginpress_footer_decoration ) ) : ?>
 	text-decoration: <?php echo esc_attr( $loginpress_footer_decoration ); ?>;
 	<?php endif; ?>
@@ -1280,6 +1556,13 @@ body.login form.shake{
 	font-size: <?php echo esc_attr( $loginpress_footer_font_size . ';' ); ?>;
 	<?php endif; ?>
 
+}
+.wp-tooltip{
+	transform: translateY(3px);	
+}
+
+.login #registerform p input[type="text"]{
+	margin-bottom: 0;
 }
 
 .login form .forgetmenot label{
@@ -1306,7 +1589,7 @@ body.login form.shake{
 	font-size: <?php echo esc_attr( $loginpress_login_button_text_size . 'px;' ); ?>;
 	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_login_button_width ) ) : ?>
-	width: <?php echo esc_attr( $loginpress_login_button_width . '%;' ); ?>;
+	width: <?php echo esc_attr( $loginpress_login_button_width . '% !important;' ); ?>;
 	<?php endif; ?>
 	<?php if ( ! empty( $loginpress_login_button_radius ) ) : ?>
 	border-radius: <?php echo esc_attr( $loginpress_login_button_radius . 'px;' ); ?>;
@@ -1836,6 +2119,12 @@ body.login form .forgetmenot{
 	padding-top: 0 !important;
 	margin-top: 20px !important;
 }
+.loginpress-restriction-error{
+	margin-inline:auto;
+}
+body:is(.loginpress-locked-out, .loginpress-blacklisted) #backtoblog {
+	margin-inline: auto;
+}
 <?php
 /**
  * Load the following the Language Switcher with the language availability.
@@ -1870,16 +2159,16 @@ if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_avai
 <?php endif; ?>
 </style>
 
-<?php if ( isset( $loginpress_display_bg_video ) && $loginpress_display_bg_video && ( ! empty( $loginpress_bg_yt_video_id ) || ! empty( $loginpress_bg_video ) ) ) : ?>
-	<?php if ( ( 'default6' === $loginpress_theme_tem || 'default10' === $loginpress_theme_tem || 'default17' === $loginpress_theme_tem ) ) : ?>
+<?php if ( isset( $loginpress_display_bg_video ) && $loginpress_display_bg_video && ( $has_youtube_bg || $has_media_bg ) ) : ?>
+	<?php if ( 'default6' === $loginpress_theme_tem || 'default10' === $loginpress_theme_tem || 'default17' === $loginpress_theme_tem ) : ?>
 	<script id="loginpress-video-script">
 	document.addEventListener( 'DOMContentLoaded', function(){
 			var el = document.getElementById('login');
 			var elChild = document.createElement('div');
-			
-				<?php if ( ( isset( $loginpress_bg_video_medium ) && 'youtube' === $loginpress_bg_video_medium && ! empty( $loginpress_bg_yt_video_id ) ) ) { ?>
+
+				<?php if ( $has_youtube_bg ) { ?>
 				elChild.innerHTML = '<div id=\"loginpress_video-background-wrapper\" data-video=\"<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>\">\n</div>';
-			<?php } else { ?>
+			<?php } elseif ( $has_media_bg ) { ?>
 				elChild.innerHTML = '<video autoplay loop id=\"loginpress_video-background\" <?php echo esc_attr( $loginpress_video_voice ); ?> playsinline>\n" + "<source src=\"<?php echo esc_url( $loginpress_bg_video ); ?>\">\n" + "</video>';
 			<?php } ?>
 
@@ -1893,9 +2182,9 @@ if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_avai
 	document.addEventListener( 'DOMContentLoaded', function(){
 			var el = document.getElementsByClassName('login')[0];
 			var elChild = document.createElement('div');
-			<?php if ( ( isset( $loginpress_bg_video_medium ) && 'youtube' === $loginpress_bg_video_medium && ! empty( $loginpress_bg_yt_video_id ) ) ) { ?>
-				elChild.innerHTML = '<div id=\"loginpress_video-background-wrapper\" style=\"background-image: url(https://img.youtube.com/vi/<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>/maxresdefault.jpg\)" data-video=\"<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>\"></div>';
-			<?php } else { ?>
+			<?php if ( $has_youtube_bg ) { ?>
+				elChild.innerHTML = '<div id=\"loginpress_video-background-wrapper\" data-video=\"<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>\"></div>';
+			<?php } elseif ( $has_media_bg ) { ?>
 				elChild.innerHTML = '<video autoplay loop id=\"loginpress_video-background\" <?php echo esc_attr( $loginpress_video_voice ); ?> playsinline>\n" + "<source src=\"<?php echo esc_url( $loginpress_bg_video ); ?>\">\n" + "</video>';
 			<?php } ?>
 
@@ -1907,9 +2196,9 @@ if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_avai
 	document.addEventListener( 'DOMContentLoaded', function(){
 			var el = document.getElementsByClassName('login')[0];
 			var elChild = document.createElement('div');
-			<?php if ( ( isset( $loginpress_bg_video_medium ) && 'youtube' === $loginpress_bg_video_medium && ! empty( $loginpress_bg_yt_video_id ) ) ) { ?>
-				elChild.innerHTML = '<div id=\"loginpress_video-background-wrapper\" style=\"background-image: url(https://img.youtube.com/vi/<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>/maxresdefault.jpg\)" data-video=\"<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>\"></div>';
-			<?php } else { ?>
+			<?php if ( $has_youtube_bg ) { ?>
+				elChild.innerHTML = '<div id=\"loginpress_video-background-wrapper\" data-video=\"<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>\"></div>';
+			<?php } elseif ( $has_media_bg ) { ?>
 				elChild.innerHTML = '<video autoplay loop id=\"loginpress_video-background\" <?php echo esc_attr( $loginpress_video_voice ); ?> playsinline>\n" + "<source src=\"<?php echo esc_url( $loginpress_bg_video ); ?>\">\n" + "</video>';
 			<?php } ?>
 
@@ -1922,59 +2211,58 @@ if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_avai
 			var el = document.getElementsByClassName('login')[0];
 			var elChild = document.createElement('div');
 
-			<?php if ( ( isset( $loginpress_bg_video_medium ) && 'youtube' === $loginpress_bg_video_medium && ! empty( $loginpress_bg_yt_video_id ) ) ) { ?>
-				elChild.innerHTML = '<div id=\"loginpress_video-background-wrapper\" style=\"background-image: url(https://img.youtube.com/vi/<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>/maxresdefault.jpg\)" data-video=\"<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>\"></div>';
-			<?php } else { ?>
+			<?php if ( $has_youtube_bg ) { ?>
+				elChild.innerHTML = '<div id=\"loginpress_video-background-wrapper\" data-video=\"<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>\"></div>';
+			<?php } elseif ( $has_media_bg ) { ?>
 				elChild.innerHTML = '<video autoplay loop id=\"loginpress_video-background\" <?php echo esc_attr( $loginpress_video_voice ); ?> playsinline>\n" + "<source src=\"<?php echo esc_url( $loginpress_bg_video ); ?>\">\n" + "</video>';
 			<?php } ?>
 
 			// Prepend it
 			el.appendChild(elChild);
-			
+
 		}, false );
 	<?php endif; ?>
-		<?php if ( ( isset( $loginpress_bg_video_medium ) && 'youtube' === $loginpress_bg_video_medium && ! empty( $loginpress_bg_yt_video_id ) ) ) { ?>
+		<?php if ( $has_youtube_bg ) { ?>
 		document.addEventListener( 'DOMContentLoaded', function(){
-			// 1. Dynamically load the YouTube API script
-			// Dynamically load the YouTube API script
 			var tag = document.createElement('script');
 			tag.src = "https://www.youtube.com/player_api";
 			var firstScriptTag = document.getElementsByTagName('script')[0];
 			firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
+			var ytVideoId = '<?php echo esc_js( $loginpress_bg_yt_video_id ); ?>';
 			var player;
-			// Ensure that the API script is loaded and the player is initialized
+
 			YT.ready(function() {
 				var playerElement = document.getElementById('loginpress_video-background-wrapper');
 				if (playerElement) {
 					player = new YT.Player('loginpress_video-background-wrapper', {
-					width: '100%',
-					height: '100%',
-					videoId: '<?php echo esc_attr( $loginpress_bg_yt_video_id ); ?>',
-					playerVars: {
-					origin: window.location.protocol + '//' + window.location.hostname
-					},
-					events: {
-					'onReady': onPlayerReady,
-					'onStateChange': onPlayerStateChange
-					}
+						width: '100%',
+						height: '100%',
+						videoId: ytVideoId,
+						playerVars: {
+							autoplay: 1,
+							controls: 0,
+							modestbranding: 1,
+							rel: 0,
+							fs: 0,
+							loop: 1,
+							playlist: ytVideoId,
+							iv_load_policy: 3,
+							disablekb: 1,
+							playsinline: 1,
+							cc_load_policy: 0,
+							origin: window.location.protocol + '//' + window.location.hostname
+						},
+						events: {
+							'onReady': onPlayerReady
+						}
 					});
-				} else {
 				}
 			});
 
-			// Function to handle player readiness
 			function onPlayerReady(event) {
-				event.target.playVideo();  // Start the video automatically
-				event.target.mute();  // Optionally mute the video
-			}
-
-			// Function to handle player state changes
-			function onPlayerStateChange(event) {
-				if (event.data === YT.PlayerState.ENDED) {
-					player.seekTo(0);  // Restart the video
-					player.playVideo();
-				}
+				event.target.mute();
+				event.target.playVideo();
 			}
 		}, false);
 
@@ -1983,9 +2271,24 @@ if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_avai
 	<?php endif; ?>
 <?php endif; ?>
 
-<?php if ( ( isset( $loginpress_bg_video_medium ) && 'youtube' === $loginpress_bg_video_medium && ! empty( $loginpress_bg_yt_video_id ) ) ) { ?>
+<?php
+if ( $loginpress_display_bg_video && ( $has_youtube_bg || $has_media_bg ) ) {
+	?>
 	<style>
-		iframe#loginpress_video-background-wrapper{
+		body.login.loginpress-external-video-bg,
+		body.login.loginpress-external-video-bg::after,
+		body.login.loginpress-external-video-bg #login::after {
+			background-image: none !important;
+		}
+	</style>
+<?php } ?>
+
+<?php if ( $has_youtube_bg ) { ?>
+	<style>
+		div#loginpress_video-background-wrapper {
+			background-image: none !important;
+		}
+		iframe#loginpress_video-background-wrapper {
 			right: auto !important;
 	bottom: auto !important;
 	left: 50% !important;
@@ -2010,40 +2313,60 @@ if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) && ! empty( get_avai
 	}
 	}
 	</style>
-	<?php
-}
+<?php } ?>
 
+<?php
 $loginpress_enable_reg_pass_field = isset( $loginpress_setting['enable_reg_pass_field'] ) ? $loginpress_setting['enable_reg_pass_field'] : 'off';
 if ( 'off' !== $loginpress_enable_reg_pass_field ) {
 	?>
 	<style>
 		.loginpress-reg-pass-wrap-1.password-field,
 		.loginpress-reg-pass-wrap-2.password-field{
+			display: block;
+			width: 100%;
 			position: relative;
 		}
 
 		.loginpress-reg-pass-wrap-1 .custom-password-input,
 		.loginpress-reg-pass-wrap-2 .custom-password-input{
-			padding-right: 30px;
+			box-sizing: border-box;
+			width: 100%;
+			padding-inline-end: 30px;
 		}
 
 		.loginpress-reg-pass-wrap-1 .show-password-toggle,
 		.loginpress-reg-pass-wrap-2 .show-password-toggle{
 			position: absolute;
-			right: 10px;
-			top: 35%;
+			inset-inline-end: 10px;
+			top: 50%;
 			transform: translateY(-50%);
+			z-index: 2;
 			cursor: pointer;
+			pointer-events: auto;
 		}
+
+		html[dir="rtl"] .loginpress-reg-pass-wrap-1 .custom-password-input,
+		html[dir="rtl"] .loginpress-reg-pass-wrap-2 .custom-password-input{
+			padding-right: 0;
+			padding-left: 30px;
+		}
+
+		html[dir="rtl"] .loginpress-reg-pass-wrap-1 .show-password-toggle,
+		html[dir="rtl"] .loginpress-reg-pass-wrap-2 .show-password-toggle{
+			right: auto;
+			left: 10px;
+		}
+
 		.loginpress-reg-pass-wrap-1 .show-password-toggle,
 		.loginpress-reg-pass-wrap-2 .show-password-toggle{
-			color: #2271b1;
-			border-color: #2271b1;
-			background: #f6f7f7;
+			<?php if ( ! empty( $loginpress_visibility_icon_color ) ) : ?>
+				color: <?php echo esc_attr( $loginpress_visibility_icon_color ); ?> ;
+				border-color: <?php echo esc_attr( $loginpress_visibility_icon_color ); ?> ;
+			<?php endif; ?>
 			vertical-align: top;
 		}
 	</style>
-	
+
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {
 			// Find the element with the ID "nav"
@@ -2057,27 +2380,6 @@ if ( 'off' !== $loginpress_enable_reg_pass_field ) {
 			if(document.querySelector('.footer-cont').innerHTML === ''){
 				document.querySelector('.footer-wrapper').style.display = "none";
 			}
-		});
-	</script>
-	<script>
-		document.addEventListener('DOMContentLoaded', function() {
-			const passwordToggles = document.querySelectorAll('.show-password-toggle');
-				passwordToggles.forEach(function(toggle) {
-				toggle.addEventListener('click', function() {
-					const customPasswordInput = this.previousElementSibling;
-					const passwordDashicon = this.closest('span');
-
-					if (customPasswordInput.type === 'password') {
-						passwordDashicon.classList.remove('dashicons-visibility');
-						passwordDashicon.classList.add('dashicons-hidden');
-						customPasswordInput.type = 'text';
-					} else {
-						passwordDashicon.classList.add('dashicons-visibility');
-						passwordDashicon.classList.remove('dashicons-hidden');
-						customPasswordInput.type = 'password';
-					}
-				});
-			});
 		});
 	</script>
 	<?php
@@ -2105,7 +2407,7 @@ if ( 'on' === $loginpress_enable_password_strength ) {
 		}
 	}
 
-	if ( $loginpress_wp_reset && $loginpress_enabled_count >= 2 ) :
+	if ( $loginpress_wp_reset && $loginpress_enabled_count >= 1 ) :
 		?>
 		<style>
 			.pw-weak {

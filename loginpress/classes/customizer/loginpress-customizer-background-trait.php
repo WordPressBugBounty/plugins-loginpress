@@ -21,8 +21,8 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 	 *
 	 * Handles customizer background functionality for LoginPress.
 	 *
-	 * @package   LoginPress
-	 * @subpackage Traits\Customizer
+ * @package   LoginPress
+ * @subpackage Traits\Customizer
 	 * @since     6.1.0
 	 */
 	trait LoginPress_Customizer_Background {
@@ -30,9 +30,9 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 		/**
 		 * Setup background section.
 		 *
+		 * @since   1.0.0
+		 * @version 7.0.0
 		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
-		 * @since 1.0.0
-		 * @version 6.2.0
 		 * @return void
 		 */
 		private function setup_background_section( $wp_customize ) {
@@ -50,6 +50,22 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 				)
 			);
 
+			$this->loginpress_background_color_controls( $wp_customize );
+			$this->loginpress_background_image_controls( $wp_customize );
+			$this->loginpress_background_image_style_controls( $wp_customize );
+			$this->loginpress_background_random_controls( $wp_customize );
+			$this->loginpress_background_video_source_controls( $wp_customize );
+			$this->loginpress_background_video_playback_controls( $wp_customize );
+		}
+
+		/**
+		 * Background color control.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function loginpress_background_color_controls( $wp_customize ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[setting_background_color]',
 				array(
@@ -76,6 +92,45 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 					)
 				)
 			);
+
+			$wp_customize->add_setting(
+				'loginpress_customization[body_text_color]',
+				array(
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'loginpress_sanitize_color',
+				)
+			);
+
+			$wp_customize->add_control(
+				new LoginPress_Color_Picker_Alpha(
+					$wp_customize,
+					'loginpress_customization[body_text_color]',
+					array(
+						'label'       => __( 'Body Text Color:', 'loginpress' ),
+						'description' => __( 'Default text color for the login, register, and forgot password pages. Text inside the login form uses it only when the form has its own background color or image, or a transparent background. Labels, messages, and links with their own color setting keep that color.', 'loginpress' ),
+						'section'     => 'section_background',
+						'priority'    => 6,
+						'settings'    => 'loginpress_customization[body_text_color]',
+						'input_attrs' => array(
+							'name'               => 'loginpress_customization[body_text_color]',
+							'data-alpha-enabled' => 'true',
+						),
+					)
+				)
+			);
+		}
+
+		/**
+		 * Background image enable, uploads, and gallery controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function loginpress_background_image_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$wp_customize->add_setting(
 				'loginpress_customization[loginpress_display_bg]',
@@ -170,10 +225,11 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[gallery_background]',
 				array(
-					'default'    => plugins_url( 'img/gallery/img-1.jpg', LOGINPRESS_ROOT_FILE ),
-					'type'       => 'option',
-					'capability' => 'manage_options',
-					'transport'  => 'postMessage',
+					'default'           => plugins_url( 'img/gallery/img-1.jpg', LOGINPRESS_ROOT_FILE ),
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'loginpress_sanitize_image',
 				)
 			);
 
@@ -217,15 +273,27 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 					)
 				)
 			);
+		}
+
+		/**
+		 * Background repeat, position, and size style controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function loginpress_background_image_style_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			// version 1.1.21.
 			$wp_customize->add_setting(
 				'loginpress_customization[background_repeat_radio]',
 				array(
-					'default'    => 'no-repeat',
-					'type'       => 'option',
-					'capability' => 'manage_options',
-					'transport'  => 'postMessage',
+					'default'           => 'no-repeat',
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'loginpress_sanitize_select',
 				)
 			);
 
@@ -312,6 +380,17 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 
 			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_form', 10, 31 );
 			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_background', 10, 31 );
+		}
+
+		/**
+		 * Random background image controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function loginpress_background_random_controls( $wp_customize ) {
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			/**
 			 * Enable / Disable Radom Background Images with LoginPress_Radio_Control.
@@ -351,9 +430,11 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[lp_random_bg_img_upload]',
 				array(
-					'type'      => 'option',
-					'default'   => $default_backgrounds_string,
-					'transport' => 'postMessage',
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'default'           => $default_backgrounds_string,
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'loginpress_sanitize_image_list',
 				)
 			);
 
@@ -372,6 +453,16 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 
 			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_form', 7, 35 );
 			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_background', 7, 35 );
+		}
+
+		/**
+		 * Background video enable, medium, media upload, and YouTube ID.
+		 *
+		 * @vesrion 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function loginpress_background_video_source_controls( $wp_customize ) {
 			/**
 			 * Enable / Disable Background Video with LoginPress_Radio_Control.
 			 *
@@ -410,10 +501,11 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[bg_video_medium]',
 				array(
-					'default'    => 'media',
-					'type'       => 'option',
-					'capability' => 'manage_options',
-					'transport'  => 'postMessage',
+					'default'           => 'media',
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'loginpress_sanitize_select',
 				)
 			);
 
@@ -440,9 +532,10 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[background_video]',
 				array(
-					'type'       => 'option',
-					'capability' => 'manage_options',
-					'transport'  => 'postMessage',
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'absint',
 				)
 			);
 
@@ -475,7 +568,9 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[background_video_error]',
 				array(
-					'sanitize_callback' => 'sanitize_text_field',
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'sanitize_callback' => 'loginpress_sanitize_customizer_text_field',
 				)
 			);
 			/**
@@ -509,7 +604,7 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 					'type'              => 'option',
 					'capability'        => 'manage_options',
 					'transport'         => 'postMessage',
-					'sanitize_callback' => 'sanitize_text_field',
+					'sanitize_callback' => 'loginpress_sanitize_customizer_text_field',
 				)
 			);
 
@@ -527,7 +622,16 @@ if ( ! trait_exists( 'LoginPress_Customizer_Background' ) ) {
 					),
 				)
 			);
+		}
 
+		/**
+		 * Background video size, object position, and mute controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function loginpress_background_video_playback_controls( $wp_customize ) {
 			// version 1.1.21.
 			$wp_customize->add_setting(
 				'loginpress_customization[background_video_object]',

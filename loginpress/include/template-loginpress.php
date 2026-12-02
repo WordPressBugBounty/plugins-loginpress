@@ -18,7 +18,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Redirect if viewed from outside the Customizer.
 global $interim_login;
 
-if ( ! is_customize_preview() ) {
+$loginpress_dashboard_preview = class_exists( 'LoginPress_Dashboard' )
+	&& LoginPress_Dashboard::is_dashboard_login_preview_request();
+
+if ( ! is_customize_preview() && ! $loginpress_dashboard_preview ) {
+
+	if ( ! empty( $_GET['loginpress_dash_preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Dashboard preview flag only.
+		wp_die(
+			esc_html__( 'Login preview link expired. Refresh the LoginPress dashboard and try again.', 'loginpress' ),
+			esc_html__( 'Preview unavailable', 'loginpress' ),
+			array( 'response' => 403 )
+		);
+	}
 
 	$loginpress_obj      = new LoginPress();
 	$loginpress_page     = $loginpress_obj->get_loginpress_page();
@@ -28,7 +39,7 @@ if ( ! is_customize_preview() ) {
 	$loginpress_redirect_url = add_query_arg(
 		array(
 			'autofocus[panel]' => 'loginpress_panel',
-			'return'           => admin_url( 'index.php' ),
+			'return'           => rawurlencode( admin_url( 'index.php' ) ),
 			'url'              => rawurlencode( $loginpress_page_url ? $loginpress_page_url : '' ),
 		),
 		admin_url( 'customize.php' )
@@ -42,7 +53,9 @@ if ( ! is_customize_preview() ) {
 	 *
 	 * @phpstan-ignore-next-line
 	 */
-	require ABSPATH . '/wp-load.php';
+if ( ! did_action( 'wp_loaded' ) ) {
+	require_once ABSPATH . '/wp-load.php';
+}
 
 // Redirect to https login if forced to use SSL.
 if ( force_ssl_admin() && ! is_ssl() ) {
@@ -58,8 +71,10 @@ if ( force_ssl_admin() && ! is_ssl() ) {
 /**
  * Output the login page header.
  *
+ * Default 'Log In'.
+ *
+ * @version 7.0.0
  * @param string   $title    Optional. WordPress login Page title to display in the `<title>` element.
- *                           Default 'Log In'.
  * @param string   $message  Optional. Message to display in header. Default empty.
  * @param WP_Error $wp_error Optional. The error to pass. Default empty.
  * @return void
@@ -118,33 +133,7 @@ function login_header( $title = 'Log In', $message = '', $wp_error = null ) {
 	*/
 	do_action( 'login_head' );
 
-	$classes = array( 'login-action-' . $action, 'wp-core-ui' );
-	if ( is_rtl() ) {
-		$classes[] = 'rtl';
-	}
-
-	if ( $interim_login ) {
-		$classes[] = 'interim-login';
-		?>
-
-		<style type="text/css">html{background-color: transparent;}</style>
-		<?php
-
-		if ( 'success' === $interim_login ) {
-			$classes[] = 'interim-login-success';
-		}
-	}
-	$classes[] = ' locale-' . sanitize_html_class( strtolower( str_replace( '_', '-', get_locale() ) ) );
-
-	/**
-	* Filters the login page body classes.
-	*
-	* @since 3.5.0
-	*
-	* @param array  $classes An array of body classes.
-	* @param string $action  The action that brought the visitor to the login page.
-	*/
-	$classes = apply_filters( 'login_body_class', $classes, $action );
+	$classes = loginpress_login_header_body_classes( $action, $interim_login );
 	?>
 	</head>
 	<body class="login <?php echo esc_attr( implode( ' ', $classes ) ); ?>">
@@ -156,6 +145,77 @@ function login_header( $title = 'Log In', $message = '', $wp_error = null ) {
 	 */
 	do_action( 'login_header' );
 
+	$login_header = loginpress_login_header_branding();
+	?>
+	<div id="login">
+	<h1><a href="<?php echo esc_url( $login_header['url'] ); ?>" title="<?php echo esc_attr( $login_header['title'] ); ?>" tabindex="-1"><?php echo esc_html( $login_header['text'] ); ?></a></h1>
+	<?php
+
+	/**
+	 * Filters the message to display above the login form.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @param string $message Login message text.
+	 */
+	$message = apply_filters( 'login_message', $message );
+	if ( ! empty( $message ) ) {
+		echo wp_kses_post( $message ) . "\n";
+	}
+
+	// In case a plugin uses $error rather than the $wp_errors object.
+	if ( ! empty( $error ) ) {
+		$wp_error->add( 'error', $error );
+		unset( $error );
+	}
+
+	loginpress_login_header_render_errors( $wp_error );
+} // End of login_header()
+
+/**
+ * Build login page body classes.
+ *
+ * @since 7.0.0
+ * @param string      $action Current login action.
+ * @param bool|string $interim_login Interim login state.
+ * @return array<int, string>
+ */
+function loginpress_login_header_body_classes( $action, $interim_login ) {
+	$classes = array( 'login-action-' . $action, 'wp-core-ui' );
+	if ( is_rtl() ) {
+		$classes[] = 'rtl';
+	}
+
+	if ( $interim_login ) {
+		$classes[] = 'interim-login';
+		?>
+		<style type="text/css">html{background-color: transparent;}</style>
+		<?php
+		if ( 'success' === $interim_login ) {
+			$classes[] = 'interim-login-success';
+		}
+	}
+
+	$classes[] = ' locale-' . sanitize_html_class( strtolower( str_replace( '_', '-', get_locale() ) ) );
+
+	/**
+	* Filters the login page body classes.
+	*
+	* @since 3.5.0
+	*
+	* @param array  $classes An array of body classes.
+	* @param string $action  The action that brought the visitor to the login page.
+	*/
+	return apply_filters( 'login_body_class', $classes, $action );
+}
+
+/**
+ * Resolve login header branding URL, title, and text.
+ *
+ * @since 7.0.0
+ * @return array{url: string, title: string, text: string}
+ */
+function loginpress_login_header_branding() {
 	if ( is_multisite() ) {
 		$login_header_url   = network_home_url();
 		$network            = get_network();
@@ -187,83 +247,72 @@ function login_header( $title = 'Log In', $message = '', $wp_error = null ) {
 	* To match the URL/title set above, Multisite sites have the blog name,
 	* while single sites get the header title.
 	*/
-	if ( is_multisite() ) {
-		$login_header_text = get_bloginfo( 'name', 'display' );
-	} else {
-		$login_header_text = $login_header_title;
+	$login_header_text = is_multisite()
+		? get_bloginfo( 'name', 'display' )
+		: $login_header_title;
+
+	return array(
+		'url'   => $login_header_url,
+		'title' => $login_header_title,
+		'text'  => $login_header_text,
+	);
+}
+
+/**
+ * Render login error and message markup above the form.
+ *
+ * @since 7.0.0
+ * @param WP_Error $wp_error Error object.
+ * @return void
+ */
+function loginpress_login_header_render_errors( $wp_error ) {
+	if ( ! $wp_error->get_error_code() ) {
+		return;
 	}
 
-	?>
-	<div id="login">
-	<h1><a href="<?php echo esc_url( $login_header_url ); ?>" title="<?php echo esc_attr( $login_header_title ); ?>" tabindex="-1"><?php echo esc_html( $login_header_text ); ?></a></h1>
-	<?php
-
-	unset( $login_header_url, $login_header_title );
-
-	/**
-	* Filters the message to display above the login form.
-	*
-	* @since 2.1.0
-	*
-	* @param string $message Login message text.
-	*/
-	$message = apply_filters( 'login_message', $message );
-	if ( ! empty( $message ) ) {
-		echo wp_kses_post( $message ) . "\n";
-	}
-
-	// In case a plugin uses $error rather than the $wp_errors object.
-	if ( ! empty( $error ) ) {
-		$wp_error->add( 'error', $error );
-		unset( $error );
-	}
-
-	if ( $wp_error->get_error_code() ) {
-		$errors   = '';
-		$messages = '';
-		foreach ( $wp_error->get_error_codes() as $code ) {
-			$severity = $wp_error->get_error_data( $code );
-			foreach ( $wp_error->get_error_messages( $code ) as $error_message ) {
-				if ( 'message' === $severity ) {
-					$messages .= '	' . $error_message . "<br />\n";
-				} else {
-					$errors .= '	' . $error_message . "<br />\n";
-				}
+	$errors   = '';
+	$messages = '';
+	foreach ( $wp_error->get_error_codes() as $code ) {
+		$severity = $wp_error->get_error_data( $code );
+		foreach ( $wp_error->get_error_messages( $code ) as $error_message ) {
+			if ( 'message' === $severity ) {
+				$messages .= '	' . $error_message . "<br />\n";
+			} else {
+				$errors .= '	' . $error_message . "<br />\n";
 			}
 		}
-		if ( ! empty( $errors ) ) {
-			/**
-			* Filters the error messages displayed above the login form.
-			*
-			* @since 2.1.0
-			*
-			* @param string $errors Login error message.
-			*/
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is escaped by WP_Error.
-			echo '<div id="login_error">' . apply_filters( 'login_errors', $errors ) . "</div>\n";
-		}
-		if ( ! empty( $messages ) ) {
-			/**
-			* Filters instructional messages displayed above the login form.
-			*
-			* @since 2.5.0
-			*
-			* @param string $messages Login messages.
-			*/
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is escaped by WP_Error.
-			echo '<p class="message">' . apply_filters( 'login_messages', $messages ) . "</p>\n";
-		}
 	}
-} // End of login_header()
-
+	if ( ! empty( $errors ) ) {
+		/**
+		* Filters the error messages displayed above the login form.
+		*
+		* @since 2.1.0
+		*
+		* @param string $errors Login error message.
+		*/
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is escaped by WP_Error.
+		echo '<div id="login_error">' . apply_filters( 'login_errors', $errors ) . "</div>\n";
+	}
+	if ( ! empty( $messages ) ) {
+		/**
+		* Filters instructional messages displayed above the login form.
+		*
+		* @since 2.5.0
+		*
+		* @param string $messages Login messages.
+		*/
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is escaped by WP_Error.
+		echo '<p class="message">' . apply_filters( 'login_messages', $messages ) . "</p>\n";
+	}
+}
 /**
  * Outputs the footer for the login page.
  *
+ * Outputs the footer for the login page upon successful login.
+ *
  * @since 3.0.5
- *
+ * @version 7.0.0
  * @global bool|string $interim_login Whether interim login modal is being displayed. String 'success'
- * upon successful login.
- *
  * @param string $input_id Which input to auto-focus.
  * @return void
  */
@@ -297,8 +346,8 @@ function login_footer( $input_id = '' ) {
 		</p>
 		<?php if ( ! empty( $input_id ) ) : ?>
 			<script type="text/javascript">
-			try{document.getElementById('<?php echo esc_js( $input_id ); ?>').focus();}catch(e){}
-			if(typeof wpOnload=='function')wpOnload();
+			document.getElementById('<?php echo esc_js( $input_id ); ?>')?.focus();
+			if(typeof wpOnload==='function')wpOnload();
 			</script>
 			<?php
 		endif;
@@ -310,94 +359,14 @@ function login_footer( $input_id = '' ) {
 	</div>
 
 	<?php
-	if (
-		! $interim_login &&
-		/**
-		 * Filters whether to display the Language selector on the login screen.
-		 *
-		 * @since 5.9.0
-		 *
-		 * @param bool $display Whether to display the Language selector on the login screen.
-		 */
-		apply_filters( 'login_display_language_dropdown', true )
-	) {
-		$languages = get_available_languages();
-
-		if ( ! empty( $languages ) ) {
-			?>
-			<div class="language-switcher">
-				<form id="language-switcher" action="" method="get">
-
-					<label for="language-switcher-locales">
-						<span class="dashicons dashicons-translation" aria-hidden="true"></span>
-						<span class="screen-reader-text">
-							<?php
-							/* translators: Hidden accessibility text. */
-							_e( 'Language' ); // @codingStandardsIgnoreLine.
-							?>
-						</span>
-					</label>
-
-					<?php
-					$args = array(
-						'id'                          => 'language-switcher-locales',
-						'name'                        => 'wp_lang',
-						'selected'                    => determine_locale(),
-						'show_available_translations' => false,
-						'explicit_option_en_us'       => true,
-						'languages'                   => $languages,
-					);
-
-					/**
-					 * Filters default arguments for the Languages select input on the login screen.
-					 *
-					 * The arguments get passed to the wp_dropdown_languages() function.
-					 *
-					 * @since 5.9.0
-					 *
-					 * @param array $args Arguments for the Languages select input on the login screen.
-					 */
-					wp_dropdown_languages( apply_filters( 'login_language_dropdown_args', $args ) );
-					?>
-					<?php
-					/**
-					 * Handle interim login hidden field.
-					 *
-					 * @phpstan-ignore-next-line
-					 */
-					if ( $interim_login ) {
-						?>
-						<input type="hidden" name="interim-login" value="1" />
-						<?php
-					}
-					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for language switcher.
-					if ( isset( $_GET['redirect_to'] ) && '' !== $_GET['redirect_to'] ) {
-						?>
-						<input type="hidden" name="redirect_to" value="<?php echo esc_url( wp_unslash( $_GET['redirect_to'] ) ); // phpcs:ignore ?>" />
-						<?php
-					}
-					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for language switcher.
-					if ( isset( $_GET['action'] ) && '' !== sanitize_text_field( wp_unslash( $_GET['action'] ) ) ) {
-						?>
-						<input type="hidden" name="action" value="<?php echo esc_attr( sanitize_text_field( wp_unslash( $_GET['action'] ) ) ); // phpcs:ignore ?>" />
-						<?php
-					}
-					?>
-
-						<input type="submit" class="button" value="<?php esc_attr_e( 'Change' ); // @codingStandardsIgnoreLine.?>"> 
-
-					</form>
-				</div>
-		<?php } ?>
-	<?php } ?>
-	<?php
+	loginpress_login_footer_language_switcher( $interim_login );
 
 	if ( ! empty( $input_id ) ) {
 		ob_start();
 		?>
 		<script>
-		try{document.getElementById('<?php echo esc_js( $input_id ); ?>').focus();}catch(e){}
-		if(typeof wpOnload=='function')wpOnload();
+		document.getElementById('<?php echo esc_js( $input_id ); ?>')?.focus();
+		if(typeof wpOnload==='function')wpOnload();
 		</script>
 		<?php
 		$script_content = ob_get_clean();
@@ -417,6 +386,97 @@ function login_footer( $input_id = '' ) {
 	<?php
 }
 
+/**
+ * Render the language switcher on the login footer when enabled.
+ *
+ * @since 7.0.0
+ * @param bool|string $interim_login Interim login state.
+ * @return void
+ */
+function loginpress_login_footer_language_switcher( $interim_login ) {
+	if (
+		$interim_login ||
+		/**
+		 * Filters whether to display the Language selector on the login screen.
+		 *
+		 * @since 5.9.0
+		 *
+		 * @param bool $display Whether to display the Language selector on the login screen.
+		 */
+		! apply_filters( 'login_display_language_dropdown', true )
+	) {
+		return;
+	}
+
+	$languages = get_available_languages();
+	if ( empty( $languages ) ) {
+		return;
+	}
+	?>
+	<div class="language-switcher">
+		<form id="language-switcher" action="" method="get">
+
+			<label for="language-switcher-locales">
+				<span class="dashicons dashicons-translation" aria-hidden="true"></span>
+				<span class="screen-reader-text">
+					<?php
+					/* translators: Hidden accessibility text. */
+					_e( 'Language' ); // @codingStandardsIgnoreLine.
+					?>
+				</span>
+			</label>
+
+			<?php
+			$args = array(
+				'id'                          => 'language-switcher-locales',
+				'name'                        => 'wp_lang',
+				'selected'                    => determine_locale(),
+				'show_available_translations' => false,
+				'explicit_option_en_us'       => true,
+				'languages'                   => $languages,
+			);
+
+			/**
+			 * Filters default arguments for the Languages select input on the login screen.
+			 *
+			 * The arguments get passed to the wp_dropdown_languages() function.
+			 *
+			 * @since 5.9.0
+			 *
+			 * @param array $args Arguments for the Languages select input on the login screen.
+			 */
+			wp_dropdown_languages( apply_filters( 'login_language_dropdown_args', $args ) );
+
+			/**
+			 * Handle interim login hidden field.
+			 *
+			 * @phpstan-ignore-next-line
+			 */
+			if ( $interim_login ) {
+				?>
+				<input type="hidden" name="interim-login" value="1" />
+				<?php
+			}
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for language switcher.
+			if ( isset( $_GET['redirect_to'] ) && '' !== $_GET['redirect_to'] ) {
+				?>
+				<input type="hidden" name="redirect_to" value="<?php echo esc_url( wp_unslash( $_GET['redirect_to'] ) ); // phpcs:ignore ?>" />
+				<?php
+			}
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for language switcher.
+			if ( isset( $_GET['action'] ) && '' !== sanitize_text_field( wp_unslash( $_GET['action'] ) ) ) {
+				?>
+				<input type="hidden" name="action" value="<?php echo esc_attr( sanitize_text_field( wp_unslash( $_GET['action'] ) ) ); // phpcs:ignore ?>" />
+				<?php
+			}
+			?>
+
+			<input type="submit" class="button" value="<?php esc_attr_e( 'Change' ); // @codingStandardsIgnoreLine.?>">
+
+		</form>
+	</div>
+	<?php
+}
 /**
  * Output viewport meta tag for login page.
  *
@@ -523,6 +583,52 @@ $loginpress_interim_login_request = isset( $_REQUEST['interim-login'] );
 */
 $loginpress_login_link_separator = apply_filters( 'login_link_separator', ' | ' );
 
+/**
+ * Output login form navigation links (single #nav id for CSS compatibility).
+ *
+ * @since 7.0.0
+ * @param string $context   Context: lostpassword|register|login.
+ * @param string $separator Link separator markup text.
+ * @return void
+ */
+function loginpress_template_nav( $context, $separator ) {
+	?>
+	<p id="nav">
+		<?php
+		if ( 'lostpassword' === $context ) {
+			?>
+			<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php _e( 'Log in' ); // @codingStandardsIgnoreLine.?></a>
+			<?php
+			if ( get_option( 'users_can_register' ) ) :
+				$registration_url = sprintf( '<a href="%s">%s</a>', esc_url( wp_registration_url() ), __( 'Register' ) ); // @codingStandardsIgnoreLine.
+				echo esc_html( $separator );
+				/** This filter is documented in wp-includes/general-template.php */
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filter output is escaped.
+				echo apply_filters( 'register', $registration_url );
+			endif;
+		} elseif ( 'register' === $context ) {
+			?>
+			<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php _e( 'Log in' ); // @codingStandardsIgnoreLine.?></a>
+			<?php echo esc_html( $separator ); ?>
+			<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php _e( 'Lost your password?' ); // @codingStandardsIgnoreLine.?></a>
+			<?php
+		} elseif ( ! isset( $_GET['checkemail'] ) || ! in_array( sanitize_text_field( wp_unslash( $_GET['checkemail'] ) ), array( 'confirm', 'newpass' ), true ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for display purposes.
+			if ( get_option( 'users_can_register' ) ) {
+				$registration_url = sprintf( '<a href="%s">%s</a>', esc_url( wp_registration_url() ), __( 'Register' ) ); // @codingStandardsIgnoreLine.
+				/** This filter is documented in wp-includes/general-template.php */
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filter output is escaped.
+				echo apply_filters( 'register', $registration_url );
+				echo esc_html( $separator );
+			}
+			?>
+			<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php _e( 'Lost your password?' ); // @codingStandardsIgnoreLine.?></a>
+			<?php
+		}
+		?>
+	</p>
+	<?php
+}
+
 switch ( $loginpress_login_action ) {
 
 	case 'lostpassword':
@@ -573,22 +679,8 @@ switch ( $loginpress_login_action ) {
 			<p class="submit"><input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="<?php esc_attr_e( 'Get New Password' ); // @codingStandardsIgnoreLine.?>" /></p>
 		</form>
 
-		<p id="nav">
-			<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php _e( 'Log in' ); // @codingStandardsIgnoreLine.?></a>
-			<?php
-			if ( get_option( 'users_can_register' ) ) :
-				$registration_url = sprintf( '<a href="%s">%s</a>', esc_url( wp_registration_url() ), __( 'Register' ) ); // @codingStandardsIgnoreLine.
-
-				echo esc_html( $loginpress_login_link_separator );
-
-				/** This filter is documented in wp-includes/general-template.php */
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filter output is escaped.
-				echo apply_filters( 'register', $registration_url );
-			endif;
-			?>
-		</p>
-
 		<?php
+		loginpress_template_nav( 'lostpassword', $loginpress_login_link_separator );
 		login_footer( 'user_login' );
 
 
@@ -616,6 +708,7 @@ switch ( $loginpress_login_action ) {
 
 		$loginpress_register_user_login = '';
 		$loginpress_register_user_email = '';
+		$loginpress_register_errors     = null;
 
 		if ( $loginpress_http_post ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- This is the registration form.
@@ -678,13 +771,8 @@ switch ( $loginpress_login_action ) {
 			</p>
 		</form>
 
-		<p id="nav">
-			<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php _e( 'Log in' ); // @codingStandardsIgnoreLine.?></a>
-			<?php echo esc_html( $loginpress_login_link_separator ); ?>
-			<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php _e( 'Lost your password?' ); // @codingStandardsIgnoreLine.?></a>
-		</p>
-
 		<?php
+		loginpress_template_nav( 'register', $loginpress_login_link_separator );
 		login_footer( 'user_login' );
 
 		break;
@@ -741,23 +829,7 @@ switch ( $loginpress_login_action ) {
 		</form>
 
 		<?php if ( ! $loginpress_interim_login_request ) { ?>
-			<p id="nav">
-				<?php
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for display purposes.
-				if ( ! isset( $_GET['checkemail'] ) || ! in_array( sanitize_text_field( wp_unslash( $_GET['checkemail'] ) ), array( 'confirm', 'newpass' ), true ) ) :
-					if ( get_option( 'users_can_register' ) ) :
-						$registration_url = sprintf( '<a href="%s">%s</a>', esc_url( wp_registration_url() ), __( 'Register' ) ); // @codingStandardsIgnoreLine.
-
-						/** This filter is documented in wp-includes/general-template.php */
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filter output is escaped.
-						echo apply_filters( 'register', $registration_url );
-
-						echo esc_html( $loginpress_login_link_separator );
-					endif;
-					?>
-					<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php _e( 'Lost your password?' ); // @codingStandardsIgnoreLine.?></a>
-				<?php endif; ?>
-			</p>
+			<?php loginpress_template_nav( 'login', $loginpress_login_link_separator ); ?>
 			<?php
 		}
 

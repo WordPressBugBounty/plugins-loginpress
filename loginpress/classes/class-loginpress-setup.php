@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( 'LoginPress_Settings' ) ) :
 	require_once ( defined( 'LOGINPRESS_DIR_PATH' ) ? LOGINPRESS_DIR_PATH : '' ) . 'classes/traits/loginpress-settings-trait.php'; //phpcs:ignore
+	require_once ( defined( 'LOGINPRESS_DIR_PATH' ) ? LOGINPRESS_DIR_PATH : '' ) . 'classes/traits/loginpress-register-email-only-trait.php'; //phpcs:ignore
 	/**
 	 * LoginPress Settings Class.
 	 *
@@ -23,10 +24,11 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 	 * This includes admin pages, settings API integration, and user interface.
 	 *
 	 * @since 1.0.9
-	 * @version 3.0.0
+	 * @version 6.3.0
 	 */
 	class LoginPress_Settings {
 		use LoginPress_Settings_Trait;
+		use LoginPress_Register_Email_Only_Trait;
 
 		/**
 		 * Settings API instance for handling form fields and validation.
@@ -39,6 +41,7 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 		 * Class constructor.
 		 *
 		 * @since 1.0.0
+		 * @version 6.3.0
 		 * @return void
 		 */
 		public function __construct() {
@@ -46,6 +49,7 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 			require_once ( defined( 'LOGINPRESS_ROOT_PATH' ) ? LOGINPRESS_ROOT_PATH : '' ) . '/classes/class-loginpress-settings-api.php'; //phpcs:ignore
 			$this->settings_api = new LoginPress_Settings_API();
 
+			$this->loginpress_register_email_only_init();
 			add_action( 'admin_init', array( $this, 'loginpress_setting_init' ) );
 			add_action( 'admin_menu', array( $this, 'loginpress_setting_menu' ) );
 			add_action( 'admin_notices', array( $this, 'loginpress_show_custom_dashboard_popup' ) );
@@ -72,10 +76,9 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 				echo '<div id="loginpress-notices-container"></div>';
 
 				// Output React root.
-				echo '<div id="loginpress-settings-root">';
-				echo '<div className="loginpress-main-wrapper skeleton-layout">';
-				// Your skeleton loader HTML.
-				echo '</div>';
+				echo '<div id="loginpress-settings-root" aria-busy="true">';
+				self::loginpress_settings_skeleton_markup();
+				echo '<noscript><p class="description">' . esc_html__( 'JavaScript is required to load LoginPress settings. Please enable JavaScript and refresh.', 'loginpress' ) . '</p></noscript>';
 				echo '</div>';
 
 				// Add JavaScript to move notices into our container.
@@ -84,7 +87,7 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 					// Get all notices that WordPress outputs.
 					var notices = document.querySelectorAll(".notice:not(.loginpress-notice)");
 					var container = document.getElementById("loginpress-notices-container");
-					
+
 					// Move each notice to our container.
 					notices.forEach(function(notice) {
 						container.appendChild(notice);
@@ -123,7 +126,7 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 		 * Help page content.
 		 *
 		 * @since 1.0.19
-		 * @version 3.0.8
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function loginpress_help_page() {
@@ -166,13 +169,20 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 				'</a>'
 			);
 			$html .= '</p>';
-			$html .= '<pre><textarea rows="25" cols="75" readonly="readonly">';
+			$html .= '<pre><textarea id="loginpress-sysinfo-log" rows="25" cols="75" readonly="readonly">';
 			$html .= esc_html( LoginPress_Log_Info::get_sysinfo() );
 			$html .= '</textarea></pre>';
+			$html .= '<div class="loginpress-log-actions">';
+			$html .= '<button type="button" class="button loginpress-log-copy"><span class="dashicons dashicons-clipboard"></span> ' . esc_html__( 'Copy to Clipboard', 'loginpress' ) . '</button>';
 			$html .= '<button type="button" class="button loginpress-log-file"><span class="dashicons dashicons-download"></span> ' . esc_html__( 'Download Log File', 'loginpress' ) . '</button>';
 			$html .= '<span class="log-file-sniper"><img src="' . esc_url( admin_url( 'images/wpspin_light.gif' ) ) . '" alt="' . esc_attr__( 'Loading', 'loginpress' ) . '" /></span>';
+			$html .= '<span class="log-copy-text">' . esc_html__( 'Log copied to clipboard.', 'loginpress' ) . '</span>';
 			$html .= '<span class="log-file-text">' . esc_html__( 'LoginPress Log File Downloaded Successfully!', 'loginpress' ) . '</span>';
 			$html .= '</div>';
+			$html .= '</div>';
+
+			// Error logs container for React component.
+			$html .= '<div id="loginpress-error-logs-container"></div>';
 
 			// Output the HTML using wp_kses_post for proper escaping.
 			echo wp_kses_post( $html );
@@ -195,7 +205,7 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 		 * Addons page content.
 		 *
 		 * @since 1.0.19
-		 * @version 3.0.0
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function loginpress_addons_page() {
@@ -215,7 +225,98 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 			 * @phpstan-ignore-next-line
 			 */
 			$loginpress_addons->addons_array_construct();
+
+			if ( function_exists( 'loginpress_addons_react' ) && loginpress_addons_react() ) {
+				echo '<div class="wrap loginpress-addons-wrap">';
+				echo '<h2 class="opt-title">' . esc_html__( 'Extend the functionality of LoginPress with these awesome Add-ons', 'loginpress' ) . '</h2>';
+				echo '<div id="loginpress-notices-container"></div>';
+				$loginpress_addons->render_addons_top_notices();
+				echo '<div id="loginpress-addons-root" aria-busy="true">';
+				self::loginpress_addons_skeleton_markup();
+				echo '<noscript><p class="description">' . esc_html__( 'JavaScript is required to load the Add-ons screen. Please enable JavaScript and refresh.', 'loginpress' ) . '</p></noscript>';
+				echo '</div>';
+				echo '</div>';
+				return;
+			}
+
 			$loginpress_addons->addon_html();
+		}
+
+		/**
+		 * Pre-React skeleton for the Settings screen (replaced when JS mounts).
+		 *
+		 * @since 7.0.0
+		 * @return void
+		 */
+		private static function loginpress_settings_skeleton_markup() {
+			?>
+			<div class="loginpress-main-wrapper skeleton-layout">
+				<output
+					class="loginpress-settings-skeleton"
+					aria-live="polite"
+					aria-label="<?php echo esc_attr__( 'Loading LoginPress settings…', 'loginpress' ); ?>"
+				>
+					<span class="screen-reader-text">
+						<?php echo esc_html__( 'Loading LoginPress settings…', 'loginpress' ); ?>
+					</span>
+					<div class="skeleton-sidebar" aria-hidden="true">
+						<div class="skeleton-nav-link"></div>
+						<div class="skeleton-nav-link"></div>
+						<div class="skeleton-nav-link"></div>
+						<div class="skeleton-nav-link"></div>
+						<div class="skeleton-nav-link"></div>
+						<div class="skeleton-nav-link"></div>
+						<div class="skeleton-nav-link"></div>
+						<div class="skeleton-nav-link"></div>
+					</div>
+					<div class="skeleton-content" aria-hidden="true">
+						<div class="skeleton-heading"></div>
+						<div class="skeleton-paragraph-group">
+							<div class="skeleton-paragraph"></div>
+							<div class="skeleton-paragraph"></div>
+							<div class="skeleton-paragraph short"></div>
+						</div>
+						<div class="skeleton-paragraph-group">
+							<div class="skeleton-paragraph"></div>
+						</div>
+						<div class="skeleton-big-box"></div>
+						<div class="skeleton-button"></div>
+					</div>
+				</output>
+			</div>
+			<?php
+		}
+
+		/**
+		 * Pre-React skeleton for the Add-ons screen (replaced when JS mounts).
+		 *
+		 * @since 7.0.0
+		 * @return void
+		 */
+		private static function loginpress_addons_skeleton_markup() {
+			$card_count = 6;
+			?>
+			<output
+				class="loginpress-addons-skeleton addon_cards_wraper"
+				aria-live="polite"
+				aria-label="<?php echo esc_attr__( 'Loading add-ons…', 'loginpress' ); ?>"
+			>
+				<span class="screen-reader-text">
+					<?php echo esc_html__( 'Loading add-ons…', 'loginpress' ); ?>
+				</span>
+				<?php for ( $i = 0; $i < $card_count; $i++ ) : ?>
+					<div class="loginpress-addons-skeleton__card" aria-hidden="true">
+						<div class="loginpress-addons-skeleton__header">
+							<span class="loginpress-addons-skeleton__thumb loginpress-addons-skeleton__bone"></span>
+							<span class="loginpress-addons-skeleton__title loginpress-addons-skeleton__bone"></span>
+						</div>
+						<span class="loginpress-addons-skeleton__line loginpress-addons-skeleton__bone"></span>
+						<span class="loginpress-addons-skeleton__line loginpress-addons-skeleton__line--short loginpress-addons-skeleton__bone"></span>
+						<span class="loginpress-addons-skeleton__button loginpress-addons-skeleton__bone"></span>
+					</div>
+				<?php endfor; ?>
+			</output>
+			<?php
 		}
 
 		/**
@@ -322,7 +423,7 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 		 * Call on LoginPress pages at dashboard.
 		 *
 		 * @since 3.0.0
-		 * @version 3.0.8
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public static function loginpress_admin_page_header() {
@@ -353,14 +454,9 @@ if ( ! class_exists( 'LoginPress_Settings' ) ) :
 			</div>';
 
 			if ( class_exists( 'LoginPress_Pro' ) ) {
-				if ( ! LoginPress_Pro::is_activated() ) {
-					$html .= '<div class="wrap">
-						<div class="loginpress-license-notice">
-							<strong>' . esc_html__( 'Please activate your license key.', 'loginpress' ) . '</strong> 
-							' . esc_html__( 'Validating the license key is mandatory to use automatic updates and receive plugin support.', 'loginpress' ) . '
-						</div>
-					</div>';
-				}
+				// React mounts LicenseHeaderNotice here and toggles it live on
+				// activate/deactivate (loginpress:license-status) without refresh.
+				$html .= '<div id="loginpress-header-license-notice-root"></div>';
 			}
 
 			// Output the HTML using wp_kses_post for proper escaping.

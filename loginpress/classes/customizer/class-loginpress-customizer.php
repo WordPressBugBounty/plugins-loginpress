@@ -93,6 +93,17 @@ class LoginPress_Customizer {
 	public $loginpress_preset;
 
 	/**
+	 * Login-screen WP_Error captured from core filters.
+	 *
+	 * Fallback for `login_error_messages()` when wp-login.php is loaded outside
+	 * the global scope (e.g. by a hide-login feature) and `global $errors` is not set.
+	 *
+	 * @since 7.0.0
+	 * @var WP_Error|null
+	 */
+	private $loginpress_login_screen_errors = null;
+
+	/**
 	 * Class constructor
 	 *
 	 * @since 1.0.0
@@ -102,7 +113,7 @@ class LoginPress_Customizer {
 	public function __construct() {
 		$this->loginpress_key      = get_option( 'loginpress_customization' );
 		$this->loginpress_settings = get_option( 'loginpress_setting' );
-		$this->loginpress_preset   = get_option( 'customize_presets_settings', true );
+		$this->loginpress_preset   = loginpress_get_customize_preset();
 		$this->hooks();
 	}
 
@@ -124,6 +135,9 @@ class LoginPress_Customizer {
 		}
 
 		add_filter( 'login_errors', array( $this, 'login_error_messages' ) );
+		add_filter( 'wp_login_errors', array( $this, 'loginpress_capture_login_screen_errors' ), PHP_INT_MAX );
+		add_filter( 'registration_errors', array( $this, 'loginpress_capture_login_screen_errors' ), PHP_INT_MAX );
+		add_filter( 'lostpassword_errors', array( $this, 'loginpress_capture_login_screen_errors' ), PHP_INT_MAX );
 		add_filter( 'login_message', array( $this, 'change_welcome_message' ), 1, 1 );
 		add_action( 'customize_register', array( $this, 'customize_login_panel' ) );
 		add_action( 'login_footer', array( $this, 'login_page_custom_footer' ) );
@@ -133,6 +147,7 @@ class LoginPress_Customizer {
 		add_action( 'init', array( $this, 'redirect_to_custom_page' ) );
 		add_action( 'admin_menu', array( $this, 'menu_url' ), 10 );
 		add_filter( 'wp_login_errors', array( $this, 'remove_error_messages_in_wp_customizer' ), 10, 2 );
+		add_filter( 'enable_login_autofocus', array( $this, 'loginpress_disable_customizer_autofocus' ) );
 		add_action( 'login_enqueue_scripts', array( $this, 'loginpress_login_page_scripts' ) );
 
 		if ( version_compare( $GLOBALS['wp_version'], '5.9', '>=' ) ) {
@@ -150,16 +165,17 @@ class LoginPress_Customizer {
 		 * The actions added here are triggered only in the Previewer and not in the Customizer.
 		 *
 		 * @since 1.0.23
-		 * @version 6.0.0
+		 * @version 7.0.0
 		 */
 		add_action( 'customize_preview_init', array( $this, 'loginpress_customizer_previewer_js' ) );
 		add_filter( 'woocommerce_process_login_errors', array( $this, 'loginpress_woo_login_errors' ), 10, 3 );
 
-		if (
-			isset( $this->loginpress_settings['enable_special_chars'] ) && 'on' === $this->loginpress_settings['enable_special_chars']
-			&& isset( $this->loginpress_settings['allowed_username_characters'] ) && ! empty( $this->loginpress_settings['allowed_username_characters'] )
-		) {
+		if ( $this->loginpress_ext_username_enabled() ) {
 			add_filter( 'sanitize_user', array( $this, 'loginpress_sanitize_username' ), 10, 3 );
+		}
+
+		if ( is_multisite() && (bool) apply_filters( 'loginpress_multisite_ext_username_enabled', $this->loginpress_ext_username_enabled() ) ) {
+			add_filter( 'wpmu_validate_user_signup', array( $this, 'loginpress_wpmu_validate_user_signup' ) );
 		}
 	}
 
@@ -202,30 +218,42 @@ class LoginPress_Customizer {
 		if ( $loginpress_yt_id ) {
 			wp_enqueue_script( 'loginpress-yt-iframe', 'https://www.youtube.com/iframe_api', array(), LOGINPRESS_VERSION, true );
 		}
+		if ( $this->loginpress_key && is_array( $this->loginpress_key ) && array_key_exists( 'customize_logo_hover_title', $this->loginpress_key ) && ! empty( $this->loginpress_key['customize_logo_hover_title'] ) ) {
+			?>
+			<script type="text/javascript">
+				document.addEventListener('DOMContentLoaded', function() {
+					// Target all links specifically within the login container.
+					var links = document.querySelectorAll('.login a');
+					links.forEach(function(link) {
+						// Trim removes extra whitespace/newlines.
+						var linkText = link.textContent || link.innerText;
+						link.setAttribute('title', linkText.trim());
+					});
+				});
+			</script>
+			<?php
+		}
 	}
 
 	/**
 	 * Enqueue jQuery and use wp_localize_script.
 	 *
 	 * @since 1.0.9
-	 * @version 6.0.0
+	 * @version 7.0.0
 	 * @return void
 	 */
 	public function loginpress_customizer_js() {
-		wp_enqueue_script( 'jquery' );
-		wp_enqueue_script( 'loginpress-customize-control', plugins_url( 'classes/customizer/js/customize-controls.js', LOGINPRESS_ROOT_FILE ), array( 'jquery' ), LOGINPRESS_VERSION, true );
-		wp_enqueue_script( 'loginpress-color-picker-iris-script', plugins_url( 'classes/customizer/js/controls/loginpress-color-picker-alpha-iris.js', LOGINPRESS_ROOT_FILE ), array( 'wp-color-picker' ), LOGINPRESS_VERSION, true );
-
 		/*
-		 * Our Customizer script.
-		 *
-		 * Dependencies: Customizer Controls script (core).
-		 */
-		wp_enqueue_script( 'loginpress-control-script', plugins_url( 'classes/customizer/js/customizer.js', LOGINPRESS_ROOT_FILE ), array( 'customize-controls' ), LOGINPRESS_VERSION, true );
+		* Our Customizer script.
+		*
+		* Dependencies: Customizer Controls script (core).
+		*/
+		wp_enqueue_script( 'jquery' );
+		loginpress_enqueue_script_asset( 'loginpress-control-script', 'classes/customizer/js/customizer.js', array( 'customize-controls' ), true );
+		loginpress_enqueue_script_asset( 'loginpress-customize-control', 'classes/customizer/js/customize-controls.js', array( 'jquery' ), true );
+		loginpress_enqueue_script_asset( 'loginpress-color-picker-iris-script', 'classes/customizer/js/controls/loginpress-color-picker-alpha-control.js', array( 'wp-color-picker' ), true );
 
 		// Get Background URL for use in Customizer JS.
-		$user              = wp_get_current_user();
-		$name              = empty( $user->user_firstname ) ? ucfirst( $user->display_name ) : ucfirst( $user->user_firstname );
 		$loginpress_bg     = get_option( 'loginpress_customization' );
 		$cap_type          = isset( $this->loginpress_settings['recaptcha_type'] ) ? $this->loginpress_settings['recaptcha_type'] : 'v2-robot'; // 1.2.1
 		$loginpress_bg_url = $loginpress_bg['setting_background'] ? $loginpress_bg['setting_background'] : false;
@@ -233,7 +261,10 @@ class LoginPress_Customizer {
 		/**
 		 * Included in version 1.2.0.
 		 */
-		if ( isset( $_GET['autofocus'] ) && sanitize_text_field( wp_unslash( $_GET['autofocus'] ) ) === 'loginpress_panel' ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for display purposes.
+		if (
+			( isset( $_GET['autofocus'] ) && is_array( $_GET['autofocus'] ) && isset( $_GET['autofocus']['panel'] ) && 'loginpress_panel' === sanitize_text_field( wp_unslash( $_GET['autofocus']['panel'] ) ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET parameter for display purposes.
+			|| ( isset( $_GET['autofocus'] ) && 'loginpress_panel' === sanitize_text_field( wp_unslash( $_GET['autofocus'] ) ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Legacy deep link format.
+		) {
 			$loginpress_auto_focus = true;
 		} else {
 			$loginpress_auto_focus = false;
@@ -253,21 +284,26 @@ class LoginPress_Customizer {
 
 		// Array for localize.
 		$loginpress_localize = array(
-			'admin_url'            => esc_url( admin_url() ),
-			'ajaxurl'              => esc_url( admin_url( 'admin-ajax.php' ) ),
-			'plugin_url'           => esc_url( plugins_url() ),
-			'login_theme'          => $this->loginpress_preset,
-			'loginpress_bg_url'    => esc_url( $loginpress_bg_url ),
-			'preset_nonce'         => wp_create_nonce( 'loginpress-preset-nonce' ),
-			'attachment_nonce'     => wp_create_nonce( 'loginpress-attachment-nonce' ),
-			'preset_loader'        => esc_url( includes_url( 'js/tinymce/skins/lightgray/img/loader.gif' ) ),
-			'autoFocusPanel'       => $loginpress_auto_focus,
-			'recaptchaType'        => $cap_type,
-			'filter_bg'            => esc_url( apply_filters( 'loginpress_default_bg', '' ) ),
-			'login_url'            => esc_url( $login_url ),
-			'use_custom_login_url' => $use_custom_login_url,
-			'translated_strings'   => array(
-				'wrong_yt_id' => _x( 'Wrong YouTube Video ID', 'Wrong YouTube Video ID (Customizer)', 'loginpress' ),
+			'admin_url'               => esc_url( admin_url() ),
+			'ajaxurl'                 => esc_url( admin_url( 'admin-ajax.php' ) ),
+			'plugin_url'              => esc_url( plugins_url() ),
+			'login_theme'             => $this->loginpress_preset,
+			'loginpress_bg_url'       => $loginpress_bg_url ? esc_url( $loginpress_bg_url ) : false,
+			'preset_nonce'            => wp_create_nonce( 'loginpress-preset-nonce' ),
+			'attachment_nonce'        => wp_create_nonce( 'loginpress-attachment-nonce' ),
+			'preset_loader'           => esc_url( includes_url( 'js/tinymce/skins/lightgray/img/loader.gif' ) ),
+			'autoFocusPanel'          => $loginpress_auto_focus,
+			'recaptchaType'           => $cap_type,
+			'filter_bg'               => esc_url( apply_filters( 'loginpress_default_bg', '' ) ),
+			'video_mediums_supported' => loginpress_version_compare( LOGINPRESS_VERSION, '7.0.0', '>=' ) && defined( 'LOGINPRESS_PRO_VERSION' ) && loginpress_version_compare( LOGINPRESS_PRO_VERSION, '7.0.0', '>=' ),
+			'login_url'               => esc_url( $login_url ),
+			'use_custom_login_url'    => $use_custom_login_url,
+			'translated_strings'      => array(
+				'wrong_yt_id'    => _x( 'Wrong YouTube Video ID', 'Wrong YouTube Video ID (Customizer)', 'loginpress' ),
+				'sample_error'   => __( '<strong>Error:</strong> Sample error message. <a href="#">Lost your password?</a>', 'loginpress' ),
+				'sample_warning' => __( 'Sample warning message with a <a href="#">link</a>.', 'loginpress' ),
+				/* translators: %s: Contrast ratio, e.g. 2.3. */
+				'low_contrast'   => __( 'Low contrast: text and background are %s:1. WCAG AA needs at least 4.5:1, so this message may be hard to read.', 'loginpress' ),
 			),
 		);
 
@@ -292,32 +328,41 @@ class LoginPress_Customizer {
 	 * @return void
 	 */
 	public function loginpress_customizer_previewer_js() {
-		wp_enqueue_style( 'loginpress-customizer-previewer-style', plugins_url( 'classes/customizer/css/style-previewer.css', LOGINPRESS_ROOT_FILE ), array(), LOGINPRESS_VERSION );
-		wp_enqueue_script( 'loginpress-customizer-previewer-script', plugins_url( 'classes/customizer/js/customizer-previewer.js', LOGINPRESS_ROOT_FILE ), array( 'customize-preview' ), LOGINPRESS_VERSION, true );
+		loginpress_enqueue_style_asset( 'loginpress-customizer-previewer-style', 'classes/customizer/css/style-previewer.css' );
+		loginpress_enqueue_script_asset( 'loginpress-customizer-previewer-script', 'classes/customizer/js/customizer-previewer.js', array( 'customize-preview' ), true );
 	}
 
 	/**
 	 * Creates a method for setting and controlling LoginPress_Range_Control.
 	 *
-	 * @param mixed                       $wp_customize The WordPress Customize object.
-	 * @param array<string>               $control The control name.
-	 * @param array<string>               $default The default value.
-	 * @param array<string>               $label The label for the control.
-	 * @param array<array<string, mixed>> $input_attr Additional input attributes.
-	 * @param array<string>               $unit The unit for the control value.
-	 * @param string                      $section The section name.
-	 * @param int                         $index The index of the control.
-	 * @param string|int                  $priority To set the Priority of the section.
-	 *
-	 * @return mixed The modified WordPress Customize object.
+	 *     Range control configuration.
+	 * }
 	 *
 	 * @since 1.1.3
+	 * @version 7.0.0
+	 * @param mixed                $wp_customize The WordPress Customize object.
+	 * @param array<string>        $control The control name.
+	 * @param array<string>        $default_val The default value.
+	 * @param array<string>        $label The label for the control.
+	 * @param array<string, mixed> $config {.
+	 *     @type array<array<string, mixed>> $attrs    Input attributes array.
+	 *     @type array<string>               $unit     Unit array.
+	 *     @type string                      $section  Section name.
+	 *     @type int                         $index    Control index.
+	 *     @type string|int                  $priority Control priority.
+	 * @return void
 	 */
-	public function loginpress_range_setting( $wp_customize, $control, $default, $label, $input_attr, $unit, $section, $index, $priority = '' ) { // phpcs:ignore
+	public function loginpress_range_setting( $wp_customize, $control, $default_val, $label, $config ) {
+		$input_attr = $config['attrs'];
+		$unit       = $config['unit'];
+		$section    = $config['section'];
+		$index      = $config['index'];
+		$priority   = isset( $config['priority'] ) ? $config['priority'] : '';
+
 		$wp_customize->add_setting(
 			"loginpress_customization[{$control[$index]}]",
 			array(
-				'default'           => $default[ $index ],
+				'default'           => $default_val[ $index ],
 				'type'              => 'option',
 				'capability'        => 'manage_options',
 				'transport'         => 'postMessage',
@@ -335,7 +380,7 @@ class LoginPress_Customizer {
 					'section'     => $section,
 					'priority'    => $priority,
 					'settings'    => "loginpress_customization[{$control[$index]}]",
-					'default'     => $default[ $index ],
+					'default'     => $default_val[ $index ],
 					'input_attrs' => $input_attr[ $index ],
 					'unit'        => $unit[ $index ],
 				)
@@ -363,9 +408,11 @@ class LoginPress_Customizer {
 		$wp_customize->add_setting(
 			"loginpress_customization[{$control[$index]}]",
 			array(
-				'type'       => 'option',
-				'capability' => 'manage_options',
-				'transport'  => 'postMessage',
+				'default'           => '',
+				'type'              => 'option',
+				'capability'        => 'manage_options',
+				'transport'         => 'postMessage',
+				'sanitize_callback' => 'sanitize_text_field',
 			)
 		);
 
@@ -457,6 +504,8 @@ class LoginPress_Customizer {
 			$wp_customize->add_setting(
 				"loginpress_customization[{$control[$index]}]",
 				array(
+					'type'              => 'option',
+					'capability'        => 'manage_options',
 					'sanitize_callback' => 'sanitize_text_field',
 				)
 			);
@@ -480,21 +529,12 @@ class LoginPress_Customizer {
 	/**
 	 * Manage the Login Footer Links.
 	 *
-	 * @return void
 	 * @since   1.0.0
-	 * @version 3.0.0
+	 * @version 7.0.0
+	 * @return void
 	 */
 	public function login_page_custom_footer() {
-		/**
-		 * Add brand position class.
-		 *
-		 * @since   1.1.3
-		 * @version 3.0.0
-		 */
-		$position = ''; // Empty variable for storing position class.
-		if ( is_array( $this->loginpress_key ) && isset( $this->loginpress_key['show_love_position'] ) && 'left' === $this->loginpress_key['show_love_position'] ) {
-			$position = ' love-position';
-		}
+		$position = $this->loginpress_footer_love_position_class();
 
 		/**
 		 * Add functionality of disabling the templates of LoginPress.
@@ -507,44 +547,8 @@ class LoginPress_Customizer {
 			require_once LOGINPRESS_DIR_PATH . 'include/login-footer.php';
 		}
 
-		$show_love = true;
-		if ( is_array( $this->loginpress_key ) && isset( $this->loginpress_key['loginpress_show_love'] ) && 1 != $this->loginpress_key['loginpress_show_love'] ) { // phpcs:ignore
-			$show_love = false;
-		}
-		if ( empty( $this->loginpress_key ) || $show_love ) {
-			echo '<div class="loginpress-show-love' . esc_attr( $position ) . '">' . esc_html__( 'Powered by:', 'loginpress' ) . ' <a href="https://wpbrigade.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'LoginPress', 'loginpress' ) . '</a></div>';
-		}
-
-		echo '<div class="footer-wrapper">';
-		echo '<div class="footer-cont">';
-
-		if ( $this->loginpress_key ) {
-			do_action( 'loginpress_footer_menu' );
-
-			if ( isset( $this->loginpress_key['login_copy_right_display'] ) && true === $this->loginpress_key['login_copy_right_display'] ) {
-				/**
-				 * Replace the "$YEAR$" with current year if and where found.
-				 *
-				 * @since 1.5.4
-				 */
-				if ( isset( $this->loginpress_key['login_footer_copy_right'] ) && ! empty( $this->loginpress_key['login_footer_copy_right'] ) && strpos( $this->loginpress_key['login_footer_copy_right'], '$YEAR$' ) !== false ) {
-					$year = gmdate( 'Y' );
-					// Setting the value with current year and saving in the 'login_footer_copy_right' key.
-					$this->loginpress_key['login_footer_copy_right'] = str_replace( '$YEAR$', $year, $this->loginpress_key['login_footer_copy_right'] );
-				}
-
-				// Show a default value if not changed or show the changed text string for 'login_footer_copy_right'.
-				$footer_text = ( array_key_exists( 'login_footer_copy_right', $this->loginpress_key ) && ! empty( $this->loginpress_key['login_footer_copy_right'] ) ) ? $this->loginpress_key['login_footer_copy_right'] : sprintf(
-					// translators: Rights Reserved.
-					esc_html__( '© %1$s %2$s, All Rights Reserved.', 'loginpress' ),
-					gmdate( 'Y' ),
-					get_bloginfo( 'name' )
-				);
-
-				echo '<div class="copyRight">' . wp_kses_post( apply_filters( 'loginpress_footer_copyright', $footer_text ) ) . '</div>';
-			}
-		}
-		echo '</div></div>';
+		$this->loginpress_render_show_love( $position );
+		$this->loginpress_render_footer_copyright();
 
 		/**
 		 * Include LoginPress script in footer.
@@ -552,6 +556,79 @@ class LoginPress_Customizer {
 		 * @since 1.2.2
 		 */
 		require_once LOGINPRESS_DIR_PATH . 'js/script-login.php';
+	}
+
+	/**
+	 * CSS class suffix for brand/love position.
+	 *
+	 * @since 7.0.0
+	 * @return string
+	 */
+	private function loginpress_footer_love_position_class() {
+		if ( is_array( $this->loginpress_key ) && isset( $this->loginpress_key['show_love_position'] ) && 'left' === $this->loginpress_key['show_love_position'] ) {
+			return ' love-position';
+		}
+		return '';
+	}
+
+	/**
+	 * Output the "Powered by LoginPress" brand markup when enabled.
+	 *
+	 * @since 7.0.0
+	 * @param string $position Position class suffix.
+	 * @return void
+	 */
+	private function loginpress_render_show_love( $position ) {
+		$show_love = true;
+		if ( is_array( $this->loginpress_key ) && isset( $this->loginpress_key['loginpress_show_love'] ) && 1 != $this->loginpress_key['loginpress_show_love'] ) { // phpcs:ignore
+			$show_love = false;
+		}
+		if ( empty( $this->loginpress_key ) || $show_love ) {
+			echo '<div class="loginpress-show-love' . esc_attr( $position ) . '">' . esc_html__( 'Powered by:', 'loginpress' ) . ' <a href="https://wpbrigade.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'LoginPress', 'loginpress' ) . '</a></div>';
+		}
+	}
+
+	/**
+	 * Output footer wrapper and optional copyright block.
+	 *
+	 * @since 7.0.0
+	 * @return void
+	 */
+	private function loginpress_render_footer_copyright() {
+		echo '<div class="footer-wrapper">';
+		echo '<div class="footer-cont">';
+
+		if ( $this->loginpress_key ) {
+			do_action( 'loginpress_footer_menu' );
+
+			if ( isset( $this->loginpress_key['login_copy_right_display'] ) && true === $this->loginpress_key['login_copy_right_display'] ) {
+				echo '<div class="copyRight">' . wp_kses_post( apply_filters( 'loginpress_footer_copyright', $this->loginpress_footer_copyright_text() ) ) . '</div>';
+			}
+		}
+		echo '</div></div>';
+	}
+
+	/**
+	 * Resolve footer copyright text, expanding $YEAR$ placeholders.
+	 *
+	 * @since 7.0.0
+	 * @return string
+	 */
+	private function loginpress_footer_copyright_text() {
+		if ( isset( $this->loginpress_key['login_footer_copy_right'] ) && ! empty( $this->loginpress_key['login_footer_copy_right'] ) && strpos( $this->loginpress_key['login_footer_copy_right'], '$YEAR$' ) !== false ) {
+			$this->loginpress_key['login_footer_copy_right'] = str_replace( '$YEAR$', gmdate( 'Y' ), $this->loginpress_key['login_footer_copy_right'] );
+		}
+
+		if ( array_key_exists( 'login_footer_copy_right', $this->loginpress_key ) && ! empty( $this->loginpress_key['login_footer_copy_right'] ) ) {
+			return $this->loginpress_key['login_footer_copy_right'];
+		}
+
+		return sprintf(
+			// translators: Rights Reserved.
+			esc_html__( '© %1$s %2$s, All Rights Reserved.', 'loginpress' ),
+			gmdate( 'Y' ),
+			get_bloginfo( 'name' )
+		);
 	}
 
 	/**
@@ -630,16 +707,12 @@ class LoginPress_Customizer {
 	 * Filters the Languages select input activation on the login screen.
 	 *
 	 * @since 1.5.11
-	 * @version 6.0.0
+	 * @version 7.0.0
 	 * @return bool
 	 */
 	public function loginpress_language_switch() { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Parameter required by WordPress filter.
 		$language_switcher = isset( $this->loginpress_settings['enable_language_switcher'] ) ? $this->loginpress_settings['enable_language_switcher'] : 'off';
 
-		if ( 'off' === $language_switcher ) {
-			return true;
-		} else {
-			return false;
-		}
+		return 'off' === $language_switcher;
 	}
 }

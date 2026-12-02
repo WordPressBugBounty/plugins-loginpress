@@ -48,13 +48,14 @@ if ( ! class_exists( 'LoginPress_Developer_Hooks' ) ) :
 		/**
 		 * Turn off the remember me option from WordPress login form.
 		 *
-		 * @param bool $activate Is activated ot not.
 		 * @since 1.1.7
+		 * @version 7.0.0
+		 * @param bool $activate Is activated ot not.
 		 * @return bool
 		 */
 		public function loginpress_remember_me_callback( $activate ) {
 			if ( ! $activate ) {
-				return;	// phpcs:ignore
+				return false;
 			}
 
 			// Add the hook into the login_form.

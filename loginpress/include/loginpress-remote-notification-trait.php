@@ -183,13 +183,48 @@ if ( ! trait_exists( 'LoginPress_Remote_Notification_Trait' ) ) {
 		/**
 		 * Maybe get a notification from the remote server.
 		 *
+		 * A failed fetch (no connection, timeout, bad status, empty or invalid body)
+		 * clears the fetch flag and is cached briefly, so open admin tabs stop asking
+		 * on every Heartbeat tick and the next try waits for the back-off.
+		 *
 		 * @since 1.2.0
+		 * @version 7.0.0
 		 *
 		 * @param array<string, mixed> $notification The notification data array.
 		 *
 		 * @return string|WP_Error
 		 */
 		protected function remote_get_notification( $notification ) {
+			$result = $this->remote_fetch_notification( $notification );
+
+			if ( is_wp_error( $result ) && 'notification_error' !== $result->get_error_code() ) {
+				/**
+				 * Filter how long to wait before retrying a failed notice fetch, in seconds.
+				 *
+				 * @since 7.0.0
+				 *
+				 * @param int $backoff Seconds. Default 6 hours.
+				 */
+				$backoff = max( MINUTE_IN_SECONDS, (int) apply_filters( 'rn_failed_fetch_backoff', 6 * HOUR_IN_SECONDS ) );
+
+				// An error object is never shown (see show_notices()) and stops a refetch until it expires.
+				set_transient( 'rn_last_notification_' . $notification['notice_id'], (object) array( 'error' => $result->get_error_code() ), $backoff );
+				delete_option( 'rdn_fetch_' . $notification['notice_id'] );
+			}
+
+			return $result;
+		}
+
+		/**
+		 * Query the remote server for a notification.
+		 *
+		 * @since 7.0.0
+		 *
+		 * @param array<string, mixed> $notification The notification data array.
+		 *
+		 * @return object|WP_Error
+		 */
+		private function remote_fetch_notification( $notification ) {
 
 			/* Query the server. */
 			$response = wp_remote_get( $this->build_query_url( $notification['server_url'], $this->get_payload( $notification ) ), array( 'timeout' => apply_filters( 'rn_http_request_timeout', 5 ) ) );

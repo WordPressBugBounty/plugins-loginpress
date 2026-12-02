@@ -7,7 +7,7 @@
  *
  * @package LoginPress
  * @since 1.0.19
- * @version 6.2.0
+ * @version 7.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,7 +37,7 @@ $loginpress_export_nonce = wp_create_nonce( 'loginpress-export-nonce' );
 					<input type="hidden" class="loginpress_import_nonce" name="loginpress_import_nonce"
 						value="<?php echo esc_attr( $loginpress_import_nonce ); ?>">
 					<span class="import-sniper">
-						<img src="<?php echo esc_url( admin_url( 'images/wpspin_light.gif' ) ); ?>">
+						<img src="<?php echo esc_url( admin_url( 'images/wpspin_light.gif' ) ); ?>" alt="<?php esc_attr_e( 'Loading', 'loginpress' ); ?>">
 					</span>
 					<span
 						class="import-text"><?php esc_html_e( 'LoginPress Settings Imported Successfully.', 'loginpress' ); ?></span>
@@ -58,7 +58,7 @@ $loginpress_export_nonce = wp_create_nonce( 'loginpress-export-nonce' );
 					<input type="hidden" class="loginpress_export_nonce" name="loginpress_export_nonce"
 						value="<?php echo esc_attr( $loginpress_export_nonce ); ?>">
 					<span class="export-sniper">
-						<img src="<?php echo esc_url( admin_url( 'images/wpspin_light.gif' ) ); ?>">
+						<img src="<?php echo esc_url( admin_url( 'images/wpspin_light.gif' ) ); ?>" alt="<?php esc_attr_e( 'Loading', 'loginpress' ); ?>">
 					</span>
 					<span
 						class="export-text"><?php esc_html_e( 'LoginPress Settings Exported Successfully!', 'loginpress' ); ?></span>

@@ -1,0 +1,786 @@
+{
+    "translation-revision-date": "2026-11-26 09:01+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/settings.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "zh-TW",
+                "plural-forms": "nplurals=1; plural=0;"
+            },
+            "Auto Login": [
+                "\u81ea\u52d5\u767b\u5165"
+            ],
+            "No More Manual Login": [
+                "\u4e0d\u518d\u624b\u52d5\u767b\u5165"
+            ],
+            "Login Redirects": [
+                "\u767b\u5165\u91cd\u5b9a\u5411"
+            ],
+            "Automatically redirects the login": [
+                "\u81ea\u52d5\u91cd\u5b9a\u5411\u767b\u5165"
+            ],
+            "Limit Login Attempts": [
+                "\u9650\u5236\u767b\u5165\u5617\u8a66\u6b21\u6578"
+            ],
+            "Limits for login attempts": [
+                "\u767b\u5165\u5617\u8a66\u6b21\u6578\u7684\u9650\u5236"
+            ],
+            "Hide Login": [
+                "\u96b1\u85cf\u767b\u5165"
+            ],
+            "Hide your login page": [
+                "\u96b1\u85cf\u60a8\u7684\u767b\u5165\u9801\u9762"
+            ],
+            "Social Login": [
+                "\u793e\u4ea4\u767b\u5165"
+            ],
+            "Third Party login access": [
+                "\u7b2c\u4e09\u65b9\u767b\u5165\u8a2a\u554f"
+            ],
+            "Register Fields": [
+                "\u8a3b\u518a\u6b04\u4f4d"
+            ],
+            "%s Activated.": [
+                "%s \u5df2\u555f\u7528\u3002"
+            ],
+            "%s Deactivated.": [
+                "%s \u5df2\u505c\u7528\u3002"
+            ],
+            "Deactivate": [
+                "\u505c\u7528"
+            ],
+            "Activate": [
+                "\u555f\u7528"
+            ],
+            "UPGRADE NOW": [
+                "\u7acb\u5373\u5347\u7d1a"
+            ],
+            "Install": [
+                "\u5b89\u88dd"
+            ],
+            "Password": [
+                "\u5bc6\u78bc"
+            ],
+            "Captchas": [
+                "\u9a57\u8b49\u78bc"
+            ],
+            "CAPTCHA Protection Settings": [
+                "\u9a57\u8b49\u78bc\u4fdd\u8b77\u8a2d\u7f6e"
+            ],
+            "Integrations": [
+                "\u6574\u5408"
+            ],
+            "This LoginPress add-on lets you change the login page URL to anything you want. It will give a hard time to spammers who keep hitting to your login page. This is helpful for Brute force attacks. One caution to use this add-on is you need to remember the custom login url after you change it. We have an option to email your custom login url so you remember it.": [
+                "\u6b64 LoginPress \u9644\u52a0\u5143\u4ef6\u5141\u8a31\u60a8\u5c07\u767b\u9304\u9801\u9762\u7684 URL \u66f4\u6539\u70ba\u60a8\u60f3\u8981\u7684\u4efb\u4f55\u5167\u5bb9\u3002\u9019\u5c07\u4f7f\u6301\u7e8c\u653b\u64ca\u60a8\u767b\u9304\u9801\u9762\u7684\u5783\u573e\u90f5\u4ef6\u767c\u9001\u8005\u611f\u5230\u56f0\u96e3\u3002\u9019\u5c0d\u62b5\u79a6\u66b4\u529b\u7834\u89e3\u653b\u64ca\u975e\u5e38\u6709\u5e6b\u52a9\u3002\u4f7f\u7528\u6b64\u9644\u52a0\u5143\u4ef6\u7684\u4e00\u500b\u6ce8\u610f\u4e8b\u9805\u662f\uff0c\u5728\u66f4\u6539\u5f8c\uff0c\u60a8\u9700\u8981\u8a18\u4f4f\u81ea\u5b9a\u7fa9\u767b\u9304 URL\u3002\u6211\u5011\u6709\u4e00\u500b\u9078\u9805\u53ef\u4ee5\u901a\u904e\u96fb\u5b50\u90f5\u4ef6\u767c\u9001\u60a8\u7684\u81ea\u5b9a\u7fa9\u767b\u9304 URL\uff0c\u4ee5\u4fbf\u60a8\u8a18\u4f4f\u5b83\u3002"
+            ],
+            "Everybody needs a control of their Login page. This will help you to track your login attempts by each user. You can limit the login attempts for each user. Brute force attacks are the most common way to gain access to your website. This add-on acts as a sheild to these hacking attacks and gives you control to set the time between each login attempts.": [
+                "\u6bcf\u500b\u4eba\u90fd\u9700\u8981\u63a7\u5236\u4ed6\u5011\u7684\u767b\u9304\u9801\u9762\u3002\u9019\u5c07\u5e6b\u52a9\u60a8\u8ffd\u8e64\u6bcf\u500b\u7528\u6236\u7684\u767b\u9304\u5617\u8a66\u3002\u60a8\u53ef\u4ee5\u9650\u5236\u6bcf\u500b\u7528\u6236\u7684\u767b\u9304\u5617\u8a66\u6b21\u6578\u3002\u66b4\u529b\u7834\u89e3\u653b\u64ca\u662f\u7372\u5f97\u7db2\u7ad9\u8a2a\u554f\u6b0a\u9650\u7684\u6700\u5e38\u898b\u65b9\u6cd5\u3002\u6b64\u9644\u52a0\u5143\u4ef6\u5145\u7576\u9019\u4e9b\u9ed1\u5ba2\u653b\u64ca\u7684\u5c4f\u969c\uff0c\u4e26\u8b93\u60a8\u63a7\u5236\u6bcf\u6b21\u767b\u9304\u5617\u8a66\u4e4b\u9593\u7684\u6642\u9593\u3002"
+            ],
+            "Social login from LoginPress is an add-on which provides facility your users to login and Register via Facebook, Google and Twitter. This add-on will eliminate the Spam and Bot registrations. This add-on will help your users to hassle free registrations\/logins on your site.": [
+                "LoginPress \u7684\u793e\u4ea4\u767b\u9304\u662f\u4e00\u500b\u9644\u52a0\u5143\u4ef6\uff0c\u63d0\u4f9b\u7528\u6236\u901a\u904e Facebook\u3001Google \u548c Twitter \u767b\u9304\u548c\u8a3b\u518a\u7684\u529f\u80fd\u3002\u6b64\u9644\u52a0\u5143\u4ef6\u5c07\u6d88\u9664\u5783\u573e\u90f5\u4ef6\u548c\u6a5f\u5668\u4eba\u8a3b\u518a\u3002\u6b64\u9644\u52a0\u5143\u4ef6\u5c07\u5e6b\u52a9\u60a8\u7684\u7528\u6236\u5728\u60a8\u7684\u7db2\u7ad9\u4e0a\u8f15\u9b06\u8a3b\u518a\/\u767b\u9304\u3002"
+            ],
+            "Redirect users based on their roles and specific usernames. This is helpful, If you have an editor and want to redirect him to his editor stats page. Restrict your subscribers, guests or even customers to certain pages instead of wp-admin. This add-on has a cool UX\/UI to manage all the login redirects you have created on your site.": [
+                "\u6839\u64da\u7528\u6236\u7684\u89d2\u8272\u548c\u7279\u5b9a\u7528\u6236\u540d\u91cd\u5b9a\u5411\u7528\u6236\u3002\u9019\u5f88\u6709\u5e6b\u52a9\uff0c\u5982\u679c\u60a8\u6709\u4e00\u4f4d\u7de8\u8f2f\u4e26\u5e0c\u671b\u5c07\u4ed6\u91cd\u5b9a\u5411\u5230\u4ed6\u7684\u7de8\u8f2f\u7d71\u8a08\u9801\u9762\u3002\u9650\u5236\u60a8\u7684\u8a02\u95b1\u8005\u3001\u8a2a\u5ba2\u751a\u81f3\u5ba2\u6236\u53ea\u80fd\u8a2a\u554f\u67d0\u4e9b\u9801\u9762\uff0c\u800c\u4e0d\u662f wp-admin\u3002\u6b64\u9644\u52a0\u5143\u4ef6\u64c1\u6709\u5f88\u9177\u7684\u7528\u6236\u9ad4\u9a57\/\u7528\u6236\u4ecb\u9762\u4f86\u7ba1\u7406\u60a8\u5728\u7db2\u7ad9\u4e0a\u5275\u5efa\u7684\u6240\u6709\u767b\u9304\u91cd\u5b9a\u5411\u3002"
+            ],
+            "This LoginPress add-on lets you (Adminstrator) generates a unique URL for your certain users who you don't want to provide a password to login into your site. This Pro add-on gives you a list of all the users who you have given auto generated login links. You can disable someones access and delete certain users.": [
+                "\u6b64 LoginPress \u9644\u52a0\u5143\u4ef6\u5141\u8a31\u60a8\uff08\u7ba1\u7406\u54e1\uff09\u70ba\u4e0d\u60f3\u63d0\u4f9b\u767b\u9304\u5bc6\u78bc\u7684\u7279\u5b9a\u7528\u6236\u751f\u6210\u552f\u4e00\u7684 URL\u3002\u6b64\u5c08\u696d\u9644\u52a0\u5143\u4ef6\u63d0\u4f9b\u4e86\u60a8\u70ba\u5176\u751f\u6210\u81ea\u52d5\u767b\u9304\u93c8\u63a5\u7684\u6240\u6709\u7528\u6236\u7684\u5217\u8868\u3002\u60a8\u53ef\u4ee5\u7981\u7528\u67d0\u4eba\u7684\u8a2a\u554f\u6b0a\u9650\u4e26\u522a\u9664\u67d0\u4e9b\u7528\u6236\u3002"
+            ],
+            "The LoginPress CAPTCHA feature lets you easily integrate different types of CAPTCHA services into your login and registration forms. CAPTCHA types offered include Google reCAPTCHA, hCAPTCHA, and other widely used CAPTCHA services. This feature helps prevent spam, bot attacks, and authorized access, ensuring a more secure user experience.": [
+                "LoginPress CAPTCHA \u529f\u80fd\u8b93\u60a8\u8f15\u9b06\u5c07\u4e0d\u540c\u985e\u578b\u7684 CAPTCHA \u670d\u52d9\u96c6\u6210\u5230\u60a8\u7684\u767b\u9304\u548c\u8a3b\u518a\u8868\u55ae\u4e2d\u3002\u63d0\u4f9b\u7684 CAPTCHA \u985e\u578b\u5305\u62ec Google reCAPTCHA\u3001hCAPTCHA \u548c\u5176\u4ed6\u5ee3\u6cdb\u4f7f\u7528\u7684 CAPTCHA \u670d\u52d9\u3002\u6b64\u529f\u80fd\u6709\u52a9\u65bc\u9632\u6b62\u5783\u573e\u90f5\u4ef6\u3001\u6a5f\u5668\u4eba\u653b\u64ca\u548c\u672a\u7d93\u6388\u6b0a\u7684\u8a2a\u554f\uff0c\u78ba\u4fdd\u66f4\u5b89\u5168\u7684\u7528\u6236\u9ad4\u9a57\u3002"
+            ],
+            "LoginPress integrates with the most popular WordPress plugins to enhance your login experience. Our Social Login, CAPTCHA and Limit Login Attempts features among others are easily integrated into these platforms, helping you streamline user access and enhance security.": [
+                "LoginPress \u8207\u6700\u53d7\u6b61\u8fce\u7684 WordPress \u63d2\u4ef6\u96c6\u6210\uff0c\u4ee5\u589e\u5f37\u60a8\u7684\u767b\u9304\u9ad4\u9a57\u3002\u6211\u5011\u7684\u793e\u4ea4\u767b\u9304\u3001CAPTCHA \u548c\u9650\u5236\u767b\u9304\u5617\u8a66\u7b49\u529f\u80fd\u53ef\u8f15\u9b06\u96c6\u6210\u5230\u9019\u4e9b\u5e73\u53f0\u4e2d\uff0c\u5e6b\u52a9\u60a8\u7c21\u5316\u7528\u6236\u8a2a\u554f\u4e26\u589e\u5f37\u5b89\u5168\u6027\u3002"
+            ],
+            "WooCommerce": [
+                "WooCommerce"
+            ],
+            "Quick, secure logins for your WooCommerce store.": [
+                "\u70ba\u60a8\u7684 WooCommerce \u5546\u5e97\u63d0\u4f9b\u5feb\u901f\u3001\u5b89\u5168\u7684\u767b\u9304\u3002"
+            ],
+            "Easy Digital Downloads": [
+                "Easy Digital Downloads"
+            ],
+            "Secure digital purchases with login enhancements.": [
+                "\u4f7f\u7528\u767b\u9304\u589e\u5f37\u529f\u80fd\u4fdd\u8b77\u6578\u5b57\u8cfc\u8cb7\u3002"
+            ],
+            "BuddyPress": [
+                "BuddyPress"
+            ],
+            "Boost community logins with social and captcha support.": [
+                "\u901a\u904e\u793e\u4ea4\u548c CAPTCHA \u652f\u6301\u63d0\u5347\u793e\u5340\u767b\u9304\u3002"
+            ],
+            "BuddyBoss": [
+                "BuddyBoss"
+            ],
+            "Hassle-free login experience for your BuddyBoss community.": [
+                "\u70ba\u60a8\u7684 BuddyBoss \u793e\u7fa4\u63d0\u4f9b\u7121\u7169\u60f1\u7684\u767b\u5165\u9ad4\u9a57\u3002"
+            ],
+            "LifterLMS": [
+                "LifterLMS"
+            ],
+            "Let students log in easily and securely.": [
+                "\u8b93\u5b78\u751f\u8f15\u9b06\u4e14\u5b89\u5168\u5730\u767b\u5165\u3002"
+            ],
+            "LearnDash": [
+                "LearnDash"
+            ],
+            "Simplify learning access with our login tools.": [
+                "\u4f7f\u7528\u6211\u5011\u7684\u767b\u5165\u5de5\u5177\u7c21\u5316\u5b78\u7fd2\u8a2a\u554f\u3002"
+            ],
+            "Upgrade Now": [
+                "\u7acb\u5373\u5347\u7d1a"
+            ],
+            "How to Setup": [
+                "\u5982\u4f55\u8a2d\u7f6e"
+            ],
+            "Remove Settings On Uninstall": [
+                "\u5378\u8f09\u6642\u79fb\u9664\u8a2d\u5b9a"
+            ],
+            "Remove Settings On Uninstall For Pro": [
+                "\u5378\u8f09\u6642\u79fb\u9664\u5c08\u696d\u7248\u8a2d\u5b9a"
+            ],
+            "All logs deleted successfully": [
+                "\u6240\u6709\u65e5\u8a8c\u5df2\u6210\u529f\u522a\u9664"
+            ],
+            "Settings": [
+                "\u8a2d\u5b9a"
+            ],
+            "Import \/ Export": [
+                "\u532f\u5165 \/ \u532f\u51fa"
+            ],
+            "Upgrade to Pro": [
+                "\u5347\u7d1a\u5230\u5c08\u696d\u7248"
+            ],
+            "Login Page Settings": [
+                "\u767b\u5165\u9801\u9762\u8a2d\u5b9a"
+            ],
+            "Force Password Reset": [
+                "\u5f37\u5236\u91cd\u7f6e\u5bc6\u78bc"
+            ],
+            "Enable to enforce password reset after certain duration.": [
+                "\u555f\u7528\u4ee5\u5f37\u5236\u5728\u67d0\u6bb5\u6642\u9593\u5f8c\u91cd\u7f6e\u5bc6\u78bc\u3002"
+            ],
+            "Password Reset Duration": [
+                "\u5bc6\u78bc\u91cd\u7f6e\u671f\u9593"
+            ],
+            "Set the duration in days after which the user will be forced to change password again. e.g 10.": [
+                "\u8a2d\u5b9a\u7528\u6236\u5728\u5e7e\u5929\u5f8c\u5fc5\u9808\u518d\u6b21\u66f4\u6539\u5bc6\u78bc\u7684\u671f\u9650\u3002\u4f8b\u5982\uff1a10\u3002"
+            ],
+            "Password Reset For": [
+                "\u5bc6\u78bc\u91cd\u8a2d\u70ba"
+            ],
+            "Choose the roles for password reset forcefully to secure the site's security.": [
+                "\u9078\u64c7\u5f37\u5236\u91cd\u8a2d\u5bc6\u78bc\u7684\u89d2\u8272\u4ee5\u78ba\u4fdd\u7db2\u7ad9\u7684\u5b89\u5168\u6027\u3002"
+            ],
+            "Session Expire": [
+                "\u6703\u8a71\u904e\u671f"
+            ],
+            "Set the session expiration time in minutes. e.g: 10": [
+                "\u8a2d\u5b9a\u6703\u8a71\u904e\u671f\u6642\u9593\uff08\u5206\u9418\uff09\u3002\u4f8b\u5982\uff1a10"
+            ],
+            "Auto Remember Me": [
+                "\u81ea\u52d5\u8a18\u4f4f\u6211"
+            ],
+            "Custom Password Fields": [
+                "\u81ea\u5b9a\u7fa9\u5bc6\u78bc\u6b04\u4f4d"
+            ],
+            "Enable Password Strength": [
+                "\u555f\u7528\u5bc6\u78bc\u5f37\u5ea6"
+            ],
+            "To Enable password strength setting on password field.": [
+                "\u5728\u5bc6\u78bc\u6b04\u4f4d\u4e0a\u555f\u7528\u5bc6\u78bc\u5f37\u5ea6\u8a2d\u7f6e\u3002"
+            ],
+            "Minimum Password Strength": [
+                "\u6700\u4f4e\u5bc6\u78bc\u5f37\u5ea6"
+            ],
+            "Set the minimum password length. e.g: 8": [
+                "\u8a2d\u5b9a\u6700\u4f4e\u5bc6\u78bc\u9577\u5ea6\u3002\u4f8b\u5982\uff1a8"
+            ],
+            "Password Strength Options": [
+                "\u5bc6\u78bc\u5f37\u5ea6\u9078\u9805"
+            ],
+            "[a-z | A-Z] At least one lower & upper case character.": [
+                "[a-z | A-Z] \u81f3\u5c11\u4e00\u500b\u5c0f\u5beb\u53ca\u5927\u5beb\u5b57\u6bcd\u3002"
+            ],
+            "[ @,#,$,% etc ] At least one special character.": [
+                "[@,#,$,%\u7b49] \u81f3\u5c11\u4e00\u500b\u7279\u6b8a\u5b57\u7b26\u3002"
+            ],
+            "[0-9] At least one integer number.": [
+                "[0-9] \u81f3\u5c11\u4e00\u500b\u6574\u6578\u3002"
+            ],
+            "[ -_ []{}<>~`+=,.;:\/?| ] At least one extra special character.": [
+                "[ -_ []{}<>~`+=,.;:\/?| ] \u81f3\u5c11\u9700\u8981\u4e00\u500b\u984d\u5916\u7684\u7279\u6b8a\u5b57\u7b26\u3002"
+            ],
+            "Password Strength Meter": [
+                "\u5bc6\u78bc\u5f37\u5ea6\u8a08"
+            ],
+            "Enable to show password strength meter.": [
+                "\u555f\u7528\u986f\u793a\u5bc6\u78bc\u5f37\u5ea6\u8a08\u3002"
+            ],
+            "Register with only Email": [
+                "\u50c5\u7528\u96fb\u5b50\u90f5\u4ef6\u8a3b\u518a"
+            ],
+            "Only an email address, no username field. Username is set to the email.": [
+                "\u50c5\u9700\u4e00\u500b\u96fb\u5b50\u90f5\u4ef6\u5730\u5740\uff0c\u7121\u9700\u7528\u6236\u540d\u5b57\u6bb5\u3002\u7528\u6236\u540d\u8a2d\u7f6e\u70ba\u96fb\u5b50\u90f5\u4ef6\u3002"
+            ],
+            "Login Order": [
+                "\u767b\u5165\u9806\u5e8f"
+            ],
+            "Both Username Or Email Address": [
+                "\u5169\u8005\u7686\u53ef\uff1a\u4f7f\u7528\u8005\u540d\u7a31\u6216\u96fb\u5b50\u90f5\u4ef6\u5730\u5740"
+            ],
+            "Only Username": [
+                "\u50c5\u4f7f\u7528\u8005\u540d\u7a31"
+            ],
+            "Only Email Address": [
+                "\u50c5\u96fb\u5b50\u90f5\u4ef6\u5730\u5740"
+            ],
+            "Enable PCI Compliance": [
+                "\u555f\u7528 PCI \u5408\u898f\u6027"
+            ],
+            "Register Form": [
+                "\u8a3b\u518a\u8868\u55ae"
+            ],
+            "WooCommerce Reset Form": [
+                "WooCommerce \u91cd\u7f6e\u8868\u55ae"
+            ],
+            "Lost Password URL": [
+                "\u627e\u56de\u5bc6\u78bc\u7db2\u5740"
+            ],
+            "Use WordPress default lost password URL instead of WooCommerce custom lost password URL.": [
+                "\u4f7f\u7528 WordPress \u9810\u8a2d\u7684\u627e\u56de\u5bc6\u78bc\u7db2\u5740\uff0c\u800c\u4e0d\u662f WooCommerce \u81ea\u8a02\u7684\u627e\u56de\u5bc6\u78bc\u7db2\u5740\u3002"
+            ],
+            "Language Switcher": [
+                "\u8a9e\u8a00\u5207\u63db\u5668"
+            ],
+            "Select and block users from certain countries.": [
+                "\u9078\u64c7\u4e26\u5c01\u9396\u4f86\u81ea\u7279\u5b9a\u570b\u5bb6\u7684\u7528\u6236\u3002"
+            ],
+            "License Manager": [
+                "\u8a31\u53ef\u8b49\u7ba1\u7406\u5668"
+            ],
+            "Dismiss": [
+                "\u99c1\u56de"
+            ],
+            "Activating %s\u2026": [
+                "\u6b63\u5728\u555f\u7528 %s\u2026"
+            ],
+            "Deactivating %s\u2026": [
+                "\u6b63\u5728\u505c\u7528 %s\u2026"
+            ],
+            "Something went wrong. Please try again.": [
+                "\u51fa\u73fe\u554f\u984c\u3002\u8acb\u91cd\u8a66\u3002"
+            ],
+            "Add-ons could not be loaded. Please refresh this page.": [
+                "\u9644\u52a0\u5143\u4ef6\u7121\u6cd5\u52a0\u8f09\u3002\u8acb\u5237\u65b0\u6b64\u9801\u9762\u3002"
+            ],
+            "Close": [
+                "\u95dc\u9589"
+            ],
+            "Reset to Default": [
+                "\u91cd\u7f6e\u70ba\u9810\u8a2d\u503c"
+            ],
+            "Reset the dashboard layout to the default settings?": [
+                "\u8981\u5c07\u5100\u8868\u677f\u4f48\u5c40\u91cd\u7f6e\u70ba\u9ed8\u8a8d\u8a2d\u7f6e\u55ce\uff1f"
+            ],
+            "Reset Layout": [
+                "\u91cd\u7f6e\u4f48\u5c40"
+            ],
+            "Cancel": [
+                "\u53d6\u6d88"
+            ],
+            "PCI Compliance": [
+                "PCI \u5408\u898f\u6027"
+            ],
+            "Oops! Something went wrong": [
+                "\u54ce\u5440\uff01\u767c\u751f\u932f\u8aa4"
+            ],
+            "This component encountered an error. Please refresh the page.": [
+                "\u6b64\u5143\u4ef6\u9047\u5230\u932f\u8aa4\u3002\u8acb\u5237\u65b0\u9801\u9762\u3002"
+            ],
+            "Technical Details": [
+                "\u6280\u8853\u7d30\u7bc0"
+            ],
+            "Refresh Page": [
+                "\u5237\u65b0\u9801\u9762"
+            ],
+            "General": [
+                "\u4e00\u822c"
+            ],
+            "Authentication": [
+                "\u8eab\u4efd\u9a57\u8b49"
+            ],
+            "CAPTCHA": [
+                "\u9a57\u8b49\u78bc"
+            ],
+            "Limit Login": [
+                "\u9650\u5236\u767b\u9304"
+            ],
+            "License": [
+                "\u8a31\u53ef\u8b49"
+            ],
+            "Email": [
+                "\u96fb\u5b50\u90f5\u4ef6"
+            ],
+            "Admin JavaScript": [
+                "\u7ba1\u7406\u54e1 JavaScript"
+            ],
+            "Block by Country": [
+                "\u6309\u570b\u5bb6\u5c01\u9396"
+            ],
+            "Error": [
+                "\u932f\u8aa4"
+            ],
+            "Warning": [
+                "\u8b66\u544a"
+            ],
+            "Info": [
+                "\u8cc7\u8a0a"
+            ],
+            "Delete after 1 day": [
+                "1\u5929\u5f8c\u522a\u9664"
+            ],
+            "Delete after 1 week": [
+                "1\u9031\u5f8c\u522a\u9664"
+            ],
+            "Delete after 30 days": [
+                "30\u5929\u5f8c\u522a\u9664"
+            ],
+            "Delete after 1 year": [
+                "\u4e00\u5e74\u5f8c\u522a\u9664"
+            ],
+            "after 1 day": [
+                "\u4e00\u5929\u5f8c"
+            ],
+            "after 1 week": [
+                "\u4e00\u9031\u5f8c"
+            ],
+            "after 30 days": [
+                "\u4e09\u5341\u5929\u5f8c"
+            ],
+            "after 1 year": [
+                "\u4e00\u5e74\u5f8c"
+            ],
+            "Failed to load error logs": [
+                "\u8f09\u5165\u932f\u8aa4\u65e5\u8a8c\u5931\u6557"
+            ],
+            "All Features": [
+                "\u6240\u6709\u529f\u80fd"
+            ],
+            "All Levels": [
+                "\u6240\u6709\u7d1a\u5225"
+            ],
+            "%s logs deleted successfully": [
+                "%s \u65e5\u8a8c\u5df2\u6210\u529f\u522a\u9664"
+            ],
+            "Failed to delete logs": [
+                "\u522a\u9664\u65e5\u8a8c\u5931\u6557"
+            ],
+            "Logs copied to clipboard": [
+                "\u65e5\u8a8c\u5df2\u8907\u88fd\u5230\u526a\u8cbc\u7c3f"
+            ],
+            "Auto-delete retention updated": [
+                "\u81ea\u52d5\u522a\u9664\u4fdd\u7559\u671f\u5df2\u66f4\u65b0"
+            ],
+            "Failed to update retention": [
+                "\u66f4\u65b0\u4fdd\u7559\u671f\u5931\u6557"
+            ],
+            "Loading...": [
+                "\u8f09\u5165\u4e2d..."
+            ],
+            "No error logs match these filters.": [
+                "\u6c92\u6709\u932f\u8aa4\u65e5\u8a8c\u7b26\u5408\u9019\u4e9b\u7be9\u9078\u689d\u4ef6\u3002"
+            ],
+            "No error logs found.": [
+                "\u672a\u627e\u5230\u932f\u8aa4\u65e5\u8a8c\u3002"
+            ],
+            "ref: %s": [
+                "\u53c3\u8003: %s"
+            ],
+            "Error Logs": [
+                "\u932f\u8aa4\u65e5\u8a8c"
+            ],
+            "Error logs are automatically deleted %s.": [
+                "\u932f\u8aa4\u65e5\u8a8c\u5c07\u81ea\u52d5\u522a\u9664 %s\u3002"
+            ],
+            "Dismiss this notice": [
+                "\u95dc\u9589\u6b64\u901a\u77e5"
+            ],
+            "Filter by feature": [
+                "\u4f9d\u529f\u80fd\u7be9\u9078"
+            ],
+            "Filter by level": [
+                "\u4f9d\u7d1a\u5225\u7be9\u9078"
+            ],
+            "Search logs": [
+                "\u641c\u5c0b\u65e5\u8a8c"
+            ],
+            "Auto-delete retention period": [
+                "\u81ea\u52d5\u522a\u9664\u4fdd\u7559\u671f\u9593"
+            ],
+            "Saving...": [
+                "\u5132\u5b58\u4e2d..."
+            ],
+            "Save retention": [
+                "\u5132\u5b58\u4fdd\u7559"
+            ],
+            "Copy Logs": [
+                "\u8907\u88fd\u65e5\u8a8c"
+            ],
+            "Download (.json)": [
+                "\u4e0b\u8f09 (.json)"
+            ],
+            "Delete %s Logs": [
+                "\u522a\u9664 %s \u65e5\u8a8c"
+            ],
+            "Delete All": [
+                "\u522a\u9664\u6240\u6709"
+            ],
+            "Showing %1$d of %2$d entries": [
+                "\u986f\u793a %1$d \u500b\u4e2d\u7684 %2$d \u500b\u689d\u76ee"
+            ],
+            "Load more": [
+                "\u8f09\u5165\u66f4\u591a"
+            ],
+            "Delete Logs": [
+                "\u522a\u9664\u65e5\u8a8c"
+            ],
+            "Delete all %s logs? Logs of other features are kept. This cannot be undone.": [
+                "\u662f\u5426\u522a\u9664\u6240\u6709 %s \u65e5\u8a8c\uff1f\u5176\u4ed6\u529f\u80fd\u7684\u65e5\u8a8c\u5c07\u4fdd\u7559\u3002\u9019\u7121\u6cd5\u64a4\u92b7\u3002"
+            ],
+            "Delete the logs of every feature? This cannot be undone.": [
+                "\u662f\u5426\u522a\u9664\u6bcf\u500b\u529f\u80fd\u7684\u65e5\u8a8c\uff1f\u9019\u7121\u6cd5\u64a4\u92b7\u3002"
+            ],
+            "Delete": [
+                "\u522a\u9664"
+            ],
+            "Validating the license key is mandatory to use automatic updates and receive plugin support.": [
+                "\u9a57\u8b49\u8a31\u53ef\u8b49\u91d1\u9470\u662f\u4f7f\u7528\u81ea\u52d5\u66f4\u65b0\u548c\u7372\u5f97\u63d2\u4ef6\u652f\u63f4\u7684\u5fc5\u8981\u689d\u4ef6\u3002"
+            ],
+            "Please activate your license key.": [
+                "\u8acb\u555f\u7528\u60a8\u7684\u8a31\u53ef\u8b49\u91d1\u9470\u3002"
+            ],
+            "License Activation Required": [
+                "\u9700\u8981\u6388\u6b0a\u6fc0\u6d3b"
+            ],
+            "Your LoginPress Pro license is inactive or has expired. Activate now to unlock future updates, premium features, and priority support.": [
+                "\u60a8\u7684 LoginPress Pro \u6388\u6b0a\u8655\u65bc\u975e\u6d3b\u52d5\u72c0\u614b\u6216\u5df2\u904e\u671f\u3002\u7acb\u5373\u6fc0\u6d3b\u4ee5\u89e3\u9396\u672a\u4f86\u7684\u66f4\u65b0\u3001\u9ad8\u7d1a\u529f\u80fd\u548c\u512a\u5148\u652f\u6301\u3002"
+            ],
+            "Activate License Now": [
+                "\u7acb\u5373\u6fc0\u6d3b\u6388\u6b0a"
+            ],
+            "Purchase New License": [
+                "\u8cfc\u8cb7\u65b0\u6388\u6b0a"
+            ],
+            "Remove item": [
+                "\u79fb\u9664\u9805\u76ee"
+            ],
+            "Search posts, pages, homepage...": [
+                "\u641c\u5c0b\u6587\u7ae0\u3001\u9801\u9762\u3001\u9996\u9801..."
+            ],
+            "Searching...": [
+                "\u641c\u5c0b\u4e2d..."
+            ],
+            "No posts found": [
+                "\u672a\u627e\u5230\u6587\u7ae0"
+            ],
+            "Type at least 2 characters to search...": [
+                "\u8acb\u8f38\u5165\u81f3\u5c11 2 \u500b\u5b57\u7b26\u4ee5\u9032\u884c\u641c\u5c0b..."
+            ],
+            "Domain format is valid!": [
+                "\u7db2\u57df\u683c\u5f0f\u6709\u6548\uff01"
+            ],
+            "How To Use LoginPress With Google reCaptcha V2": [
+                "\u5982\u4f55\u4f7f\u7528 LoginPress \u914d\u5408 Google reCaptcha V2"
+            ],
+            "How Auto Login Works": [
+                "\u81ea\u52d5\u767b\u5165\u5982\u4f55\u904b\u4f5c"
+            ],
+            "How Social Logins Works": [
+                "\u793e\u4ea4\u767b\u5165\u5982\u4f55\u904b\u4f5c"
+            ],
+            "How Hide Login Works": [
+                "\u96b1\u85cf\u767b\u5165\u5982\u4f55\u904b\u4f5c"
+            ],
+            "How Limit Login Login Attempts Works": [
+                "\u9650\u5236\u767b\u5165\u5617\u8a66\u6b21\u6578\u5982\u4f55\u904b\u4f5c"
+            ],
+            "How Login Redirects Works": [
+                "\u767b\u5165\u91cd\u5b9a\u5411\u5982\u4f55\u904b\u4f5c"
+            ],
+            "Custom Fields for Registration": [
+                "\u8a3b\u518a\u7684\u81ea\u8a02\u6b04\u4f4d"
+            ],
+            "Create and manage additional fields for the WordPress registration form.": [
+                "\u70ba WordPress \u8a3b\u518a\u8868\u55ae\u5275\u5efa\u548c\u7ba1\u7406\u984d\u5916\u6b04\u4f4d\u3002"
+            ],
+            "How Register Fields Works": [
+                "\u8a3b\u518a\u6b04\u4f4d\u5982\u4f55\u904b\u4f5c"
+            ],
+            "Upgrade to Pro to use the Register Fields addon": [
+                "\u5347\u7d1a\u5230\u5c08\u696d\u7248\u4ee5\u4f7f\u7528\u8a3b\u518a\u6b04\u4f4d\u9644\u52a0\u5143\u4ef6"
+            ],
+            "MaxMind": [
+                "MaxMind"
+            ],
+            "Looking for Another Integration?": [
+                "\u5c0b\u627e\u5176\u4ed6\u6574\u5408\uff1f"
+            ],
+            "Need a Integration not listed here?": [
+                "\u9700\u8981\u9019\u88e1\u672a\u5217\u51fa\u7684\u6574\u5408\uff1f"
+            ],
+            "Let us know!": [
+                "\u8b93\u6211\u5011\u77e5\u9053\uff01"
+            ],
+            "Contact Us": [
+                "\u806f\u7e6b\u6211\u5011"
+            ],
+            "Upgrade to Pro for More Features": [
+                "\u5347\u7d1a\u81f3\u5c08\u696d\u7248\u4ee5\u7372\u53d6\u66f4\u591a\u529f\u80fd"
+            ],
+            "Get access to all premium features by upgrading to LoginPress Pro.": [
+                "\u901a\u904e\u5347\u7d1a\u81f3 LoginPress Pro \u7372\u53d6\u6240\u6709\u9ad8\u7d1a\u529f\u80fd\u3002"
+            ],
+            "No promotion available for this tab.": [
+                "\u6b64\u6a19\u7c64\u6c92\u6709\u53ef\u7528\u7684\u4fc3\u92b7\u3002"
+            ],
+            "Video:": [
+                "\u8996\u983b\uff1a"
+            ],
+            "Preview:": [
+                "\u9810\u89bd\uff1a"
+            ],
+            "Coming soon": [
+                "\u656c\u8acb\u671f\u5f85"
+            ],
+            "Add custom fields to registration form": [
+                "\u5728\u8a3b\u518a\u8868\u55ae\u4e2d\u6dfb\u52a0\u81ea\u5b9a\u7fa9\u5b57\u6bb5"
+            ],
+            "Integration with other plugins": [
+                "\u8207\u5176\u4ed6\u63d2\u4ef6\u7684\u6574\u5408"
+            ],
+            "Manage Your License Key": [
+                "\u7ba1\u7406\u60a8\u7684\u6388\u6b0a\u91d1\u9470"
+            ],
+            "LoginPress settings could not be loaded. Check your connection and try again.": [
+                "\u7121\u6cd5\u52a0\u8f09 LoginPress \u8a2d\u5b9a\u3002\u6aa2\u67e5\u60a8\u7684\u9023\u63a5\u4e26\u91cd\u8a66\u3002"
+            ],
+            "Retry": [
+                "\u91cd\u8a66"
+            ],
+            "Domain must start with @ (e.g., @gmail.com): %s": [
+                "\u57df\u540d\u5fc5\u9808\u4ee5 @ \u958b\u982d\uff08\u4f8b\u5982\uff1a@gmail.com\uff09\uff1a%s"
+            ],
+            "Domain cannot be just @ (%s)": [
+                "\u57df\u540d\u4e0d\u80fd\u50c5\u70ba @ \uff08%s\uff09"
+            ],
+            "Domain must contain at least one dot (e.g., @gmail.com): %s": [
+                "\u57df\u540d\u5fc5\u9808\u5305\u542b\u81f3\u5c11\u4e00\u500b\u9ede\uff08\u4f8b\u5982\uff1a@gmail.com\uff09\uff1a%s"
+            ],
+            "Duplicate domain (%s)": [
+                "\u91cd\u8907\u7684\u57df\u540d\uff08%s\uff09"
+            ],
+            "Invalid domain format (%s)": [
+                "\u7121\u6548\u7684\u57df\u540d\u683c\u5f0f\uff08%s\uff09"
+            ],
+            "Login": [
+                "\u767b\u9304"
+            ],
+            "Registration": [
+                "\u8a3b\u518a"
+            ],
+            "Please fix the Restrict Domains list before saving.": [
+                "\u8acb\u5728\u4fdd\u5b58\u4e4b\u524d\u4fee\u6b63\u9650\u5236\u57df\u540d\u5217\u8868\u3002"
+            ],
+            "Settings saved successfully!": [
+                "\u8a2d\u5b9a\u6210\u529f\u5132\u5b58\uff01"
+            ],
+            "Error saving settings.": [
+                "\u5132\u5b58\u8a2d\u5b9a\u6642\u51fa\u932f\u3002"
+            ],
+            "An error occurred while saving.": [
+                "\u5132\u5b58\u6642\u767c\u751f\u932f\u8aa4\u3002"
+            ],
+            "Everything else is customizable through": [
+                "\u5176\u4ed6\u6240\u6709\u5167\u5bb9\u53ef\u900f\u904e"
+            ],
+            "WordPress Customizer": [
+                "WordPress \u81ea\u8a02\u5668"
+            ],
+            "Close video": [
+                "\u95dc\u9589\u5f71\u7247"
+            ],
+            "Force Login": [
+                "\u5f37\u5236\u767b\u5165"
+            ],
+            "Enable to force prompt user login for exclusive access.": [
+                "\u555f\u7528\u4ee5\u5f37\u5236\u63d0\u793a\u7528\u6236\u767b\u5165\u4ee5\u7372\u53d6\u5c08\u5c6c\u8a2a\u554f\u6b0a\u9650\u3002"
+            ],
+            "Hide Login is active: Force Login sends visitors to your login page, so they will see your hidden login URL.": [
+                "\u96b1\u85cf\u767b\u5165\u5df2\u555f\u7528\uff1a\u5f37\u5236\u767b\u5165\u5c07\u8a2a\u5ba2\u91cd\u5b9a\u5411\u81f3\u60a8\u7684\u767b\u5165\u9801\u9762\uff0c\u56e0\u6b64\u4ed6\u5011\u5c07\u770b\u5230\u60a8\u96b1\u85cf\u7684\u767b\u5165 URL\u3002"
+            ],
+            "Exclude URLs from Force Login": [
+                "\u5f9e\u5f37\u5236\u767b\u5165\u4e2d\u6392\u9664 URL"
+            ],
+            "Choose posts\/pages to exclude...": [
+                "\u9078\u64c7\u8981\u6392\u9664\u7684\u6587\u7ae0\/\u9801\u9762..."
+            ],
+            "Select posts, pages, or custom post types to exclude from the forced login.": [
+                "\u9078\u64c7\u8981\u5f9e\u5f37\u5236\u767b\u5165\u4e2d\u6392\u9664\u7684\u6587\u7ae0\u3001\u9801\u9762\u6216\u81ea\u8a02\u6587\u7ae0\u985e\u578b\u3002"
+            ],
+            "Allow Crawlers to Access Main Page": [
+                "\u5141\u8a31\u722c\u87f2\u8a2a\u554f\u4e3b\u9801"
+            ],
+            "Enable to allow search engine bots (crawlers) to access the main page without login.": [
+                "\u555f\u7528\u4ee5\u5141\u8a31\u641c\u5c0b\u5f15\u64ce\u6a5f\u5668\u4eba\uff08\u722c\u87f2\uff09\u7121\u9700\u767b\u5165\u5373\u53ef\u8a2a\u554f\u4e3b\u9801\u3002"
+            ],
+            "Choose Crawlers": [
+                "\u9078\u64c7\u722c\u87f2"
+            ],
+            "Alternatively, to allow a custom bot, use the ": [
+                "\u6216\u8005\uff0c\u82e5\u8981\u5141\u8a31\u81ea\u8a02\u6a5f\u5668\u4eba\uff0c\u8acb\u4f7f\u7528"
+            ],
+            " filter.": [
+                "\u904e\u6ffe\u5668\u3002"
+            ],
+            "Trust Proxy IP Headers": [
+                "\u4fe1\u4efb\u4ee3\u7406 IP \u6a19\u982d"
+            ],
+            "Enable only if your site is behind Cloudflare or another proxy or load balancer.": [
+                "\u50c5\u5728\u60a8\u7684\u7db2\u7ad9\u4f4d\u65bc Cloudflare \u6216\u5176\u4ed6\u4ee3\u7406\u6216\u8ca0\u8f09\u5747\u8861\u5668\u5f8c\u9762\u6642\u555f\u7528\u3002"
+            ],
+            "LoginPress then reads the visitor IP from CF-Connecting-IP or X-Forwarded-For instead of the connection, so Limit Login Attempts, Hide Login, Block by Country and Auto Login see the real visitor. Leave it off if your site is not behind a proxy; otherwise visitors can fake their IP.": [
+                "LoginPress \u5c07\u5f9e CF-Connecting-IP \u6216 X-Forwarded-For \u8b80\u53d6\u8a2a\u5ba2 IP\uff0c\u800c\u4e0d\u662f\u9023\u63a5\uff0c\u56e0\u6b64\u9650\u5236\u767b\u5165\u5617\u8a66\u3001\u96b1\u85cf\u767b\u5165\u3001\u6309\u570b\u5bb6\u5c01\u9396\u548c\u81ea\u52d5\u767b\u5165\u5c07\u770b\u5230\u771f\u5be6\u7684\u8a2a\u5ba2\u3002\u5982\u679c\u60a8\u7684\u7db2\u7ad9\u4e0d\u5728\u4ee3\u7406\u5f8c\u9762\uff0c\u8acb\u5c07\u5176\u95dc\u9589\uff1b\u5426\u5247\u8a2a\u5ba2\u53ef\u4ee5\u507d\u9020\u5176 IP\u3002"
+            ],
+            "Note: code on this site (the loginpress_trust_proxy_headers filter) overrides this setting, so the saved value is not the one in effect.": [
+                "\u6ce8\u610f\uff1a\u6b64\u7db2\u7ad9\u4e0a\u7684\u4ee3\u78bc\uff08loginpress_trust_proxy_headers \u904e\u6ffe\u5668\uff09\u6703\u8986\u84cb\u6b64\u8a2d\u7f6e\uff0c\u56e0\u6b64\u4fdd\u5b58\u7684\u503c\u4e0d\u662f\u751f\u6548\u7684\u503c\u3002"
+            ],
+            "We detected a proxy or CDN in front of this site. Without this option, Limit Login Attempts, Hide Login, Block by Country and Auto Login may see every visitor as the IP address of the proxy.": [
+                "\u6211\u5011\u6aa2\u6e2c\u5230\u6b64\u7db2\u7ad9\u524d\u9762\u6709\u4ee3\u7406\u6216CDN\u3002\u6c92\u6709\u6b64\u9078\u9805\uff0c\u9650\u5236\u767b\u9304\u5617\u8a66\u3001\u96b1\u85cf\u767b\u9304\u3001\u6309\u570b\u5bb6\u5c01\u9396\u548c\u81ea\u52d5\u767b\u9304\u53ef\u80fd\u6703\u5c07\u6bcf\u500b\u8a2a\u554f\u8005\u8996\u70ba\u4ee3\u7406\u7684IP\u5730\u5740\u3002"
+            ],
+            "Enable to keep the ": [
+                "\u555f\u7528\u4ee5\u4fdd\u6301 "
+            ],
+            "Remember Me": [
+                "\u8a18\u4f4f\u6211"
+            ],
+            " option always checked on the Login Page.": [
+                " \u9078\u9805\u5728\u767b\u9304\u9801\u9762\u4e0a\u59cb\u7d42\u88ab\u52fe\u9078\u3002"
+            ],
+            "Enable to remove Language Switcher Dropdown on Login Forms.": [
+                "\u555f\u7528\u4ee5\u79fb\u9664\u767b\u9304\u8868\u55ae\u4e0a\u7684\u8a9e\u8a00\u5207\u63db\u4e0b\u62c9\u9078\u55ae\u3002"
+            ],
+            "Enable to add ": [
+                "\u555f\u7528\u4ee5\u6dfb\u52a0 "
+            ],
+            " to WordPress Login Forms.": [
+                " \u5230WordPress\u767b\u9304\u8868\u55ae\u3002"
+            ],
+            "Reset Customizer Settings": [
+                "\u91cd\u7f6e\u81ea\u5b9a\u7fa9\u8a2d\u7f6e"
+            ],
+            "Enable to reset customizer settings.": [
+                "\u555f\u7528\u4ee5\u91cd\u7f6e\u81ea\u5b9a\u7fa9\u8a2d\u7f6e\u3002"
+            ],
+            "Note: All your customization will be reverted back to the LoginPress default theme.": [
+                "\u6ce8\u610f\uff1a\u6240\u6709\u81ea\u5b9a\u7fa9\u5c07\u6062\u5fa9\u70baLoginPress\u9ed8\u8a8d\u4e3b\u984c\u3002"
+            ],
+            "Enable to remove all custom settings made by LoginPress upon uninstall.": [
+                "\u555f\u7528\u4ee5\u5728\u5378\u8f09\u6642\u79fb\u9664LoginPress\u6240\u505a\u7684\u6240\u6709\u81ea\u5b9a\u7fa9\u8a2d\u7f6e\u3002"
+            ],
+            "Enable to remove all custom settings made by LoginPress-Pro upon uninstall.": [
+                "\u555f\u7528\u4ee5\u5728\u5378\u8f09\u6642\u79fb\u9664LoginPress-Pro\u6240\u505a\u7684\u6240\u6709\u81ea\u5b9a\u7fa9\u8a2d\u7f6e\u3002"
+            ],
+            "User registration is currently disabled in WordPress. Enable \"Anyone can register\" in": [
+                "\u7528\u6236\u8a3b\u518a\u76ee\u524d\u5728WordPress\u4e2d\u88ab\u7981\u7528\u3002\u8acb\u5728"
+            ],
+            "Settings \u2192 General": [
+                "\u8a2d\u7f6e \u2192 \u4e00\u822c"
+            ],
+            "to use these Registration settings.": [
+                "\u4e2d\u555f\u7528\u300c\u4efb\u4f55\u4eba\u90fd\u53ef\u4ee5\u8a3b\u518a\u300d\u4ee5\u4f7f\u7528\u9019\u4e9b\u8a3b\u518a\u8a2d\u7f6e\u3002"
+            ],
+            "New user verification": [
+                "\u65b0\u7528\u6236\u9a57\u8b49"
+            ],
+            "Allows admin to verify user's registration request on the site.": [
+                "\u5141\u8a31\u7ba1\u7406\u54e1\u9a57\u8b49\u7528\u6236\u5728\u7db2\u7ad9\u4e0a\u7684\u8a3b\u518a\u8acb\u6c42\u3002"
+            ],
+            " to the Registration Form.": [
+                " \u5230\u8a3b\u518a\u8868\u55ae\u3002"
+            ],
+            "Allow Special Characters": [
+                "\u5141\u8a31\u7279\u6b8a\u5b57\u7b26"
+            ],
+            "Enable to allow usernames with special characters from selected languages.": [
+                "\u555f\u7528\u4ee5\u5141\u8a31\u4f86\u81ea\u9078\u5b9a\u8a9e\u8a00\u7684\u7279\u6b8a\u5b57\u7b26\u7528\u6236\u540d\u3002"
+            ],
+            "Choose Languages": [
+                "\u9078\u64c7\u8a9e\u8a00"
+            ],
+            "Arabic": [
+                "\u963f\u62c9\u4f2f\u8a9e"
+            ],
+            "Latin": [
+                "\u62c9\u4e01\u8a9e"
+            ],
+            "Armenian": [
+                "\u4e9e\u7f8e\u5c3c\u4e9e\u8a9e"
+            ],
+            "Bengali": [
+                "\u5b5f\u52a0\u62c9\u8a9e"
+            ],
+            "Bopomofo": [
+                "\u6ce8\u97f3\u7b26\u865f"
+            ],
+            "Cyrillic": [
+                "\u897f\u91cc\u723e\u5b57\u6bcd"
+            ],
+            "Georgian": [
+                "\u55ac\u6cbb\u4e9e\u8a9e"
+            ],
+            "Greek": [
+                "\u5e0c\u81d8\u8a9e"
+            ],
+            "Select the language whose characters should be allowed in usernames.": [
+                "\u9078\u64c7\u61c9\u5141\u8a31\u5728\u7528\u6236\u540d\u4e2d\u51fa\u73fe\u7684\u5b57\u7b26\u7684\u8a9e\u8a00\u3002"
+            ],
+            "Registration from Specific Domains": [
+                "\u4f86\u81ea\u7279\u5b9a\u57df\u7684\u8a3b\u518a"
+            ],
+            "Allow": [
+                "\u5141\u8a31"
+            ],
+            "Disallow": [
+                "\u4e0d\u5141\u8a31"
+            ],
+            "Restrict Domains": [
+                "\u9650\u5236\u57df\u540d"
+            ],
+            "Enter each domain in the format @domain.com and press Enter (e.g., @gmail.com, @yahoo.com).": [
+                "\u4ee5 @domain.com \u683c\u5f0f\u8f38\u5165\u6bcf\u500b\u57df\u540d\uff0c\u7136\u5f8c\u6309 Enter\uff08\u4f8b\u5982\uff1a@gmail.com\u3001@yahoo.com\uff09\u3002"
+            ],
+            "Enable Password Strength On": [
+                "\u555f\u7528\u5bc6\u78bc\u5f37\u5ea6"
+            ],
+            "Reset Password Form": [
+                "\u91cd\u7f6e\u5bc6\u78bc\u8868\u55ae"
+            ],
+            "Save Changes": [
+                "\u4fdd\u5b58\u66f4\u6539"
+            ],
+            "Menu": [
+                "\u83dc\u55ae"
+            ],
+            "for More Features": [
+                "\u66f4\u591a\u529f\u80fd"
+            ],
+            "New": [
+                "\u65b0\u589e"
+            ]
+        }
+    }
+}

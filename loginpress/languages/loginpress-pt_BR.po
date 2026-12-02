@@ -1,3 +1,5 @@
+# Copyright (C) 2026 LoginPress
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: LoginPress 6.2.0\n"
@@ -8,534 +10,875 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-15 14:43+0500\n"
-"PO-Revision-Date: 2026-04-15 10:40+0000\n"
-"Language: pt-BR\n"
+"PO-Revision-Date: 2026-11-26 08:57+0000\n"
 "X-Generator: Poedit 3.9\n"
 "X-Domain: loginpress\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: pt-BR\n"
 
-#: classes/traits/loginpress-settings-trait.php:414
+#: classes/traits/loginpress-settings-trait.php:446
 msgid "8"
 msgstr "8"
 
-#: classes/traits/loginpress-settings-trait.php:355
-#: classes/traits/loginpress-settings-trait.php:375
+#: classes/traits/loginpress-settings-trait.php:386
+#: classes/traits/loginpress-settings-trait.php:406
 msgid "10"
 msgstr "10"
 
+#: loginpress.php
+#: classes/customizer/class-loginpress-customizer.php:586
+#: classes/customizer/loginpress-customizer-sections-trait.php:42
+#: classes/traits/loginpress-settings-trait.php:195
+#: loginpress.php:668
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: loginpress.php
-#: classes/customizer/class-loginpress-customizer.php:515
-#: classes/customizer/loginpress-customizer-sections-trait.php:42
-#: classes/traits/loginpress-settings-trait.php:196
-#: loginpress.php:484
 msgid "LoginPress"
 msgstr "LoginPress"
 
+#: loginpress.php
 #. Plugin URI of the plugin
-#: loginpress.php
-msgid "https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&utm_campaign=pro-upgrade&utm_content=plugin-uri"
-msgstr "https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&utm_campaign=pro-upgrade&utm_content=plugin-uri"
+msgid ""
+"https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&"
+"utm_campaign=pro-upgrade&utm_content=plugin-uri"
+msgstr ""
+"https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&"
+"utm_campaign=pro-upgrade&utm_content=plugin-uri"
 
+#: loginpress.php
 #. Description of the plugin
-#: loginpress.php
-msgid "LoginPress is the best <code>wp-login</code> Login Page Customizer plugin by <a href=\"https://wpbrigade.com/?utm_source=loginpress-lite&utm_medium=plugins&utm_campaign=wpbrigade-home&utm_content=WPBrigade-text-link\">WPBrigade</a> which allows you to completely change the layout of login, register and forgot password forms."
-msgstr "LoginPress é o melhor plugin <code>wp-login</code> Personalizador de Página de Login da <a href=\"https://wpbrigade.com/?utm_source=loginpress-lite&utm_medium=plugins&utm_campaign=wpbrigade-home&utm_content=WPBrigade-text-link\">WPBrigade</a> que permite que você mude completamente o layout dos formulários de login, registro e recuperação de senha."
+msgid ""
+"LoginPress is the best <code>wp-login</code> Login Page Customizer plugin "
+"by <a "
+"href=\"https://wpbrigade.com/?utm_source=loginpress-lite&utm_medium=plugins&"
+"utm_campaign=wpbrigade-home&utm_content=WPBrigade-text-link\">WPBrigade</a> "
+"which allows you to completely change the layout of login, register and "
+"forgot password forms."
+msgstr ""
+"LoginPress é o melhor plugin <code>wp-login</code> Personalizador de Página "
+"de Login da <a "
+"href=\"https://wpbrigade.com/?utm_source=loginpress-lite&utm_medium=plugins&"
+"utm_campaign=wpbrigade-home&utm_content=WPBrigade-text-link\">WPBrigade</a> "
+"que permite que você mude completamente o layout dos formulários de login, "
+"registro e recuperação de senha."
 
+#: loginpress.php
 #. Author URI of the plugin
-#: loginpress.php
-msgid "https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&utm_campaign=pro-upgrade&utm_content=author-uri"
-msgstr "https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&utm_campaign=pro-upgrade&utm_content=author-uri"
+msgid ""
+"https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&"
+"utm_campaign=pro-upgrade&utm_content=author-uri"
+msgstr ""
+"https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&"
+"utm_campaign=pro-upgrade&utm_content=author-uri"
 
-#: classes/class-loginpress-addons-meta.php:52
+#: classes/class-loginpress-addons-meta.php:145
 msgid "Login Logout Menu"
 msgstr "Menu de Login e Logout"
 
-#: classes/class-loginpress-addons-meta.php:53
+#: classes/class-loginpress-addons-meta.php:146
 msgid "Login Logout Menu Section"
 msgstr "Seção do Menu de Login e Logout"
 
-#: classes/class-loginpress-addons-meta.php:59
+#: classes/class-loginpress-addons-meta.php:152
 #: classes/class-loginpress-promotion-tabs.php:67
-#: build/index.js:1
-#: src/SettingsLoad.js:22
-#: src/SettingsLoad.js:161
+#: src/components/AutoLoginChartSection.jsx:32
+#: src/components/AutoLoginDonutChart.jsx:175
+#: src/components/AutoLoginDonutChart.jsx:195
+#: src/components/LoginPressDashboardWidgets.jsx:237
+#: src/ErrorLogsViewer.js:20
+#: src/SettingsLoad.js:23
+#: src/SettingsLoad.js:223
 msgid "Auto Login"
 msgstr "Login Automático"
 
-#: classes/class-loginpress-addons-meta.php:60
+#: classes/class-loginpress-addons-meta.php:153
 #: classes/class-loginpress-promotion-tabs.php:68
-#: build/index.js:1
-#: src/SettingsLoad.js:161
+#: src/SettingsLoad.js:223
 msgid "No More Manual Login"
 msgstr "Sem Mais Login Manual"
 
-#: classes/class-loginpress-addons-meta.php:66
+#: classes/class-loginpress-addons-meta.php:159
 #: classes/class-loginpress-promotion-tabs.php:85
-#: build/index.js:1
-#: src/SettingsLoad.js:54
-#: src/SettingsLoad.js:162
+#: src/ErrorLogsViewer.js:29
+#: src/SettingsLoad.js:55
+#: src/SettingsLoad.js:224
 msgid "Login Redirects"
 msgstr "Redirecionamentos de Login"
 
-#: classes/class-loginpress-addons-meta.php:67
+#: classes/class-loginpress-addons-meta.php:160
 #: classes/class-loginpress-promotion-tabs.php:86
-#: build/index.js:1
-#: src/SettingsLoad.js:162
+#: src/SettingsLoad.js:224
 msgid "Automatically redirects the login"
 msgstr "Redireciona automaticamente o login"
 
-#: classes/class-loginpress-addons-meta.php:73
+#: classes/class-loginpress-addons-meta.php:166
 #: classes/class-loginpress-promotion-tabs.php:79
-#: build/index.js:1
-#: src/SettingsLoad.js:46
-#: src/SettingsLoad.js:163
+#: src/components/LoginPressDashboardWidgets.jsx:189
+#: src/components/LoginPressDashboardWidgets.jsx:198
+#: src/components/LoginPressDashboardWidgets.jsx:256
+#: src/components/LoginPressDashboardWidgets.jsx:262
+#: src/SettingsLoad.js:47
+#: src/SettingsLoad.js:225
 msgid "Limit Login Attempts"
 msgstr "Limitar Tentativas de Login"
 
-#: classes/class-loginpress-addons-meta.php:74
+#: classes/class-loginpress-addons-meta.php:167
 #: classes/class-loginpress-promotion-tabs.php:80
-#: build/index.js:1
-#: src/SettingsLoad.js:163
+#: src/SettingsLoad.js:225
 msgid "Limits for login attempts"
 msgstr "Limites para tentativas de login"
 
-#: classes/class-loginpress-addons-meta.php:80
+#: classes/class-loginpress-addons-meta.php:173
 #: classes/class-loginpress-promotion-tabs.php:73
-#: build/index.js:1
-#: src/SettingsLoad.js:38
-#: src/SettingsLoad.js:164
+#: src/components/LoginPressDashboardWidgets.jsx:213
+#: src/components/LoginPressDashboardWidgets.jsx:222
+#: src/ErrorLogsViewer.js:28
+#: src/SettingsLoad.js:39
+#: src/SettingsLoad.js:226
 msgid "Hide Login"
 msgstr "Ocultar Login"
 
-#: classes/class-loginpress-addons-meta.php:81
+#: classes/class-loginpress-addons-meta.php:174
 #: classes/class-loginpress-promotion-tabs.php:74
-#: build/index.js:1
-#: src/SettingsLoad.js:164
+#: src/SettingsLoad.js:226
 msgid "Hide your login page"
 msgstr "Ocultar sua página de login"
 
-#: classes/class-loginpress-addons-meta.php:87
+#: classes/class-loginpress-addons-meta.php:180
 #: classes/class-loginpress-promotion-tabs.php:91
-#: build/index.js:1
-#: src/SettingsLoad.js:30
-#: src/SettingsLoad.js:165
+#: src/components/LoginPressDashboardWidgets.jsx:165
+#: src/components/LoginPressDashboardWidgets.jsx:174
+#: src/ErrorLogsViewer.js:18
+#: src/SettingsLoad.js:31
+#: src/SettingsLoad.js:227
 msgid "Social Login"
 msgstr "Login Social"
 
-#: classes/class-loginpress-addons-meta.php:88
+#: classes/class-loginpress-addons-meta.php:181
 #: classes/class-loginpress-promotion-tabs.php:92
-#: build/index.js:1
-#: src/SettingsLoad.js:165
+#: src/SettingsLoad.js:227
 msgid "Third Party login access"
 msgstr "Acesso de login de terceiros"
 
-#: classes/class-loginpress-addons-meta.php:94
+#: classes/class-loginpress-addons-meta.php:187
 msgid "Login Widget"
 msgstr "Widget de Login"
 
-#: classes/class-loginpress-addons-meta.php:95
+#: classes/class-loginpress-addons-meta.php:188
 msgid "Creates a login widget"
 msgstr "Cria um widget de login"
 
-#: classes/class-loginpress-addons-meta.php:122
-msgid "Add login, logout, register, and profile links directly to your selected menus. This add-on makes it easy to manage user navigation and improves accessibility across your site without requiring any custom code or complex configuration."
-msgstr "Adicione links de login, logout, registro e perfil diretamente aos menus selecionados. Este complemento facilita a gestão da navegação do usuário e melhora a acessibilidade em todo o seu site sem exigir qualquer código personalizado ou configuração complexa."
+#: classes/class-loginpress-addons-meta.php:194
+#: src/ErrorLogsViewer.js:26
+#: src/SettingsLoad.js:228
+msgid "Register Fields"
+msgstr "Registrar Campos"
 
-#: classes/class-loginpress-addons-meta.php:126
-msgid "Redirect users based on their roles after login or logout. This helps guide admins, editors, subscribers, or customers to the most relevant pages. Easily manage rules through a simple interface to create a more personalized user experience."
-msgstr "Redirecione usuários com base em seus papéis após o login ou logout. Isso ajuda a guiar administradores, editores, assinantes ou clientes para as páginas mais relevantes. Gerencie facilmente as regras através de uma interface simples para criar uma experiência de usuário mais personalizada."
+#: classes/class-loginpress-addons-meta.php:195
+msgid "Custom fields for registration"
+msgstr "Campos personalizados para registro"
 
-#: classes/class-loginpress-addons-meta.php:130
-msgid "Allow users to log in or register using 15+ popular social platforms like Facebook, Google, and Twitter. This simplifies the registration process, reduces friction, and improves user experience by eliminating the need to create new credentials."
-msgstr "Permita que os usuários façam login ou se registrem usando mais de 15 plataformas sociais populares como Facebook, Google e Twitter. Isso simplifica o processo de registro, reduz a fricção e melhora a experiência do usuário ao eliminar a necessidade de criar novas credenciais."
+#: classes/class-loginpress-addons-meta.php:294
+msgid ""
+"Add login, logout, register, and profile links directly to your selected "
+"menus. This add-on makes it easy to manage user navigation and improves "
+"accessibility across your site without requiring any custom code or complex "
+"configuration."
+msgstr ""
+"Adicione links de login, logout, registro e perfil diretamente aos menus "
+"selecionados. Este complemento facilita a gestão da navegação do usuário e "
+"melhora a acessibilidade em todo o seu site sem exigir qualquer código "
+"personalizado ou configuração complexa."
 
-#: classes/class-loginpress-addons-meta.php:134
-msgid "Add a flexible login widget to your sidebar for quick user access. It supports AJAX login for a seamless experience. You can customize its appearance using HTML/CSS to match your site’s design and branding."
-msgstr "Adicione um widget de login flexível à sua barra lateral para acesso rápido dos usuários. Ele suporta login via AJAX para uma experiência sem interrupções. Você pode personalizar sua aparência usando HTML/CSS para combinar com o design e a marca do seu site."
+#: classes/class-loginpress-addons-meta.php:298
+msgid ""
+"Redirect users based on their roles after login or logout. This helps guide "
+"admins, editors, subscribers, or customers to the most relevant pages. "
+"Easily manage rules through a simple interface to create a more "
+"personalized user experience."
+msgstr ""
+"Redirecione usuários com base em seus papéis após o login ou logout. Isso "
+"ajuda a guiar administradores, editores, assinantes ou clientes para as "
+"páginas mais relevantes. Gerencie facilmente as regras através de uma "
+"interface simples para criar uma experiência de usuário mais personalizada."
 
-#: classes/class-loginpress-addons-meta.php:138
-msgid "Protect your site by limiting the number of login attempts per user. This helps prevent brute-force attacks and unauthorized access. You can configure lockout duration and attempt limits to strengthen your site’s overall security."
-msgstr "Proteja seu site limitando o número de tentativas de login por usuário. Isso ajuda a prevenir ataques de força bruta e acesso não autorizado. Você pode configurar a duração do bloqueio e os limites de tentativas para fortalecer a segurança geral do seu site."
+#: classes/class-loginpress-addons-meta.php:302
+msgid ""
+"Allow users to log in or register using 15+ popular social platforms like "
+"Facebook, Google, and Twitter. This simplifies the registration process, "
+"reduces friction, and improves user experience by eliminating the need to "
+"create new credentials."
+msgstr ""
+"Permita que os usuários façam login ou se registrem usando mais de 15 "
+"plataformas sociais populares como Facebook, Google e Twitter. Isso "
+"simplifica o processo de registro, reduz a fricção e melhora a experiência "
+"do usuário ao eliminar a necessidade de criar novas credenciais."
 
-#: classes/class-loginpress-addons-meta.php:142
-msgid "Generate secure, unique login URLs for selected users without requiring passwords. This is ideal for quick access scenarios. You can manage, disable, or revoke access at any time, giving you full control over user authentication and security."
-msgstr "Gere URLs de login seguras e exclusivas para usuários selecionados sem exigir senhas. Isso é ideal para cenários de acesso rápido. Você pode gerenciar, desativar ou revogar o acesso a qualquer momento, dando a você total controle sobre a autenticação e a segurança do usuário."
+#: classes/class-loginpress-addons-meta.php:306
+msgid ""
+"Add a flexible login widget to your sidebar for quick user access. It "
+"supports AJAX login for a seamless experience. You can customize its "
+"appearance using HTML/CSS to match your site’s design and branding."
+msgstr ""
+"Adicione um widget de login flexível à sua barra lateral para acesso rápido "
+"dos usuários. Ele suporta login via AJAX para uma experiência sem "
+"interrupções. Você pode personalizar sua aparência usando HTML/CSS para "
+"combinar com o design e a marca do seu site."
 
-#: classes/class-loginpress-addons-meta.php:146
-msgid "Customize your login page URL to make it harder for bots and attackers to find. This simple yet effective security feature reduces spam and brute-force attempts. You can also save or receive your custom login URL for easy access."
-msgstr "Personalize a URL da sua página de login para dificultar que bots e atacantes a encontrem. Este recurso de segurança simples, mas eficaz, reduz spam e tentativas de força bruta. Você também pode salvar ou receber sua URL de login personalizada para acesso fácil."
+#: classes/class-loginpress-addons-meta.php:310
+msgid ""
+"Protect your site by limiting the number of login attempts per user. This "
+"helps prevent brute-force attacks and unauthorized access. You can "
+"configure lockout duration and attempt limits to strengthen your site’s "
+"overall security."
+msgstr ""
+"Proteja seu site limitando o número de tentativas de login por usuário. "
+"Isso ajuda a prevenir ataques de força bruta e acesso não autorizado. Você "
+"pode configurar a duração do bloqueio e os limites de tentativas para "
+"fortalecer a segurança geral do seu site."
 
-#: classes/class-loginpress-addons.php:112
-#: classes/class-loginpress-deprecated-addons.php:525
-msgid "You have a lifetime license, it will never expire."
-msgstr "Você tem uma licença vitalícia, ela nunca expirará."
+#: classes/class-loginpress-addons-meta.php:314
+msgid ""
+"Generate secure, unique login URLs for selected users without requiring "
+"passwords. This is ideal for quick access scenarios. You can manage, "
+"disable, or revoke access at any time, giving you full control over user "
+"authentication and security."
+msgstr ""
+"Gere URLs de login seguras e exclusivas para usuários selecionados sem "
+"exigir senhas. Isso é ideal para cenários de acesso rápido. Você pode "
+"gerenciar, desativar ou revogar o acesso a qualquer momento, dando a você "
+"total controle sobre a autenticação e a segurança do usuário."
 
-#. translators: License key validity.
-#. translators: License key validity
-#: classes/class-loginpress-addons.php:116
-#: classes/class-loginpress-deprecated-addons.php:529
-msgid "Your (%2$s) license key is valid until %1$s."
-msgstr "Sua chave de licença (%2$s) é válida até %1$s."
+#: classes/class-loginpress-addons-meta.php:318
+msgid ""
+"Customize your login page URL to make it harder for bots and attackers to "
+"find. This simple yet effective security feature reduces spam and "
+"brute-force attempts. You can also save or receive your custom login URL "
+"for easy access."
+msgstr ""
+"Personalize a URL da sua página de login para dificultar que bots e "
+"atacantes a encontrem. Este recurso de segurança simples, mas eficaz, reduz "
+"spam e tentativas de força bruta. Você também pode salvar ou receber sua "
+"URL de login personalizada para acesso fácil."
 
-#. translators: License expiration.
-#: classes/class-loginpress-addons.php:142
-msgid "Your license key has been expired on %1$s."
-msgstr "Sua chave de licença expirou em %1$s."
+#: classes/class-loginpress-addons-meta.php:322
+msgid ""
+"Extend your registration forms by adding custom fields as per your needs. "
+"Collect additional user information with ease and manage it efficiently. "
+"This add-on helps you create more flexible, personalized forms without "
+"technical difficulty."
+msgstr ""
+"Amplie seus formulários de registro adicionando campos personalizados "
+"conforme suas necessidades. Coleta informações adicionais do usuário com "
+"facilidade e gerencia isso de forma eficiente. Este complemento ajuda você "
+"a criar formulários mais flexíveis e personalizados sem dificuldade técnica."
 
-#: classes/class-loginpress-addons.php:163
-#: classes/class-loginpress-deprecated-addons.php:580
+#: classes/class-loginpress-addons.php:102
+#: classes/class-loginpress-deprecated-addons.php:483
 msgid "You need to upgrade to LoginPress Pro to access these add-ons."
-msgstr "Você precisa atualizar para o LoginPress Pro para acessar esses complementos."
+msgstr ""
+"Você precisa atualizar para o LoginPress Pro para acessar esses "
+"complementos."
 
+#: classes/class-loginpress-addons.php:206
+#: classes/class-loginpress-deprecated-addons.php:216
 #. translators: Something wrong.
 #. translators: Plugin activated
-#: classes/class-loginpress-addons.php:222
-#: classes/class-loginpress-deprecated-addons.php:242
 msgid "%s Something Wrong."
 msgstr "%s Algo errado."
 
+#: classes/class-loginpress-addons.php:209
 #. translators: Invalid license key.
-#: classes/class-loginpress-addons.php:225
 msgid "Your License Key isn't valid"
 msgstr "Sua chave de licença não é válida"
 
+#: classes/class-loginpress-addons.php:221
+#: classes/class-loginpress-deprecated-addons.php:178
 #. translators: Activating the plugin.
 #. translators: Activating the plugin
-#: classes/class-loginpress-addons.php:237
-#: classes/class-loginpress-deprecated-addons.php:204
 msgid "Activating %s..."
 msgstr "Ativando %s..."
 
+#: classes/class-loginpress-addons.php:230
+#: classes/class-loginpress-deprecated-addons.php:187
+#: src/addons/AddonCard.js:224
 #. translators: Plugin activated.
 #. translators: Plugin activated
-#: classes/class-loginpress-addons.php:246
-#: classes/class-loginpress-deprecated-addons.php:213
+#. translators: %s: add-on title
 msgid "%s Activated."
 msgstr "%s Ativado."
 
+#: classes/class-loginpress-addons.php:241
+#: classes/class-loginpress-deprecated-addons.php:198
 #. translators: Deactivating the plugin.
 #. translators: Deactivating the plugin
-#: classes/class-loginpress-addons.php:257
-#: classes/class-loginpress-deprecated-addons.php:224
 msgid "Deactivating %s..."
 msgstr "Desativando %s..."
 
+#: classes/class-loginpress-addons.php:250
+#: classes/class-loginpress-deprecated-addons.php:207
+#: src/addons/AddonCard.js:250
 #. translators: Plugin deactivated.
 #. translators: Plugin deactivated
-#: classes/class-loginpress-addons.php:266
-#: classes/class-loginpress-deprecated-addons.php:233
+#. translators: %s: add-on title
 msgid "%s Deactivated."
 msgstr "%s Desativado."
 
-#: classes/class-loginpress-addons.php:371
-#: classes/class-loginpress-deprecated-addons.php:115
-#: classes/class-loginpress-deprecated-addons.php:139
+#: classes/class-loginpress-addons.php:366
+#: classes/class-loginpress-addons.php:382
+#: classes/class-loginpress-deprecated-addons.php:116
 msgid "Something went wrong in loading the Add-Ons, Try again later!"
 msgstr "Algo deu errado ao carregar os Complementos, tente novamente mais tarde!"
 
-#: classes/class-loginpress-addons.php:436
-#: classes/class-loginpress-addons.php:469
-#: classes/class-loginpress-deprecated-addons.php:286
-#: classes/class-loginpress-deprecated-addons.php:468
-#: include/class-loginpress-static-addons.php:81
+#: classes/class-loginpress-addons.php:462
+#: classes/class-loginpress-addons.php:514
+#: classes/class-loginpress-deprecated-addons.php:259
+#: classes/class-loginpress-deprecated-addons.php:434
+#: include/class-loginpress-static-addons.php:82
+#: src/addons/AddonCard.js:144
 msgid "Deactivate"
 msgstr "Desativar"
 
-#: classes/class-loginpress-addons.php:443
-#: classes/class-loginpress-addons.php:475
-#: classes/class-loginpress-deprecated-addons.php:294
-#: classes/class-loginpress-deprecated-addons.php:476
-#: include/class-loginpress-static-addons.php:90
-#: include/class-loginpress-static-addons.php:119
-#: loginpress.php:482
+#: classes/class-loginpress-addons.php:470
+#: classes/class-loginpress-addons.php:523
+#: classes/class-loginpress-deprecated-addons.php:267
+#: classes/class-loginpress-deprecated-addons.php:442
+#: include/class-loginpress-static-addons.php:91
+#: include/class-loginpress-static-addons.php:109
+#: loginpress.php:666
+#: src/addons/AddonCard.js:134
 msgid "Activate"
 msgstr "Ativar"
 
-#: classes/class-loginpress-addons.php:481
-#: classes/class-loginpress-deprecated-addons.php:302
-#: classes/class-loginpress-deprecated-addons.php:440
-#: include/class-loginpress-static-addons.php:112
-msgid "Install"
-msgstr "Instalar"
-
-#: classes/class-loginpress-addons.php:488
-#: classes/class-loginpress-deprecated-addons.php:309
-#: classes/class-loginpress-deprecated-addons.php:445
-#: classes/class-loginpress-deprecated-addons.php:493
+#: classes/class-loginpress-addons.php:487
+#: classes/class-loginpress-deprecated-addons.php:282
+#: classes/class-loginpress-deprecated-addons.php:411
+#: classes/class-loginpress-deprecated-addons.php:456
 #: classes/class-loginpress-promotion-tabs.php:264
-#: build/index.js:1
-#: src/SettingsLoad.js:150
+#: src/addons/AddonCard.js:114
+#: src/SettingsLoad.js:212
 msgid "UPGRADE NOW"
 msgstr "ATUALIZAR AGORA"
 
-#: classes/class-loginpress-ajax.php:90
-#: classes/class-loginpress-ajax.php:146
+#: classes/class-loginpress-addons.php:530
+#: classes/class-loginpress-deprecated-addons.php:275
+#: classes/class-loginpress-deprecated-addons.php:406
+#: include/class-loginpress-static-addons.php:102
+#: src/addons/AddonCard.js:124
+msgid "Install"
+msgstr "Instalar"
+
+#: classes/class-loginpress-ajax.php:93
+#: classes/class-loginpress-ajax.php:251
 msgid "Invalid request."
 msgstr "Solicitação inválida."
 
-#: classes/class-loginpress-ajax.php:97
-#: classes/class-loginpress-ajax.php:153
-#: classes/class-loginpress-ajax.php:196
-#: classes/class-loginpress-ajax.php:352
-#: classes/class-loginpress-ajax.php:425
-#: classes/class-loginpress-ajax.php:446
-#: classes/class-loginpress-ajax.php:538
-#: classes/class-loginpress-ajax.php:570
-#: classes/class-loginpress-ajax.php:592
-#: classes/class-loginpress-setup.php:427
+#: classes/class-loginpress-ajax.php:100
+#: classes/class-loginpress-ajax.php:258
+#: classes/class-loginpress-ajax.php:340
+#: classes/class-loginpress-ajax.php:639
+#: classes/class-loginpress-ajax.php:710
+#: classes/class-loginpress-ajax.php:731
+#: classes/class-loginpress-ajax.php:791
+#: classes/class-loginpress-ajax.php:823
+#: classes/class-loginpress-ajax.php:846
+#: classes/class-loginpress-setup.php:523
 msgid "No cheating, huh!"
 msgstr "Nada de trapaça, hein!"
 
-#: classes/class-loginpress-ajax.php:201
+#: classes/class-loginpress-ajax.php:345
+msgid "Import failed: the settings file was not uploaded."
+msgstr "Importação falhou: o arquivo de configurações não foi carregado."
+
+#: classes/class-loginpress-ajax.php:346
 msgid "Invalid file upload."
 msgstr "Upload de arquivo inválido."
 
-#: classes/class-loginpress-ajax.php:334
+#: classes/class-loginpress-ajax.php:353
+msgid "Import failed: the settings file could not be read or is not valid JSON."
+msgstr ""
+"Importação falhou: o arquivo de configurações não pôde ser lido ou não é um "
+"JSON válido."
+
+#: classes/class-loginpress-ajax.php:363
+msgid "Import: an image could not be downloaded from its remote source."
+msgstr "Importação: uma imagem não pôde ser baixada de sua fonte remota."
+
+#: classes/class-loginpress-ajax.php:372
 msgid "Could not download image from remote source."
 msgstr "Não foi possível baixar a imagem da fonte remota."
 
-#: classes/class-loginpress-ajax.php:505
-msgid "Sorry, you are not allowed to edit this item."
-msgstr "Desculpe, você não tem permissão para editar este item."
+#: classes/class-loginpress-ajax.php:684
+msgid "Export failed: the settings could not be encoded as JSON."
+msgstr "Exportação falhou: as configurações não puderam ser codificadas como JSON."
 
-#: classes/class-loginpress-custom-password.php:86
-#: include/customizer-strings.php:176
+#: classes/class-loginpress-custom-password.php:125
+#. translators: 1: Opening strong tag, 2: Closing strong tag.
+msgid "%1$sError:%2$s Passwords don't match."
+msgstr "%1$sErro:%2$s As senhas não coincidem."
+
+#: classes/class-loginpress-custom-password.php:194
+#: include/customizer-strings.php:182
+#: src/SettingsPage.js:140
 msgid "Password"
 msgstr "Senha"
 
-#: classes/class-loginpress-custom-password.php:95
+#: classes/class-loginpress-custom-password.php:201
+#: classes/class-loginpress-custom-password.php:214
+#: classes/class-loginpress-custom-password.php:244
+msgid "Show password"
+msgstr "Mostrar senha"
+
+#: classes/class-loginpress-custom-password.php:207
 msgid "Confirm Password"
 msgstr "Confirmar Senha"
 
-#. translators: Empty Password.
-#: classes/class-loginpress-custom-password.php:134
+#: classes/class-loginpress-custom-password.php:243
+msgid "Hide password"
+msgstr "Ocultar senha"
+
+#: classes/class-loginpress-custom-password.php:339
+#: classes/class-loginpress-custom-password.php:397
+#. translators: 1: Opening strong tag, 2: Closing strong tag.
 msgid "%1$sError:%2$s Please enter your password twice."
 msgstr "%1$sErro:%2$s Por favor, insira sua senha duas vezes."
 
-#. translators: Passwords Unmatched.
-#: classes/class-loginpress-custom-password.php:143
-msgid "%1$sError:%2$s Passwords doesn't match."
-msgstr "%1$sErro:%2$s As senhas não correspondem."
+#: classes/class-loginpress-custom-password.php:456
+msgid ""
+"You have already set your own password, use the password you have already "
+"set to login."
+msgstr ""
+"Você já definiu sua própria senha, use a senha que você já definiu para "
+"fazer login."
 
-#. translators: Error Message.
-#: classes/class-loginpress-custom-password.php:149
-msgid "Error: %s"
-msgstr "Erro: %s"
+#: classes/class-loginpress-dashboard.php:502
+#: classes/class-loginpress-dashboard.php:528
+#: classes/customizer/loginpress-customizer-background-trait.php:554
+#: src/components/CustomizerthemeWidet.jsx:12
+msgid "Default"
+msgstr "Padrão"
 
-#: classes/class-loginpress-custom-password.php:188
-msgid "You have already set your own password, use the password you have already set to login."
-msgstr "Você já definiu sua própria senha, use a senha que você já definiu para fazer login."
+#: classes/class-loginpress-dashboard.php:503
+msgid "Minimalist"
+msgstr "Minimalista"
 
-#: classes/class-loginpress-deprecated-addons.php:418
+#: classes/class-loginpress-dashboard.php:504
+#: classes/class-loginpress-dashboard.php:511
+#: classes/customizer/loginpress-customizer-background-trait.php:239
+#: classes/customizer/loginpress-customizer-background-trait.php:246
+#: classes/customizer/loginpress-customizer-sections-trait.php:90
+#: classes/customizer/loginpress-customizer-sections-trait.php:97
+msgid "Company"
+msgstr "Empresa"
+
+#: classes/class-loginpress-dashboard.php:505
+#: classes/class-loginpress-dashboard.php:516
+#: classes/customizer/loginpress-customizer-background-trait.php:240
+#: classes/customizer/loginpress-customizer-sections-trait.php:91
+#: classes/customizer/loginpress-customizer-sections-trait.php:102
+msgid "Persona"
+msgstr "Persona"
+
+#: classes/class-loginpress-dashboard.php:506
+#: classes/class-loginpress-dashboard.php:507
+#: classes/customizer/loginpress-customizer-background-trait.php:241
+#: classes/customizer/loginpress-customizer-background-trait.php:242
+#: classes/customizer/loginpress-customizer-sections-trait.php:92
+#: classes/customizer/loginpress-customizer-sections-trait.php:93
+msgid "Corporate"
+msgstr "Corporativo"
+
+#: classes/class-loginpress-dashboard.php:508
+#: classes/customizer/loginpress-customizer-background-trait.php:243
+#: classes/customizer/loginpress-customizer-sections-trait.php:94
+msgid "Startup"
+msgstr "Startup"
+
+#: classes/class-loginpress-dashboard.php:509
+#: classes/customizer/loginpress-customizer-background-trait.php:244
+#: classes/customizer/loginpress-customizer-sections-trait.php:95
+msgid "Wedding"
+msgstr "Casamento"
+
+#: classes/class-loginpress-dashboard.php:510
+#: classes/customizer/loginpress-customizer-background-trait.php:245
+#: classes/customizer/loginpress-customizer-sections-trait.php:96
+msgid "Wedding #2"
+msgstr "Casamento #2"
+
+#: classes/class-loginpress-dashboard.php:512
+#: classes/customizer/loginpress-customizer-background-trait.php:247
+#: classes/customizer/loginpress-customizer-sections-trait.php:98
+msgid "Bikers"
+msgstr "Motociclistas"
+
+#: classes/class-loginpress-dashboard.php:513
+#: classes/customizer/loginpress-customizer-sections-trait.php:99
+msgid "Fitness"
+msgstr "Fitness"
+
+#: classes/class-loginpress-dashboard.php:514
+#: classes/customizer/loginpress-customizer-sections-trait.php:100
+msgid "Shopping"
+msgstr "Compras"
+
+#: classes/class-loginpress-dashboard.php:515
+#: classes/customizer/loginpress-customizer-sections-trait.php:101
+msgid "Writers"
+msgstr "Escritores"
+
+#: classes/class-loginpress-dashboard.php:517
+#: classes/customizer/loginpress-customizer-sections-trait.php:103
+msgid "Geek"
+msgstr "Geek"
+
+#: classes/class-loginpress-dashboard.php:518
+#: classes/customizer/loginpress-customizer-sections-trait.php:104
+msgid "Innovation"
+msgstr "Inovação"
+
+#: classes/class-loginpress-dashboard.php:519
+#: classes/customizer/loginpress-customizer-sections-trait.php:105
+msgid "Photographers"
+msgstr "Fotógrafos"
+
+#: classes/class-loginpress-dashboard.php:520
+#: classes/customizer/loginpress-customizer-sections-trait.php:106
+msgid "Animated Wapo"
+msgstr "Wapo Animado"
+
+#: classes/class-loginpress-dashboard.php:521
+#: classes/customizer/loginpress-customizer-sections-trait.php:144
+msgid "Custom Design"
+msgstr "Design Personalizado"
+
+#: classes/class-loginpress-deprecated-addons.php:390
 msgid "Uninstall"
 msgstr "Desinstalar"
 
-#: classes/class-loginpress-deprecated-addons.php:427
+#: classes/class-loginpress-deprecated-addons.php:398
 msgid "Activate Plugin"
 msgstr "Ativar Plugin"
 
-#: classes/class-loginpress-deprecated-addons.php:556
+#: classes/class-loginpress-deprecated-addons.php:489
 msgid "You need to activate your license to download the following add-ons."
 msgstr "Você precisa ativar sua licença para baixar os seguintes complementos."
 
-#: classes/class-loginpress-deprecated-addons.php:1070
+#: classes/class-loginpress-deprecated-addons.php:508
+#: classes/traits/loginpress-addons-trait.php:644
+msgid "You have a lifetime license, it will never expire."
+msgstr "Você tem uma licença vitalícia, ela nunca expirará."
+
+#: classes/class-loginpress-deprecated-addons.php:514
+#: classes/traits/loginpress-addons-trait.php:650
+#. translators: License key validity.
+msgid "Your (%2$s) license key is valid until %1$s."
+msgstr "Sua chave de licença (%2$s) é válida até %1$s."
+
+#: classes/class-loginpress-deprecated-addons.php:1039
+#: classes/class-loginpress-setup.php:231
 #: classes/traits/loginpress-addons-trait.php:483
 msgid "Extend the functionality of LoginPress with these awesome Add-ons"
 msgstr "Amplie a funcionalidade do LoginPress com esses complementos incríveis"
 
-#: classes/class-loginpress-force-password-reset.php:206
-msgid "Year"
-msgstr "Ano"
+#: classes/class-loginpress-error-logger.php:861
+#. translators: %s: Mailer error message.
+msgid "Password reset email could not be sent: %s"
+msgstr "O e-mail de redefinição de senha não pôde ser enviado: %s"
 
-#: classes/class-loginpress-force-password-reset.php:206
-msgid "Years"
-msgstr "Anos"
+#: classes/class-loginpress-error-logger.php:882
+msgid "Error logs"
+msgstr "Logs de erro"
 
-#: classes/class-loginpress-force-password-reset.php:207
-#: classes/class-loginpress-force-password-reset.php:222
-msgid "Month"
-msgstr "Mês"
+#: classes/class-loginpress-error-logger.php:883
+msgid ""
+"LoginPress (and LoginPress Pro, if active) records errors from its "
+"features, for example a password reset email that could not be sent or a "
+"failed captcha or social login check, so site administrators can "
+"troubleshoot them."
+msgstr ""
+"LoginPress (e LoginPress Pro, se ativo) registra erros de suas "
+"funcionalidades, por exemplo, um e-mail de redefinição de senha que não "
+"pôde ser enviado ou uma falha na verificação de captcha ou login social, "
+"para que os administradores do site possam solucioná-los."
 
-#: classes/class-loginpress-force-password-reset.php:207
-#: classes/class-loginpress-force-password-reset.php:222
-msgid "Months"
-msgstr "Meses"
+#: classes/class-loginpress-error-logger.php:884
+msgid "Suggested text:"
+msgstr "Texto sugerido:"
 
-#: classes/class-loginpress-force-password-reset.php:208
-#: classes/class-loginpress-force-password-reset.php:230
-#: classes/class-loginpress-force-password-reset.php:242
+#: classes/class-loginpress-error-logger.php:884
+msgid ""
+"When an error occurs while you log in, register or reset your password, we "
+"log it together with your IP address, your user ID (if you are logged in) "
+"and the address of the page you requested. The logs are stored as protected "
+"files in this site's uploads folder, are only visible to site "
+"administrators, and are deleted automatically after the retention period "
+"set by the site administrator (one week by default). Administrators can "
+"delete them at any time."
+msgstr ""
+"Quando ocorre um erro ao fazer login, registrar-se ou redefinir sua senha, "
+"registramos isso juntamente com seu endereço IP, seu ID de usuário (se você "
+"estiver conectado) e o endereço da página que você solicitou. Os logs são "
+"armazenados como arquivos protegidos na pasta de uploads deste site, são "
+"visíveis apenas para administradores do site e são excluídos "
+"automaticamente após o período de retenção definido pelo administrador do "
+"site (uma semana por padrão). Os administradores podem excluí-los a "
+"qualquer momento."
+
+#: classes/class-loginpress-error-logger.php:885
+msgid "Login and registration add-ons"
+msgstr "Complementos de login e registro"
+
+#: classes/class-loginpress-error-logger.php:886
+msgid ""
+"If you use LoginPress Pro, some of its add-ons store more data while they "
+"are enabled, for example the IP addresses and usernames of failed login "
+"attempts (Limit Login Attempts) and the link between a user account and a "
+"social login profile (Social Login). If you require visitors to accept your "
+"privacy policy on the registration form, their acceptance is saved in their "
+"user profile. Describe the add-ons you use in your policy."
+msgstr ""
+"Se você usar o LoginPress Pro, alguns de seus complementos armazenam mais "
+"dados enquanto estão ativados, por exemplo, os endereços IP e nomes de "
+"usuário de tentativas de login falhadas (Limitar Tentativas de Login) e a "
+"relação entre uma conta de usuário e um perfil de login social (Login "
+"Social). Se você exigir que os visitantes aceitem sua política de "
+"privacidade no formulário de registro, a aceitação deles é salva em seu "
+"perfil de usuário. Descreva os complementos que você usa em sua política."
+
+#: classes/class-loginpress-force-password-reset.php:263
+#: classes/class-loginpress-force-password-reset.php:288
+#: classes/class-loginpress-force-password-reset.php:309
 msgid "Day"
 msgstr "Dia"
 
-#: classes/class-loginpress-force-password-reset.php:208
-#: classes/class-loginpress-force-password-reset.php:230
-#: classes/class-loginpress-force-password-reset.php:242
+#: classes/class-loginpress-force-password-reset.php:263
+#: classes/class-loginpress-force-password-reset.php:288
+#: classes/class-loginpress-force-password-reset.php:309
 msgid "Days"
 msgstr "Dias"
 
-#. translators: Date year.
-#: classes/class-loginpress-force-password-reset.php:212
-msgid "%1$s %2$s, %3$s %4$s and %5$s %6$s"
-msgstr "%1$s %2$s, %3$s %4$s e %5$s %6$s"
+#: classes/class-loginpress-force-password-reset.php:279
+msgid "Year"
+msgstr "Ano"
 
-#. translators: Date month.
-#: classes/class-loginpress-force-password-reset.php:234
-msgid "%1$s %2$s and %3$s %4$s"
-msgstr "%1$s %2$s e %3$s %4$s"
+#: classes/class-loginpress-force-password-reset.php:279
+msgid "Years"
+msgstr "Anos"
 
+#: classes/class-loginpress-force-password-reset.php:283
+#: classes/class-loginpress-force-password-reset.php:305
+msgid "Month"
+msgstr "Mês"
+
+#: classes/class-loginpress-force-password-reset.php:283
+#: classes/class-loginpress-force-password-reset.php:305
+msgid "Months"
+msgstr "Meses"
+
+#: classes/class-loginpress-force-password-reset.php:337
+#: classes/class-loginpress-force-password-reset.php:347
+#. translators: 1: first duration part, 2: second duration part
+#. translators: 1: comma-separated duration parts, 2: last duration part
+msgid "%1$s and %2$s"
+msgstr "%1$s e %2$s"
+
+#: classes/class-loginpress-force-password-reset.php:368
 #. translators: Update Password.
-#: classes/class-loginpress-force-password-reset.php:262
-msgid "It's been %1$s%2$s%3$s since you last updated your password. Kindly update your password."
-msgstr "Faz %1$s%2$s%3$s desde que você atualizou sua senha pela última vez. Por favor, atualize sua senha."
+msgid ""
+"It's been %1$s%2$s%3$s since you last updated your password. Kindly update "
+"your password."
+msgstr ""
+"Faz %1$s%2$s%3$s desde que você atualizou sua senha pela última vez. Por "
+"favor, atualize sua senha."
 
+#: classes/class-loginpress-login-order.php:204
+#: classes/customizer/loginpress-customizer-layout-trait.php:174
+#: classes/customizer/loginpress-customizer-layout-trait.php:210
+#: include/customizer-strings.php:296
+#. translators: Email field empty.
+#. translators: Enter email.
+#. translators: 1: Opening strong tag, 2: Closing strong tag.
+msgid "%1$sError:%2$s Please type your email address."
+msgstr "%1$sErro:%2$s Por favor, digite seu endereço de email."
+
+#: classes/class-loginpress-login-order.php:215
+#: classes/customizer/loginpress-customizer-layout-trait.php:185
+#: include/customizer-strings.php:287
 #. translators: Username field empty.
-#: classes/class-loginpress-login-order.php:100
-#: classes/customizer/loginpress-customizer-layout-trait.php:112
-#: include/customizer-strings.php:281
 msgid "%1$sError:%2$s The username field is empty."
 msgstr "%1$sErro:%2$s O campo de nome de usuário está vazio."
 
+#: classes/class-loginpress-login-order.php:228
+#: classes/customizer/loginpress-customizer-layout-trait.php:200
+#: include/customizer-strings.php:290
 #. translators: Password field empty.
 #. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/class-loginpress-login-order.php:107
-#: classes/customizer/loginpress-customizer-layout-trait.php:119
-#: include/customizer-strings.php:284
 msgid "%1$sError:%2$s The password field is empty."
 msgstr "%1$sErro:%2$s O campo de senha está vazio."
 
+#: classes/class-loginpress-login-order.php:257
+#: classes/customizer/loginpress-customizer-layout-trait.php:215
 #. translators: Email address not valid.
-#: classes/class-loginpress-login-order.php:135
 msgid "%1$sError:%2$s Invalid Email Address"
 msgstr "%1$sErro:%2$s Endereço de Email inválido"
 
+#: classes/class-loginpress-login-order.php:277
+#: classes/customizer/loginpress-customizer-layout-trait.php:169
+#: classes/customizer/loginpress-customizer-layout-trait.php:205
+#: include/customizer-strings.php:293
+#. translators: Incorrect email.
+#. translators: 1: Opening strong tag, 2: Closing strong tag.
+msgid "%1$sError:%2$s The email address isn't correct."
+msgstr "%1$sErro:%2$s O endereço de e-mail não está correto."
+
+#: classes/class-loginpress-login-order.php:295
+#: classes/customizer/loginpress-customizer-layout-trait.php:194
+#: include/customizer-strings.php:283
+#. translators: Password not valid.
+#. translators: 1: Opening strong tag, 2: Closing strong tag.
+msgid "%1$sError:%2$s Invalid Password."
+msgstr "%1$sErro:%2$s Senha inválida."
+
+#: classes/class-loginpress-login-order.php:325
+#: classes/customizer/loginpress-customizer-layout-trait.php:180
+#: include/customizer-strings.php:280
 #. translators: Username field invalid.
 #. translators: Username not valid.
 #. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/class-loginpress-login-order.php:165
-#: classes/customizer/loginpress-customizer-layout-trait.php:98
-#: include/customizer-strings.php:274
 msgid "%1$sError:%2$s Invalid Username."
 msgstr "%1$sErro:%2$s Nome de usuário inválido."
 
-#: classes/class-loginpress-notifications.php:152
+#: classes/class-loginpress-notifications.php:237
+#. translators: %s: admin user email address.
+msgid "Hey! %s"
+msgstr "Oi! %s"
+
+#: classes/class-loginpress-notifications.php:242
 msgid "Leave A Review?"
 msgstr "Deixar uma Avaliação?"
 
-#: classes/class-loginpress-notifications.php:153
-msgid "We hope you've enjoyed using LoginPress! Would you consider leaving us a review on WordPress.org?"
-msgstr "Esperamos que você tenha apreciado usar o LoginPress! Você consideraria nos deixar uma avaliação no WordPress.org?"
+#: classes/class-loginpress-notifications.php:246
+msgid ""
+"We hope you've enjoyed using LoginPress! Would you consider leaving us a "
+"review on WordPress.org?"
+msgstr ""
+"Esperamos que você tenha apreciado usar o LoginPress! Você consideraria nos "
+"deixar uma avaliação no WordPress.org?"
 
-#: classes/class-loginpress-notifications.php:155
+#: classes/class-loginpress-notifications.php:248
 msgid "Sure! I'd love to!"
 msgstr "Claro! Eu adoraria!"
 
-#: classes/class-loginpress-notifications.php:156
-msgid "I've already left a review"
-msgstr "Eu já deixei uma avaliação"
-
-#: classes/class-loginpress-notifications.php:157
+#: classes/class-loginpress-notifications.php:249
 msgid "Maybe Later"
 msgstr "Talvez Mais Tarde"
 
-#: classes/class-loginpress-notifications.php:158
+#: classes/class-loginpress-notifications.php:250
 msgid "Never show again"
 msgstr "Nunca mais mostrar"
 
-#: classes/class-loginpress-notifications.php:187
+#: classes/class-loginpress-notifications.php:279
 msgid "Upgrade LoginPress Addons!"
 msgstr "Atualizar os Addons do LoginPress!"
 
-#: classes/class-loginpress-notifications.php:188
+#: classes/class-loginpress-notifications.php:280
 msgid "Extend LoginPress with these add-ons and supercharge your login pages."
-msgstr "Expanda o LoginPress com esses complementos e potencialize suas páginas de login."
+msgstr ""
+"Expanda o LoginPress com esses complementos e potencialize suas páginas de "
+"login."
 
-#: classes/class-loginpress-notifications.php:193
+#: classes/class-loginpress-notifications.php:285
 msgid "Learn More"
 msgstr "Saiba Mais"
 
-#: classes/class-loginpress-notifications.php:210
+#: classes/class-loginpress-notifications.php:302
 msgid "Upgrade"
 msgstr "Atualizar"
 
-#: classes/class-loginpress-notifications.php:211
+#: classes/class-loginpress-notifications.php:303
 msgid "to LoginPress Pro 3.0"
 msgstr "para LoginPress Pro 3.0"
 
-#: classes/class-loginpress-notifications.php:342
-msgid "FLAT 50% OFF"
-msgstr "50% DE DESCONTO"
-
-#. translators: Winter deal ad.
-#: classes/class-loginpress-notifications.php:375
-msgid ""
-"<strong>Biggest Winter Deal</strong> in the WordPress Universe! Get <strong>LoginPress Pro and all Premium Add-ons</strong> with <strong>20%% OFF</strong> [Limited Availability].<a href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" style=\"margin-left: 10px;\"></span> Grab The Deal</a>\n"
-"  \t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: 10px;\"><span class=\"dashicons dashicons-dismiss\"></span> I'm good with free version</a>"
-msgstr ""
-"<strong>A Maior Oferta de Inverno</strong> no Universo WordPress! Adquira <strong>LoginPress Pro e todos os Complementos Premium</strong> com <strong>20%% DE DESCONTO</strong> [Disponibilidade Limitada].<a href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" style=\"margin-left: 10px;\"></span> Aproveite a Oferta</a> \n"
-"  \t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: 10px;\"><span class=\"dashicons dashicons-dismiss\"></span> Estou bem com a versão gratuita</a>"
-
-#. translators: Summer deal ad.
-#: classes/class-loginpress-notifications.php:413
-msgid ""
-"<strong>Biggest Summer Deal</strong> in the WordPress Universe! Get <strong>LoginPress Pro and all Premium Add-ons</strong> with <strong>20%% OFF</strong> [Limited Availability].<a href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" style=\"margin-left: 10px;\"></span> Grab The Deal</a>\n"
-"\t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: 10px;\"><span class=\"dashicons dashicons-dismiss\"></span> I'm good with free version</a>"
-msgstr ""
-"<strong>A Maior Oferta de Verão</strong> no Universo WordPress! Adquira <strong>LoginPress Pro e todos os Complementos Premium</strong> com <strong>20%% DE DESCONTO</strong> [Disponibilidade Limitada].<a href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" style=\"margin-left: 10px;\"></span> Aproveite a Oferta</a> \n"
-"\t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: 10px;\"><span class=\"dashicons dashicons-dismiss\"></span> Estou bem com a versão gratuita</a>"
-
-#. translators: Minimum password length.
-#: classes/class-loginpress-password-strength.php:131
+#: classes/class-loginpress-password-strength.php:269
+#: classes/class-loginpress-password-strength.php:663
+#. translators: %d: Minimum password length.
 msgid "Password must be at least %d characters long."
 msgstr "A senha deve ter pelo menos %d caracteres de comprimento."
 
-#: classes/class-loginpress-password-strength.php:139
+#: classes/class-loginpress-password-strength.php:278
+#: classes/class-loginpress-password-strength.php:597
+#: classes/class-loginpress-password-strength.php:674
 msgid "Password must contain at least one both upper and lower case letters."
 msgstr "A senha deve conter pelo menos uma letra maiúscula e uma letra minúscula."
 
-#: classes/class-loginpress-password-strength.php:144
+#: classes/class-loginpress-password-strength.php:283
+#: classes/class-loginpress-password-strength.php:600
+#: classes/class-loginpress-password-strength.php:682
 msgid "Password must contain at least one special character."
 msgstr "A senha deve conter pelo menos um caractere especial."
 
-#: classes/class-loginpress-password-strength.php:149
+#: classes/class-loginpress-password-strength.php:288
+#: classes/class-loginpress-password-strength.php:603
+#: classes/class-loginpress-password-strength.php:690
 msgid "Password must contain at least one integer number."
 msgstr "A senha deve conter pelo menos um número inteiro."
 
-#: classes/class-loginpress-password-strength.php:227
+#: classes/class-loginpress-password-strength.php:293
+#: classes/class-loginpress-password-strength.php:606
+#: classes/class-loginpress-password-strength.php:698
+msgid ""
+"Password must contain at least one extra special character (e.g. - _ [ ] { "
+"} < > ~ ` + = , . ; : / ? |)."
+msgstr ""
+"A senha deve conter pelo menos um caractere especial extra (por exemplo, - "
+"_ [ ] { } < > ~ ` + = , . ; : / ? |)."
+
+#: classes/class-loginpress-password-strength.php:551
 msgid "Require upper and lower case letters."
 msgstr "Exigir letras maiúsculas e minúsculas."
 
-#: classes/class-loginpress-password-strength.php:228
+#: classes/class-loginpress-password-strength.php:552
 msgid "Require special characters like ! \" ? $ % ^ & *"
 msgstr "Exigir caracteres especiais como ! \" ? $ % ^ & *"
 
-#: classes/class-loginpress-password-strength.php:229
+#: classes/class-loginpress-password-strength.php:553
 msgid "Require numbers."
 msgstr "Exigir números."
 
+#: classes/class-loginpress-password-strength.php:554
+msgid "Require extra special characters like - _ [ ] { } < > ~ ` + = , . ; : / ? |"
+msgstr ""
+"Requer caracteres especiais extras como - _ [ ] { } < > ~ ` + = , . ; : / ? "
+"|"
+
+#: classes/class-loginpress-password-strength.php:558
 #. translators: Minimum password length.
-#: classes/class-loginpress-password-strength.php:233
-msgid "Hint: The password should be at least %1$d characters long. %2$s %3$s %4$s "
-msgstr "Dica: A senha deve ter pelo menos %1$d caracteres. %2$s %3$s %4$s "
+msgid ""
+"Hint: The password should be at least %1$d characters long. %2$s %3$s %4$s "
+"%5$s "
+msgstr "Dica: A senha deve ter pelo menos %1$d caracteres. %2$s %3$s %4$s %5$s "
+
+#: classes/class-loginpress-password-strength.php:594
+msgid "Password requires more characters."
+msgstr "A senha requer mais caracteres."
 
 #: classes/class-loginpress-promotion-tabs.php:61
-#: build/index.js:1
-#: src/SettingsLoad.js:14
-#: src/SettingsLoad.js:160
+#: src/SettingsLoad.js:15
+#: src/SettingsLoad.js:222
 msgid "Captchas"
 msgstr "Captchas"
 
 #: classes/class-loginpress-promotion-tabs.php:62
-#: build/index.js:1
-#: src/SettingsLoad.js:160
+#: src/SettingsLoad.js:222
 msgid "CAPTCHA Protection Settings"
 msgstr "Configurações de Proteção CAPTCHA"
 
 #: classes/class-loginpress-promotion-tabs.php:97
-#: build/index.js:1
-#: src/SettingsLoad.js:62
-#: src/SettingsLoad.js:166
+#: src/components/LoginPressDashboardWidgets.jsx:147
+#: src/components/LoginPressDashboardWidgets.jsx:154
+#: src/ErrorLogsViewer.js:22
+#: src/SettingsLoad.js:72
+#: src/SettingsLoad.js:229
 msgid "Integrations"
 msgstr "Integrações"
 
@@ -543,285 +886,434 @@ msgstr "Integrações"
 msgid "All Plugin Integrations"
 msgstr "Todas as Integrações de Plugins"
 
-#. translators: Upgrade to Pro.
 #: classes/class-loginpress-promotion-tabs.php:105
+#. translators: Upgrade to Pro.
 msgid "Upgrade to Pro%1$s for More Features%2$s"
 msgstr "Atualize para o Pro%1$s para Mais Recursos%2$s"
 
 #: classes/class-loginpress-promotion-tabs.php:129
-#: build/index.js:1
-#: src/SettingsLoad.js:39
-msgid "This LoginPress add-on lets you change the login page URL to anything you want. It will give a hard time to spammers who keep hitting to your login page. This is helpful for Brute force attacks. One caution to use this add-on is you need to remember the custom login url after you change it. We have an option to email your custom login url so you remember it."
-msgstr "Este complemento do LoginPress permite que você altere a URL da página de login para qualquer coisa que desejar. Isso dificultará a vida dos spammers que continuam acessando sua página de login. Isso é útil contra ataques de força bruta. Uma precaução ao usar este complemento é que você precisa lembrar a URL de login personalizada depois de alterá-la. Temos uma opção para enviar por e-mail sua URL de login personalizada para que você a lembre."
+#: src/SettingsLoad.js:40
+msgid ""
+"This LoginPress add-on lets you change the login page URL to anything you "
+"want. It will give a hard time to spammers who keep hitting to your login "
+"page. This is helpful for Brute force attacks. One caution to use this "
+"add-on is you need to remember the custom login url after you change it. We "
+"have an option to email your custom login url so you remember it."
+msgstr ""
+"Este complemento do LoginPress permite que você altere a URL da página de "
+"login para qualquer coisa que desejar. Isso dificultará a vida dos spammers "
+"que continuam acessando sua página de login. Isso é útil contra ataques de "
+"força bruta. Uma precaução ao usar este complemento é que você precisa "
+"lembrar a URL de login personalizada depois de alterá-la. Temos uma opção "
+"para enviar por e-mail sua URL de login personalizada para que você a "
+"lembre."
 
 #: classes/class-loginpress-promotion-tabs.php:132
-#: include/class-loginpress-static-addons.php:362
-#: build/index.js:1
-#: src/SettingsLoad.js:47
-msgid "Everybody needs a control of their Login page. This will help you to track your login attempts by each user. You can limit the login attempts for each user. Brute force attacks are the most common way to gain access to your website. This add-on acts as a sheild to these hacking attacks and gives you control to set the time between each login attempts."
-msgstr "Todo mundo precisa de controle sobre sua página de login. Isso ajudará você a rastrear suas tentativas de login de cada usuário. Você pode limitar as tentativas de login para cada usuário. Ataques de força bruta são a forma mais comum de obter acesso ao seu site. Este complemento atua como um escudo contra esses ataques de hacking e lhe dá controle para definir o tempo entre cada tentativa de login."
+#: include/class-loginpress-static-addons.php:353
+#: src/SettingsLoad.js:48
+msgid ""
+"Everybody needs a control of their Login page. This will help you to track "
+"your login attempts by each user. You can limit the login attempts for each "
+"user. Brute force attacks are the most common way to gain access to your "
+"website. This add-on acts as a sheild to these hacking attacks and gives "
+"you control to set the time between each login attempts."
+msgstr ""
+"Todo mundo precisa de controle sobre sua página de login. Isso ajudará você "
+"a rastrear suas tentativas de login de cada usuário. Você pode limitar as "
+"tentativas de login para cada usuário. Ataques de força bruta são a forma "
+"mais comum de obter acesso ao seu site. Este complemento atua como um "
+"escudo contra esses ataques de hacking e lhe dá controle para definir o "
+"tempo entre cada tentativa de login."
 
 #: classes/class-loginpress-promotion-tabs.php:135
-#: build/index.js:1
-#: src/SettingsLoad.js:31
-msgid "Social login from LoginPress is an add-on which provides facility your users to login and Register via Facebook, Google and Twitter. This add-on will eliminate the Spam and Bot registrations. This add-on will help your users to hassle free registrations/logins on your site."
-msgstr "O login social do LoginPress é um complemento que fornece aos seus usuários a opção de fazer login e se registrar via Facebook, Google e Twitter. Este complemento eliminará o spam e os registros de bots. Este complemento ajudará seus usuários a realizarem registros/logins sem complicações em seu site."
+#: src/SettingsLoad.js:32
+msgid ""
+"Social login from LoginPress is an add-on which provides facility your "
+"users to login and Register via Facebook, Google and Twitter. This add-on "
+"will eliminate the Spam and Bot registrations. This add-on will help your "
+"users to hassle free registrations/logins on your site."
+msgstr ""
+"O login social do LoginPress é um complemento que fornece aos seus usuários "
+"a opção de fazer login e se registrar via Facebook, Google e Twitter. Este "
+"complemento eliminará o spam e os registros de bots. Este complemento "
+"ajudará seus usuários a realizarem registros/logins sem complicações em seu "
+"site."
 
 #: classes/class-loginpress-promotion-tabs.php:138
-#: build/index.js:1
-#: src/SettingsLoad.js:55
-msgid "Redirect users based on their roles and specific usernames. This is helpful, If you have an editor and want to redirect him to his editor stats page. Restrict your subscribers, guests or even customers to certain pages instead of wp-admin. This add-on has a cool UX/UI to manage all the login redirects you have created on your site."
-msgstr "Redirecione os usuários com base em seus papéis e nomes de usuário específicos. Isso é útil, se você tiver um editor e quiser redirecioná-lo para a página de estatísticas do editor. Restringa seus assinantes, convidados ou até mesmo clientes a certas páginas em vez de wp-admin. Este complemento tem uma ótima UX/UI para gerenciar todos os redirecionamentos de login que você criou em seu site."
+#: src/SettingsLoad.js:56
+msgid ""
+"Redirect users based on their roles and specific usernames. This is "
+"helpful, If you have an editor and want to redirect him to his editor stats "
+"page. Restrict your subscribers, guests or even customers to certain pages "
+"instead of wp-admin. This add-on has a cool UX/UI to manage all the login "
+"redirects you have created on your site."
+msgstr ""
+"Redirecione os usuários com base em seus papéis e nomes de usuário "
+"específicos. Isso é útil, se você tiver um editor e quiser redirecioná-lo "
+"para a página de estatísticas do editor. Restringa seus assinantes, "
+"convidados ou até mesmo clientes a certas páginas em vez de wp-admin. Este "
+"complemento tem uma ótima UX/UI para gerenciar todos os redirecionamentos "
+"de login que você criou em seu site."
 
 #: classes/class-loginpress-promotion-tabs.php:141
-#: build/index.js:1
-#: src/SettingsLoad.js:23
-msgid "This LoginPress add-on lets you (Adminstrator) generates a unique URL for your certain users who you don't want to provide a password to login into your site. This Pro add-on gives you a list of all the users who you have given auto generated login links. You can disable someones access and delete certain users."
-msgstr "Este complemento do LoginPress permite que você (Administrador) gere uma URL única para certos usuários aos quais você não quer fornecer uma senha para fazer login em seu site. Este complemento Pro fornece uma lista de todos os usuários que você deu links de login gerados automaticamente. Você pode desativar o acesso de alguém e excluir certos usuários."
+#: src/SettingsLoad.js:24
+msgid ""
+"This LoginPress add-on lets you (Adminstrator) generates a unique URL for "
+"your certain users who you don't want to provide a password to login into "
+"your site. This Pro add-on gives you a list of all the users who you have "
+"given auto generated login links. You can disable someones access and "
+"delete certain users."
+msgstr ""
+"Este complemento do LoginPress permite que você (Administrador) gere uma "
+"URL única para certos usuários aos quais você não quer fornecer uma senha "
+"para fazer login em seu site. Este complemento Pro fornece uma lista de "
+"todos os usuários que você deu links de login gerados automaticamente. Você "
+"pode desativar o acesso de alguém e excluir certos usuários."
 
 #: classes/class-loginpress-promotion-tabs.php:144
-#: build/index.js:1
-#: src/SettingsLoad.js:15
-msgid "The LoginPress CAPTCHA feature lets you easily integrate different types of CAPTCHA services into your login and registration forms. CAPTCHA types offered include Google reCAPTCHA, hCAPTCHA, and other widely used CAPTCHA services. This feature helps prevent spam, bot attacks, and authorized access, ensuring a more secure user experience."
-msgstr "O recurso CAPTCHA do LoginPress permite que você integre facilmente diferentes tipos de serviços de CAPTCHA em seus formulários de login e registro. Os tipos de CAPTCHA oferecidos incluem Google reCAPTCHA, hCAPTCHA e outros serviços de CAPTCHA amplamente utilizados. Este recurso ajuda a prevenir spam, ataques de bots e acessos não autorizados, garantindo uma experiência de usuário mais segura."
+#: src/SettingsLoad.js:16
+msgid ""
+"The LoginPress CAPTCHA feature lets you easily integrate different types of "
+"CAPTCHA services into your login and registration forms. CAPTCHA types "
+"offered include Google reCAPTCHA, hCAPTCHA, and other widely used CAPTCHA "
+"services. This feature helps prevent spam, bot attacks, and authorized "
+"access, ensuring a more secure user experience."
+msgstr ""
+"O recurso CAPTCHA do LoginPress permite que você integre facilmente "
+"diferentes tipos de serviços de CAPTCHA em seus formulários de login e "
+"registro. Os tipos de CAPTCHA oferecidos incluem Google reCAPTCHA, hCAPTCHA "
+"e outros serviços de CAPTCHA amplamente utilizados. Este recurso ajuda a "
+"prevenir spam, ataques de bots e acessos não autorizados, garantindo uma "
+"experiência de usuário mais segura."
 
 #: classes/class-loginpress-promotion-tabs.php:146
-#: build/index.js:1
-#: src/SettingsLoad.js:63
-msgid "LoginPress integrates with the most popular WordPress plugins to enhance your login experience. Our Social Login, CAPTCHA and Limit Login Attempts features among others are easily integrated into these platforms, helping you streamline user access and enhance security."
-msgstr "O LoginPress se integra com os plugins WordPress mais populares para aprimorar sua experiência de login. Nossos recursos de Login Social, CAPTCHA e Limitar Tentativas de Login, entre outros, são facilmente integrados a essas plataformas, ajudando você a otimizar o acesso dos usuários e aumentar a segurança."
+#: src/SettingsLoad.js:73
+msgid ""
+"LoginPress integrates with the most popular WordPress plugins to enhance "
+"your login experience. Our Social Login, CAPTCHA and Limit Login Attempts "
+"features among others are easily integrated into these platforms, helping "
+"you streamline user access and enhance security."
+msgstr ""
+"O LoginPress se integra com os plugins WordPress mais populares para "
+"aprimorar sua experiência de login. Nossos recursos de Login Social, "
+"CAPTCHA e Limitar Tentativas de Login, entre outros, são facilmente "
+"integrados a essas plataformas, ajudando você a otimizar o acesso dos "
+"usuários e aumentar a segurança."
 
 #: classes/class-loginpress-promotion-tabs.php:155
 #: classes/class-loginpress-promotion-tabs.php:156
-#: build/index.js:1
-#: src/SettingsLoad.js:65
+#: src/SettingsLoad.js:75
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: classes/class-loginpress-promotion-tabs.php:157
-#: build/index.js:1
-#: src/SettingsLoad.js:65
+#: include/loginpress-utilities.php:722
+#: src/SettingsLoad.js:75
 msgid "Quick, secure logins for your WooCommerce store."
 msgstr "Logins rápidos e seguros para sua loja WooCommerce."
 
 #: classes/class-loginpress-promotion-tabs.php:164
 #: classes/class-loginpress-promotion-tabs.php:165
-#: build/index.js:1
-#: src/SettingsLoad.js:66
+#: src/SettingsLoad.js:76
 msgid "Easy Digital Downloads"
 msgstr "Easy Digital Downloads"
 
 #: classes/class-loginpress-promotion-tabs.php:166
-#: build/index.js:1
-#: src/SettingsLoad.js:66
+#: include/loginpress-utilities.php:726
+#: src/SettingsLoad.js:76
 msgid "Secure digital purchases with login enhancements."
 msgstr "Compras digitais seguras com melhorias no login."
 
 #: classes/class-loginpress-promotion-tabs.php:173
 #: classes/class-loginpress-promotion-tabs.php:174
-#: build/index.js:1
-#: src/SettingsLoad.js:67
+#: src/SettingsLoad.js:77
 msgid "BuddyPress"
 msgstr "BuddyPress"
 
 #: classes/class-loginpress-promotion-tabs.php:175
-#: build/index.js:1
-#: src/SettingsLoad.js:67
+#: include/loginpress-utilities.php:730
+#: src/SettingsLoad.js:77
 msgid "Boost community logins with social and captcha support."
 msgstr "Impulsione os logins da comunidade com suporte social e CAPTCHA."
 
 #: classes/class-loginpress-promotion-tabs.php:182
 #: classes/class-loginpress-promotion-tabs.php:183
-#: build/index.js:1
-#: src/SettingsLoad.js:68
+#: src/SettingsLoad.js:78
 msgid "BuddyBoss"
 msgstr "BuddyBoss"
 
 #: classes/class-loginpress-promotion-tabs.php:184
-#: build/index.js:1
-#: src/SettingsLoad.js:68
+#: include/loginpress-utilities.php:734
+#: src/SettingsLoad.js:78
 msgid "Hassle-free login experience for your BuddyBoss community."
 msgstr "Experiência de login sem complicações para sua comunidade BuddyBoss."
 
 #: classes/class-loginpress-promotion-tabs.php:191
 #: classes/class-loginpress-promotion-tabs.php:192
-#: build/index.js:1
-#: src/SettingsLoad.js:69
+#: src/SettingsLoad.js:79
 msgid "LifterLMS"
 msgstr "LifterLMS"
 
 #: classes/class-loginpress-promotion-tabs.php:193
-#: build/index.js:1
-#: src/SettingsLoad.js:69
+#: include/loginpress-utilities.php:738
+#: src/SettingsLoad.js:79
 msgid "Let students log in easily and securely."
 msgstr "Permita que os alunos façam login de forma fácil e segura."
 
 #: classes/class-loginpress-promotion-tabs.php:200
 #: classes/class-loginpress-promotion-tabs.php:201
-#: build/index.js:1
-#: src/SettingsLoad.js:70
+#: src/SettingsLoad.js:80
 msgid "LearnDash"
 msgstr "LearnDash"
 
 #: classes/class-loginpress-promotion-tabs.php:202
-#: build/index.js:1
-#: src/SettingsLoad.js:70
+#: include/loginpress-utilities.php:742
+#: src/SettingsLoad.js:80
 msgid "Simplify learning access with our login tools."
 msgstr "Simplifique o acesso ao aprendizado com nossas ferramentas de login."
 
 #: classes/class-loginpress-promotion-tabs.php:222
-#: build/index.js:1
-#: src/SettingsLoad.js:141
+#: src/SettingsLoad.js:199
 msgid "Upgrade Now"
 msgstr "Atualizar Agora"
 
-#. translators: Video title.
 #: classes/class-loginpress-promotion-tabs.php:245
+#. translators: Video title.
 msgid "Video: %s"
 msgstr "Vídeo: %s"
 
-#: classes/class-loginpress-settings-api.php:228
-#: build/index.js:1
-#: src/SettingsPage.js:189
+#: classes/class-loginpress-settings-api.php:259
+#: src/SettingsPage.js:344
 msgid "How to Setup"
 msgstr "Como Configurar"
 
-#: classes/class-loginpress-settings-api.php:406
-msgid "Activate Social Login addon to use following settings."
-msgstr "Ative o complemento de Login Social para usar as configurações a seguir."
+#: classes/class-loginpress-setup.php:81
+msgid ""
+"JavaScript is required to load LoginPress settings. Please enable "
+"JavaScript and refresh."
+msgstr ""
+"JavaScript é necessário para carregar as configurações do LoginPress. Por "
+"favor, habilite o JavaScript e atualize."
 
-#: classes/class-loginpress-settings-api.php:435
-msgid "Please enable Captcha first."
-msgstr "Por favor, ative o Captcha primeiro."
-
-#: classes/class-loginpress-settings-api.php:577
-#: classes/customizer/loginpress-customizer-background-trait.php:464
-msgid "Choose File"
-msgstr "Escolher Arquivo"
-
-#: classes/class-loginpress-setup.php:102
+#: classes/class-loginpress-setup.php:105
 msgid "LoginPress Video"
 msgstr "Vídeo do LoginPress"
 
-#: classes/class-loginpress-setup.php:108
+#: classes/class-loginpress-setup.php:111
 msgid "LoginPress - Rebranding your boring WordPress Login pages"
 msgstr "LoginPress - Rebranding das suas páginas de Login do WordPress entediantes"
 
-#: classes/class-loginpress-setup.php:135
+#: classes/class-loginpress-setup.php:138
 msgid "Help & Troubleshooting"
 msgstr "Ajuda & Solução de Problemas"
 
+#: classes/class-loginpress-setup.php:142
 #. translators: Plugin support forum.
-#: classes/class-loginpress-setup.php:139
-msgid "For assistance with the free plugin, visit the %1$s plugin support forums%2$s."
-msgstr "Para assistência com o plugin gratuito, visite os %1$s fóruns de suporte do plugin %2$s."
+msgid ""
+"For assistance with the free plugin, visit the %1$s plugin support "
+"forums%2$s."
+msgstr ""
+"Para assistência com o plugin gratuito, visite os %1$s fóruns de suporte do "
+"plugin %2$s."
 
+#: classes/class-loginpress-setup.php:151
 #. translators: Upgrade to Pro.
-#: classes/class-loginpress-setup.php:148
-msgid "For premium features, add-ons, or priority email support, %1$s upgrade to pro%2$s."
-msgstr "Para recursos premium, complementos ou suporte por e-mail prioritário, %1$s faça o upgrade para pro %2$s."
+msgid ""
+"For premium features, add-ons, or priority email support, %1$s upgrade to "
+"pro%2$s."
+msgstr ""
+"Para recursos premium, complementos ou suporte por e-mail prioritário, %1$s "
+"faça o upgrade para pro %2$s."
 
+#: classes/class-loginpress-setup.php:158
 #. translators: Submit query through support page.
-#: classes/class-loginpress-setup.php:155
-msgid "For premium features, add-ons, or priority email support, submit your query through %1$sour support page%2$s!"
-msgstr "Para recursos premium, complementos ou suporte por e-mail prioritário, envie sua consulta através da %1$s nossa página de suporte %2$s!"
+msgid ""
+"For premium features, add-ons, or priority email support, submit your query "
+"through %1$sour support page%2$s!"
+msgstr ""
+"Para recursos premium, complementos ou suporte por e-mail prioritário, "
+"envie sua consulta através da %1$s nossa página de suporte %2$s!"
 
+#: classes/class-loginpress-setup.php:167
 #. translators: Issue submission form.
-#: classes/class-loginpress-setup.php:164
-msgid "If you've found a bug or have a feature request, let us know via our %1$sissue submission form%2$s!"
-msgstr "Se você encontrou um bug ou tem uma solicitação de recurso, nos avise através do nosso %1$s formulário de submissão de problemas %2$s!"
+msgid ""
+"If you've found a bug or have a feature request, let us know via our "
+"%1$sissue submission form%2$s!"
+msgstr ""
+"Se você encontrou um bug ou tem uma solicitação de recurso, nos avise "
+"através do nosso %1$s formulário de submissão de problemas %2$s!"
 
-#: classes/class-loginpress-setup.php:172
+#: classes/class-loginpress-setup.php:176
+msgid "Copy to Clipboard"
+msgstr "Copiar para a área de transferência"
+
+#: classes/class-loginpress-setup.php:177
 msgid "Download Log File"
 msgstr "Baixar Arquivo de Log"
 
-#: classes/class-loginpress-setup.php:173
+#: classes/class-loginpress-setup.php:178
+#: include/loginpress-import-export.php:40
+#: include/loginpress-import-export.php:61
 msgid "Loading"
 msgstr "Carregando"
 
-#: classes/class-loginpress-setup.php:174
+#: classes/class-loginpress-setup.php:179
+msgid "Log copied to clipboard."
+msgstr "Log copiado para a área de transferência."
+
+#: classes/class-loginpress-setup.php:180
 msgid "LoginPress Log File Downloaded Successfully!"
 msgstr "Arquivo de Log do LoginPress Baixado com Sucesso!"
 
-#: classes/class-loginpress-setup.php:250
+#: classes/class-loginpress-setup.php:236
+msgid ""
+"JavaScript is required to load the Add-ons screen. Please enable JavaScript "
+"and refresh."
+msgstr ""
+"JavaScript é necessário para carregar a tela de Adicionais. Por favor, "
+"habilite o JavaScript e atualize."
+
+#: classes/class-loginpress-setup.php:257
+#: classes/class-loginpress-setup.php:260
+msgid "Loading LoginPress settings…"
+msgstr "Carregando as configurações do LoginPress…"
+
+#: classes/class-loginpress-setup.php:302
+#: classes/class-loginpress-setup.php:305
+msgid "Loading add-ons…"
+msgstr "Carregando adicionais…"
+
+#: classes/class-loginpress-setup.php:351
 msgid "and LoginPress page"
 msgstr "e página do LoginPress"
 
-#: classes/class-loginpress-setup.php:256
-#: build/index.js:1
-#: src/SettingsPage.js:642
+#: classes/class-loginpress-setup.php:357
+#: src/SettingsPage.js:592
 msgid "Remove Settings On Uninstall"
 msgstr "Remover Configurações na Desinstalação"
 
+#: classes/class-loginpress-setup.php:360
 #. translators: Remove Settings on Uninstall.
-#: classes/class-loginpress-setup.php:259
 msgid "Enable to remove all custom settings made %1$s by LoginPress upon uninstall."
-msgstr "Ativar para remover todas as configurações personalizadas feitas %1$s pelo LoginPress ao desinstalar."
+msgstr ""
+"Ativar para remover todas as configurações personalizadas feitas %1$s pelo "
+"LoginPress ao desinstalar."
 
-#: classes/class-loginpress-setup.php:270
-#: build/index.js:1
-#: src/SettingsPage.js:652
+#: classes/class-loginpress-setup.php:371
+#: src/SettingsPage.js:601
 msgid "Remove Settings On Uninstall For Pro"
 msgstr "Remover Configurações na Desinstalação para Pro"
 
+#: classes/class-loginpress-setup.php:374
 #. translators: Remove Settings on Uninstall For Pro.
-#: classes/class-loginpress-setup.php:273
-msgid "Enable to remove all custom settings made %1$s by LoginPress-Pro upon uninstall."
-msgstr "Ativar para remover todas as configurações personalizadas feitas %1$s pelo LoginPress-Pro ao desinstalar."
+msgid ""
+"Enable to remove all custom settings made %1$s by LoginPress-Pro upon "
+"uninstall."
+msgstr ""
+"Ativar para remover todas as configurações personalizadas feitas %1$s pelo "
+"LoginPress-Pro ao desinstalar."
 
+#: classes/class-loginpress-setup.php:434
 #. translators: Upgrade to Pro link.
-#: classes/class-loginpress-setup.php:333
 msgid "Upgrade%1$s to Pro%2$s"
 msgstr "Atualizar%1$s para Pro%2$s"
 
-#: classes/class-loginpress-setup.php:339
+#: classes/class-loginpress-setup.php:440
 msgid "Support"
 msgstr "Suporte"
 
-#: classes/class-loginpress-setup.php:346
+#: classes/class-loginpress-setup.php:447
 msgid "LoginPress Logo"
 msgstr "Logo do LoginPress"
 
-#: classes/class-loginpress-setup.php:350
+#: classes/class-loginpress-setup.php:451
 msgid "Documentation"
 msgstr "Documentação"
 
-#: classes/class-loginpress-setup.php:359
-msgid "Please activate your license key."
-msgstr "Por favor, ative sua chave de licença."
-
-#: classes/class-loginpress-setup.php:360
-msgid "Validating the license key is mandatory to use automatic updates and receive plugin support."
-msgstr "A validação da chave de licença é obrigatória para usar atualizações automáticas e receber suporte para plugins."
-
-#: classes/class-loginpress-setup.php:391
+#: classes/class-loginpress-setup.php:487
 msgid "A new version of LoginPress Pro is available."
 msgstr "Uma nova versão do LoginPress Pro está disponível."
 
-#: classes/class-loginpress-setup.php:392
+#: classes/class-loginpress-setup.php:488
 msgid "Update now"
 msgstr "Atualizar agora"
 
-#: classes/class-loginpress-setup.php:392
+#: classes/class-loginpress-setup.php:488
 msgid " to access the latest features."
 msgstr " para acessar os recursos mais recentes."
 
-#: classes/class-loginpress-setup.php:406
+#: classes/class-loginpress-setup.php:502
 msgid "You're using LoginPress Free. To unlock more features consider"
-msgstr "Você está usando o LoginPress Free. Para desbloquear mais recursos, considere"
+msgstr ""
+"Você está usando o LoginPress Free. Para desbloquear mais recursos, "
+"considere"
 
-#: classes/class-loginpress-setup.php:406
+#: classes/class-loginpress-setup.php:502
 msgid "upgrading to LoginPress Pro"
 msgstr "fazer upgrade para o LoginPress Pro"
 
-#: classes/customizer/class-loginpress-customizer.php:515
+#: classes/class-loginpress-welcome-screen.php:205
+#: classes/class-loginpress-welcome-screen.php:206
+msgid "Welcome"
+msgstr "Bem-vindo"
+
+#: classes/class-loginpress-welcome-screen.php:220
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Desculpe, você não tem permissão para acessar esta página."
+
+#: classes/class-loginpress-welcome-screen.php:237
+msgid "Loading welcome screen…"
+msgstr "Carregando a tela de boas-vindas…"
+
+#: classes/class-loginpress-welcome-screen.php:306
+#: include/loginpress-welcome-screen.php:27
+msgid "Continue to Settings"
+msgstr "Continuar para Configurações"
+
+#: classes/class-loginpress-welcome-screen.php:581
+msgid "12 pre-designed templates"
+msgstr "12 modelos pré-projetados"
+
+#: classes/class-loginpress-welcome-screen.php:582
+msgid "Live preview while you edit"
+msgstr "Pré-visualização ao vivo enquanto você edita"
+
+#: classes/class-loginpress-welcome-screen.php:583
+msgid "Works with any theme"
+msgstr "Funciona com qualquer tema"
+
+#: classes/class-loginpress-welcome-screen.php:641
+msgid "Permission denied."
+msgstr "Permissão negada."
+
+#: classes/customizer/class-loginpress-customizer.php:302
+msgid ""
+"<strong>Error:</strong> Sample error message. <a href=\"#\">Lost your "
+"password?</a>"
+msgstr ""
+"<strong>Erro:</strong> Mensagem de erro de exemplo. <a href=\"#\">Perdeu "
+"sua senha?</a>"
+
+#: classes/customizer/class-loginpress-customizer.php:303
+msgid "Sample warning message with a <a href=\"#\">link</a>."
+msgstr "Mensagem de aviso de exemplo com um <a href=\"#\">link</a>."
+
+#: classes/customizer/class-loginpress-customizer.php:305
+#. translators: %s: Contrast ratio, e.g. 2.3.
+msgid ""
+"Low contrast: text and background are %s:1. WCAG AA needs at least 4.5:1, "
+"so this message may be hard to read."
+msgstr ""
+"Baixo contraste: texto e fundo são %s:1. WCAG AA precisa de pelo menos "
+"4.5:1, então esta mensagem pode ser difícil de ler."
+
+#: classes/customizer/class-loginpress-customizer.php:586
 msgid "Powered by:"
 msgstr "Desenvolvido por:"
 
+#: classes/customizer/class-loginpress-customizer.php:627
+#: classes/customizer/loginpress-customizer-messages-trait.php:880
 #. translators: Rights Reserved.
-#: classes/customizer/class-loginpress-customizer.php:539
-#: classes/customizer/loginpress-customizer-messages-trait.php:655
-#: classes/customizer/loginpress-customizer-messages-trait.php:671
 msgid "© %1$s %2$s, All Rights Reserved."
 msgstr "© %1$s %2$s, Todos os Direitos Reservados."
 
@@ -839,43 +1331,47 @@ msgstr "Entre em contato conosco para Design Personalizado"
 msgid "Image"
 msgstr "Imagem"
 
-#: classes/customizer/controls/class-loginpress-background-gallery-control.php:148
+#: classes/customizer/controls/class-loginpress-background-gallery-control.php:147
 msgid "Add Images"
 msgstr "Adicionar Imagens"
 
-#: classes/customizer/controls/class-loginpress-group-control.php:63
+#: classes/customizer/controls/class-loginpress-group-control.php:67
 msgid "Info:"
 msgstr "Info:"
 
-#: classes/customizer/controls/class-loginpress-spacing-control.php:97
-#: include/customizer-strings.php:180
+#: classes/customizer/controls/class-loginpress-range-control.php:78
+msgid "Reset"
+msgstr "Reiniciar"
+
+#: classes/customizer/controls/class-loginpress-spacing-control.php:95
+#: include/customizer-strings.php:186
 msgid "Input Text Field Margin:"
 msgstr "Margem do Campo de Texto:"
 
-#: classes/customizer/controls/class-loginpress-spacing-control.php:97
-#: include/customizer-strings.php:178
+#: classes/customizer/controls/class-loginpress-spacing-control.php:95
+#: include/customizer-strings.php:184
 msgid "Form Padding:"
 msgstr "Preenchimento do Formulário:"
 
-#: classes/customizer/controls/class-loginpress-spacing-control.php:106
+#: classes/customizer/controls/class-loginpress-spacing-control.php:104
 msgid "Top"
 msgstr "Topo"
 
-#: classes/customizer/controls/class-loginpress-spacing-control.php:110
-#: classes/customizer/loginpress-customizer-messages-trait.php:806
+#: classes/customizer/controls/class-loginpress-spacing-control.php:108
+#: classes/customizer/loginpress-customizer-messages-trait.php:1027
 msgid "Right"
 msgstr "Direita"
 
-#: classes/customizer/controls/class-loginpress-spacing-control.php:114
+#: classes/customizer/controls/class-loginpress-spacing-control.php:112
 msgid "Bottom"
 msgstr "Inferior"
 
-#: classes/customizer/controls/class-loginpress-spacing-control.php:118
-#: classes/customizer/loginpress-customizer-messages-trait.php:805
+#: classes/customizer/controls/class-loginpress-spacing-control.php:116
+#: classes/customizer/loginpress-customizer-messages-trait.php:1026
 msgid "Left"
 msgstr "Esquerda"
 
-#: classes/customizer/controls/class-loginpress-spacing-control.php:128
+#: classes/customizer/controls/class-loginpress-spacing-control.php:126
 msgid "Unit"
 msgstr "Unidade"
 
@@ -883,159 +1379,141 @@ msgstr "Unidade"
 msgid "Background"
 msgstr "Fundo"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:68
+#: classes/customizer/loginpress-customizer-background-trait.php:84
 msgid "Background Color:"
 msgstr "Cor de Fundo:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:105
+#: classes/customizer/loginpress-customizer-background-trait.php:111
+msgid "Body Text Color:"
+msgstr "Cor do Texto Principal:"
+
+#: classes/customizer/loginpress-customizer-background-trait.php:112
+msgid ""
+"Default text color for the login, register, and forgot password pages. Text "
+"inside the login form uses it only when the form has its own background "
+"color or image, or a transparent background. Labels, messages, and links "
+"with their own color setting keep that color."
+msgstr ""
+"Cor de texto padrão para as páginas de login, registro e esqueci a senha. O "
+"texto dentro do formulário de login usa isso apenas quando o formulário tem "
+"sua própria cor de fundo ou imagem, ou um fundo transparente. Rótulos, "
+"mensagens e links com sua própria configuração de cor mantêm essa cor."
+
+#: classes/customizer/loginpress-customizer-background-trait.php:160
 msgid "Enable Background Image?"
 msgstr "Habilitar Imagem de Fundo?"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:128
+#: classes/customizer/loginpress-customizer-background-trait.php:183
 msgid "Background Image:"
 msgstr "Imagem de Fundo:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:133
-#: classes/customizer/loginpress-customizer-background-trait.php:159
+#: classes/customizer/loginpress-customizer-background-trait.php:188
+#: classes/customizer/loginpress-customizer-background-trait.php:214
 msgid "Select Image"
 msgstr "Selecionar Imagem"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:154
+#: classes/customizer/loginpress-customizer-background-trait.php:209
 msgid "Mobile Background Image:"
 msgstr "Imagem de Fundo para Móvel:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:183
-#: classes/customizer/loginpress-customizer-background-trait.php:190
-#: classes/customizer/loginpress-customizer-sections-trait.php:89
-#: classes/customizer/loginpress-customizer-sections-trait.php:96
-msgid "Company"
-msgstr "Empresa"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:184
-#: classes/customizer/loginpress-customizer-sections-trait.php:90
-#: classes/customizer/loginpress-customizer-sections-trait.php:101
-msgid "Persona"
-msgstr "Persona"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:185
-#: classes/customizer/loginpress-customizer-background-trait.php:186
-#: classes/customizer/loginpress-customizer-sections-trait.php:91
-#: classes/customizer/loginpress-customizer-sections-trait.php:92
-msgid "Corporate"
-msgstr "Corporativo"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:187
-#: classes/customizer/loginpress-customizer-sections-trait.php:93
-msgid "Startup"
-msgstr "Startup"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:188
-#: classes/customizer/loginpress-customizer-sections-trait.php:94
-msgid "Wedding"
-msgstr "Casamento"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:189
-#: classes/customizer/loginpress-customizer-sections-trait.php:95
-msgid "Wedding #2"
-msgstr "Casamento #2"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:191
-#: classes/customizer/loginpress-customizer-sections-trait.php:97
-msgid "Bikers"
-msgstr "Motociclistas"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:215
+#: classes/customizer/loginpress-customizer-background-trait.php:271
 msgid "Background Gallery:"
 msgstr "Galeria de Fundo:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:235
+#: classes/customizer/loginpress-customizer-background-trait.php:303
 msgid "Background Repeat:"
 msgstr "Repetir Fundo:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:266
+#: classes/customizer/loginpress-customizer-background-trait.php:334
 msgid "Select Position:"
 msgstr "Selecionar Posição:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:298
+#: classes/customizer/loginpress-customizer-background-trait.php:366
 msgid "Background Image Size: "
 msgstr "Tamanho da Imagem de Fundo: "
 
-#: classes/customizer/loginpress-customizer-background-trait.php:338
+#: classes/customizer/loginpress-customizer-background-trait.php:417
 msgid "Enable Random Background Images?"
 msgstr "Habilitar Imagens de Fundo Aleatórias?"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:365
-#: include/customizer-strings.php:56
+#: classes/customizer/loginpress-customizer-background-trait.php:446
+#: include/customizer-strings.php:60
 msgid "Random Background Images"
 msgstr "Imagens de Fundo Aleatórias"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:397
+#: classes/customizer/loginpress-customizer-background-trait.php:488
 msgid "Enable Background Video?"
 msgstr "Ativar Vídeo de Fundo?"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:423
+#: classes/customizer/loginpress-customizer-background-trait.php:515
 msgid "Medium"
 msgstr "Médio"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:429
+#: classes/customizer/loginpress-customizer-background-trait.php:521
 msgid "Media"
 msgstr "Mídia"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:430
+#: classes/customizer/loginpress-customizer-background-trait.php:522
 msgid "YouTube"
 msgstr "YouTube"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:454
+#: classes/customizer/loginpress-customizer-background-trait.php:547
 msgid "Background Video:"
 msgstr "Vídeo de Fundo:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:459
+#: classes/customizer/loginpress-customizer-background-trait.php:552
 msgid "Select Video"
 msgstr "Selecionar Vídeo"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:460
+#: classes/customizer/loginpress-customizer-background-trait.php:553
 msgid "Change Video"
 msgstr "Mudar Vídeo"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:461
-msgid "Default"
-msgstr "Padrão"
-
-#: classes/customizer/loginpress-customizer-background-trait.php:462
+#: classes/customizer/loginpress-customizer-background-trait.php:555
 msgid "Remove"
 msgstr "Remover"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:463
+#: classes/customizer/loginpress-customizer-background-trait.php:556
 msgid "Select File"
 msgstr "Selecionar Arquivo"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:491
+#: classes/customizer/loginpress-customizer-background-trait.php:557
+#: classes/traits/loginpress-settings-api-callbacks-trait.php:314
+msgid "Choose File"
+msgstr "Escolher Arquivo"
+
+#: classes/customizer/loginpress-customizer-background-trait.php:586
 msgid "Error Message:"
 msgstr "Mensagem de Erro:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:519
+#: classes/customizer/loginpress-customizer-background-trait.php:614
 msgid "ID of the YouTube video"
 msgstr "ID do vídeo do YouTube"
 
+#: classes/customizer/loginpress-customizer-background-trait.php:616
 #. translators: Live preview is not supported.
-#: classes/customizer/loginpress-customizer-background-trait.php:521
-msgid "YouTube video ID is correct though the Live Preview is not supported. The video on the %1$slogin page%2$s can be checked, once it is published."
-msgstr "O ID do vídeo do YouTube está correto, embora a Pré-visualização ao Vivo não seja suportada. O vídeo na %1$s página de login %2$s pode ser verificado, uma vez que esteja publicado."
+msgid ""
+"YouTube video ID is correct though the Live Preview is not supported. The "
+"video on the %1$slogin page%2$s can be checked, once it is published."
+msgstr ""
+"O ID do vídeo do YouTube está correto, embora a Pré-visualização ao Vivo "
+"não seja suportada. O vídeo na %1$s página de login %2$s pode ser "
+"verificado, uma vez que esteja publicado."
 
+#: classes/customizer/loginpress-customizer-background-trait.php:651
 #. translators: Video Size.
-#: classes/customizer/loginpress-customizer-background-trait.php:547
 msgid "Video Size:"
 msgstr "Tamanho do Vídeo:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:574
+#: classes/customizer/loginpress-customizer-background-trait.php:678
 msgid "Object Position:"
 msgstr "Posição do Objeto:"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:579
+#: classes/customizer/loginpress-customizer-background-trait.php:683
 msgid "50% 50%"
 msgstr "50% 50%"
 
-#: classes/customizer/loginpress-customizer-background-trait.php:606
+#: classes/customizer/loginpress-customizer-background-trait.php:710
 msgid "Muted Video?"
 msgstr "Vídeo Silenciado?"
 
@@ -1043,253 +1521,383 @@ msgstr "Vídeo Silenciado?"
 msgid "Customize Login Form"
 msgstr "Personalizar Formulário de Login"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:79
+#: classes/customizer/loginpress-customizer-form-trait.php:95
 msgid "Enable Form Transparency:"
 msgstr "Habilitar Transparência do Formulário:"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:102
+#: classes/customizer/loginpress-customizer-form-trait.php:118
 msgid "Form Background Image:"
 msgstr "Imagem de Fundo do Formulário:"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:143
+#: classes/customizer/loginpress-customizer-form-trait.php:177
+msgid "Mobile Form Width:"
+msgstr "Largura do Formulário Móvel:"
+
+#: classes/customizer/loginpress-customizer-form-trait.php:178
+msgid "Screens up to 767px wide. Set to 0 to use the same value as Form Width."
+msgstr ""
+"Telões de até 767px de largura. Defina como 0 para usar o mesmo valor que a "
+"Largura do Formulário."
+
+#: classes/customizer/loginpress-customizer-form-trait.php:276
 msgid "Padding"
 msgstr "Preenchimento"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:144
+#: classes/customizer/loginpress-customizer-form-trait.php:277
 msgid "Set the padding values."
 msgstr "Defina os valores de preenchimento."
 
-#: classes/customizer/loginpress-customizer-form-trait.php:209
+#: classes/customizer/loginpress-customizer-form-trait.php:328
+msgid "Set the color for the password visibility icon and \"Remember Me” checkbox."
+msgstr ""
+"Defina a cor para o ícone de visibilidade da senha e a caixa de seleção "
+"\"Lembrar-me”."
+
+#: classes/customizer/loginpress-customizer-form-trait.php:363
 msgid "Margin"
 msgstr "Margem"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:210
+#: classes/customizer/loginpress-customizer-form-trait.php:364
 msgid "Set the margin values."
 msgstr "Defina os valores de margem."
 
-#: classes/customizer/loginpress-customizer-form-trait.php:234
-msgid "Set the color for the password visibility icon and \"Remember Me” checkbox."
-msgstr "Defina a cor para o ícone de visibilidade da senha e a caixa de seleção \"Lembrar-me”."
-
-#: classes/customizer/loginpress-customizer-form-trait.php:294
+#: classes/customizer/loginpress-customizer-form-trait.php:446
 msgid "Customize Forget Form"
 msgstr "Personalizar Formulário de Esquecimento"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:316
+#: classes/customizer/loginpress-customizer-form-trait.php:468
 msgid "Forget Form Background Image:"
 msgstr "Imagem de Fundo do Formulário de Esquecimento:"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:339
+#: classes/customizer/loginpress-customizer-form-trait.php:491
 msgid "Forget Form Background Color:"
 msgstr "Cor de Fundo do Formulário de Esquecimento:"
 
-#: classes/customizer/loginpress-customizer-form-trait.php:368
+#: classes/customizer/loginpress-customizer-form-trait.php:520
 msgid "Button Beauty"
 msgstr "Beleza do Botão"
 
-#. translators: Password not valid.
-#. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/customizer/loginpress-customizer-layout-trait.php:105
-#: include/customizer-strings.php:277
-msgid "%1$sError:%2$s Invalid Password."
-msgstr "%1$sErro:%2$s Senha inválida."
-
-#. translators: Incorrect email.
-#: classes/customizer/loginpress-customizer-layout-trait.php:126
-msgid "%1$sError:%2$s The email address isn't correct.."
-msgstr "%1$sErro:%2$s O endereço de email não está correto."
-
-#. translators: Enter email.
-#. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/customizer/loginpress-customizer-layout-trait.php:133
-#: include/customizer-strings.php:290
-msgid "%1$sError:%2$s Please type your email address."
-msgstr "%1$sErro:%2$s Por favor, digite seu endereço de email."
-
+#: classes/customizer/loginpress-customizer-layout-trait.php:220
+#: include/customizer-strings.php:299
 #. translators: Username already taken.
 #. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/customizer/loginpress-customizer-layout-trait.php:140
-#: include/customizer-strings.php:293
-msgid "%1$sError:%2$s This username is already registered. Please choose another one."
-msgstr "%1$sErro:%2$s Este nome de usuário já está registrado. Por favor, escolha outro."
+msgid ""
+"%1$sError:%2$s This username is already registered. Please choose another "
+"one."
+msgstr ""
+"%1$sErro:%2$s Este nome de usuário já está registrado. Por favor, escolha "
+"outro."
 
+#: classes/customizer/loginpress-customizer-layout-trait.php:225
+#: include/customizer-strings.php:302
 #. translators: Email already taken.
 #. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/customizer/loginpress-customizer-layout-trait.php:147
-#: include/customizer-strings.php:296
 msgid "%1$sError:%2$s This email is already registered, please choose another one."
 msgstr "%1$sErro:%2$s Este email já está registrado, por favor, escolha outro."
 
-#. translators: Password mismatch.
-#. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/customizer/loginpress-customizer-layout-trait.php:154
+#: classes/customizer/loginpress-customizer-layout-trait.php:230
 #: include/customizer-strings.php:305
-msgid "%1$sError:%2$s Passwords Don't match."
-msgstr "%1$sErro:%2$s As senhas não coincidem."
-
 #. translators: Username or Password not vaild.
 #. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: classes/customizer/loginpress-customizer-layout-trait.php:161
-#: include/customizer-strings.php:299
 msgid "%1$sError:%2$s Invalid username or email."
 msgstr "%1$sErro:%2$s Nome de usuário ou email inválido."
 
-#: classes/customizer/loginpress-customizer-layout-trait.php:293
+#: classes/customizer/loginpress-customizer-layout-trait.php:235
+#: include/customizer-strings.php:311
+#. translators: Password mismatch.
+#. translators: 1: Opening strong tag, 2: Closing strong tag.
+msgid "%1$sError:%2$s Passwords Don't match."
+msgstr "%1$sErro:%2$s As senhas não coincidem."
+
+#: classes/customizer/loginpress-customizer-layout-trait.php:327
 msgid "Username"
 msgstr "Nome de usuário"
 
-#: classes/customizer/loginpress-customizer-layout-trait.php:295
+#: classes/customizer/loginpress-customizer-layout-trait.php:329
 msgid "Email Address"
 msgstr "Endereço de Email"
 
-#: classes/customizer/loginpress-customizer-layout-trait.php:297
-#: include/customizer-strings.php:176
+#: classes/customizer/loginpress-customizer-layout-trait.php:331
+#: include/customizer-strings.php:182
 msgid "Username or Email Address"
 msgstr "Nome de usuário ou Endereço de Email"
 
-#: classes/customizer/loginpress-customizer-layout-trait.php:352
-msgid "Please enter your username or email address. You will receive an email message with instructions on how to reset your password."
-msgstr "Por favor, insira seu nome de usuário ou endereço de e-mail. Você receberá uma mensagem de e-mail com instruções sobre como redefinir sua senha."
-
-#: classes/customizer/loginpress-customizer-layout-trait.php:378
-#: classes/customizer/loginpress-customizer-layout-trait.php:380
+#: classes/customizer/loginpress-customizer-layout-trait.php:410
+#: classes/customizer/loginpress-customizer-layout-trait.php:412
 msgid "Your password has been reset."
 msgstr "Sua senha foi redefinida."
 
-#: classes/customizer/loginpress-customizer-layout-trait.php:380
+#: classes/customizer/loginpress-customizer-layout-trait.php:412
 msgid "Log in"
 msgstr "Entrar"
+
+#: classes/customizer/loginpress-customizer-layout-trait.php:618
+msgid "Usernames can only contain lowercase letters (a-z) and numbers."
+msgstr "Nomes de usuário podem conter apenas letras minúsculas (a-z) e números."
+
+#: classes/customizer/loginpress-customizer-layout-trait.php:677
+msgid "Sorry, that username already exists!"
+msgstr "Desculpe, esse nome de usuário já existe!"
+
+#: classes/customizer/loginpress-customizer-layout-trait.php:687
+msgid ""
+"That username is currently reserved but may be available in a couple of "
+"days."
+msgstr ""
+"Esse nome de usuário está atualmente reservado, mas pode estar disponível "
+"em alguns dias."
 
 #: classes/customizer/loginpress-customizer-messages-trait.php:44
 msgid "Error Messages"
 msgstr "Mensagens de Erro"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:92
+#: classes/customizer/loginpress-customizer-messages-trait.php:79
+msgid "Error Message Background Color:"
+msgstr "Cor de Fundo da Mensagem de Erro:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:80
+msgid ""
+"You can change the background color of error messages on the login, "
+"register, and forgot password pages."
+msgstr ""
+"Você pode mudar a cor de fundo das mensagens de erro nas páginas de login, "
+"registro e esqueci a senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:88
+msgid "Error Message Text Color:"
+msgstr "Cor do Texto da Mensagem de Erro:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:89
+msgid ""
+"You can change the text color of error messages on the login, register, and "
+"forgot password pages."
+msgstr ""
+"Você pode mudar a cor do texto das mensagens de erro nas páginas de login, "
+"registro e esqueci a senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:97
+msgid "Error Message Border Color:"
+msgstr "Cor da Borda da Mensagem de Erro:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:98
+msgid ""
+"You can change the color of the left border of error messages on the login, "
+"register, and forgot password pages."
+msgstr ""
+"Você pode mudar a cor da borda esquerda das mensagens de erro nas páginas "
+"de login, registro e esqueci a senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:106
+msgid "Warning Message Background Color:"
+msgstr "Cor de Fundo da Mensagem de Aviso:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:107
+msgid ""
+"You can change the background color of warning messages on the login, "
+"register, and forgot password pages."
+msgstr ""
+"Você pode mudar a cor de fundo das mensagens de aviso nas páginas de login, "
+"registro e esqueci a senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:115
+msgid "Warning Message Text Color:"
+msgstr "Cor do Texto da Mensagem de Aviso:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:116
+msgid ""
+"You can change the text color of warning messages on the login, register, "
+"and forgot password pages."
+msgstr ""
+"Você pode mudar a cor do texto das mensagens de aviso nas páginas de login, "
+"registro e esqueci a senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:124
+msgid "Warning Message Border Color:"
+msgstr "Cor da Borda da Mensagem de Aviso:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:125
+msgid ""
+"You can change the color of the left border of warning messages on the "
+"login, register, and forgot password pages."
+msgstr ""
+"Você pode mudar a cor da borda esquerda das mensagens de aviso nas páginas "
+"de login, registro e recuperação de senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:190
 msgid "Welcome Messages"
 msgstr "Mensagens de Boas-vindas"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:143
+#: classes/customizer/loginpress-customizer-messages-trait.php:241
 msgid "Message Field Background Color:"
 msgstr "Cor do Fundo do Campo de Mensagem:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:171
+#: classes/customizer/loginpress-customizer-messages-trait.php:242
+msgid ""
+"You can change the message field background color for all default forms "
+"including login, register, and forgot password pages."
+msgstr ""
+"Você pode mudar a cor de fundo do campo de mensagem para todos os "
+"formulários padrão, incluindo login, registro e páginas de recuperação de "
+"senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:257
+msgid "Message Field Text Color:"
+msgstr "Cor do Texto do Campo de Mensagem:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:258
+msgid ""
+"You can change the text color of info and welcome messages on the login, "
+"register, and forgot password pages."
+msgstr ""
+"Você pode mudar a cor do texto das mensagens de informação e boas-vindas "
+"nas páginas de login, registro e recuperação de senha."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:266
+msgid "Message Field Border Color:"
+msgstr "Cor da Borda do Campo de Mensagem:"
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:267
+msgid ""
+"You can change the color of the left border of info and welcome messages. "
+"Not used when \"Message Field Border\" is set, because that sets the whole "
+"border."
+msgstr ""
+"Você pode mudar a cor da borda esquerda das mensagens de informação e "
+"boas-vindas. Não é usado quando \"Borda do Campo de Mensagem\" está "
+"definida, pois isso define toda a borda."
+
+#: classes/customizer/loginpress-customizer-messages-trait.php:288
 msgid "Form Footer"
 msgstr "Rodapé do Formulário"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:197
+#: classes/customizer/loginpress-customizer-messages-trait.php:344
 msgid "Enable Footer Text:"
 msgstr "Ativar Texto do Rodapé:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:208
+#: classes/customizer/loginpress-customizer-messages-trait.php:355
 msgid "Lost your password?"
 msgstr "Esqueceu sua senha?"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:219
+#: classes/customizer/loginpress-customizer-messages-trait.php:366
 msgid "Lost Password Text:"
 msgstr "Texto de Senha Perdida:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:241
+#: classes/customizer/loginpress-customizer-messages-trait.php:388
 msgid "Select Text Decoration:"
 msgstr "Selecionar Decoração do Texto:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:269
+#: classes/customizer/loginpress-customizer-messages-trait.php:416
 msgid "Footer Text Color:"
 msgstr "Cor do Texto do Rodapé:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:296
+#: classes/customizer/loginpress-customizer-messages-trait.php:443
 msgid "Footer Text Hover Color:"
 msgstr "Cor do Texto do Rodapé ao Hover:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:325
+#: classes/customizer/loginpress-customizer-messages-trait.php:484
 msgid "Text Font Size:"
 msgstr "Tamanho da Fonte do Texto:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:355
+#: classes/customizer/loginpress-customizer-messages-trait.php:514
 msgid "Footer Background Color:"
 msgstr "Cor de Fundo do Rodapé:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:394
+#: classes/customizer/loginpress-customizer-messages-trait.php:579
 msgid "Enable \"Back to\" Text:"
 msgstr "Habilitar Texto \"Voltar para\":"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:418
+#: classes/customizer/loginpress-customizer-messages-trait.php:603
 msgid "\"Back to\" Text Decoration:"
 msgstr "\"Voltar para\" Decoração do Texto:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:446
+#: classes/customizer/loginpress-customizer-messages-trait.php:631
 msgid "\"Back to\" Text Color:"
 msgstr "\"Voltar para\" Cor do Texto:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:473
+#: classes/customizer/loginpress-customizer-messages-trait.php:670
 msgid "\"Back to\" Text Hover Color:"
 msgstr "\"Voltar para\" Cor do Texto ao Hover:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:518
+#: classes/customizer/loginpress-customizer-messages-trait.php:705
 msgid "\"Back to\" Text Font Size:"
 msgstr "\"Voltar para\" Tamanho da Fonte do Texto:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:548
+#: classes/customizer/loginpress-customizer-messages-trait.php:735
 msgid "\"Back to\" Background Color:"
 msgstr "\"Cor do\" Fundo:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:588
+#: classes/customizer/loginpress-customizer-messages-trait.php:813
 msgid "Enable Copyright Note:"
 msgstr "Ativar Nota de Direitos Autorais:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:609
+#: classes/customizer/loginpress-customizer-messages-trait.php:834
 msgid "\"Copyright\" Background Color:"
 msgstr "\"Cor do\" Fundo dos Direitos Autorais:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:638
+#: classes/customizer/loginpress-customizer-messages-trait.php:863
 msgid "\"Copyright\" Text Color:"
 msgstr "\"Cor do\" Texto dos Direitos Autorais:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:684
+#: classes/customizer/loginpress-customizer-messages-trait.php:893
 msgid "Copyright Note:"
 msgstr "Nota de Direitos Autorais:"
 
+#: classes/customizer/loginpress-customizer-messages-trait.php:896
 #. translators: Copyright Note.
-#: classes/customizer/loginpress-customizer-messages-trait.php:687
 msgid "%1$s will be replaced with the current year."
 msgstr "%1$s será substituído pelo ano atual."
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:712
-msgid "Show some Love. Please help others learn about this free plugin by placing small link in footer. Thank you very much!"
-msgstr "Mostre um Pouco de Amor. Por favor, ajude outros a conhecerem este plugin gratuito colocando um pequeno link no rodapé. Muito obrigado!"
+#: classes/customizer/loginpress-customizer-messages-trait.php:933
+msgid ""
+"Show some Love. Please help others learn about this free plugin by placing "
+"small link in footer. Thank you very much!"
+msgstr ""
+"Mostre um Pouco de Amor. Por favor, ajude outros a conhecerem este plugin "
+"gratuito colocando um pequeno link no rodapé. Muito obrigado!"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:737
+#: classes/customizer/loginpress-customizer-messages-trait.php:958
 msgid "Show some Love - text color:"
 msgstr "Mostre um Pouco de Amor - cor do texto:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:769
+#: classes/customizer/loginpress-customizer-messages-trait.php:990
 msgid "LoginPress link hover color:"
 msgstr "Cor do hover do link LoginPress:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:799
+#: classes/customizer/loginpress-customizer-messages-trait.php:1020
 msgid "Love Position:"
 msgstr "Posição do Amor:"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:828
+#: classes/customizer/loginpress-customizer-messages-trait.php:1049
 msgid "Custom CSS/JS"
 msgstr "CSS/JS Personalizado"
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:847
+#: classes/customizer/loginpress-customizer-messages-trait.php:1069
 msgid "Customize CSS:"
 msgstr "Personalizar CSS:"
 
+#: classes/customizer/loginpress-customizer-messages-trait.php:1076
 #. translators: Customize CSS.
-#: classes/customizer/loginpress-customizer-messages-trait.php:854
-msgid "Custom CSS does not make effect live. For preview please save the setting and visit %1$s login%2$s page or after save refresh the customizer."
-msgstr "CSS personalizado não tem efeito ao vivo. Para visualizar, salve a configuração e visite a página de %1$s login%2$s ou, após salvar, atualize o personalizador."
+msgid ""
+"Custom CSS does not make effect live. For preview please save the setting "
+"and visit %1$s login%2$s page or after save refresh the customizer."
+msgstr ""
+"CSS personalizado não tem efeito ao vivo. Para visualizar, salve a "
+"configuração e visite a página de %1$s login%2$s ou, após salvar, atualize "
+"o personalizador."
 
-#: classes/customizer/loginpress-customizer-messages-trait.php:874
+#: classes/customizer/loginpress-customizer-messages-trait.php:1096
 msgid "Customize JS:"
 msgstr "Personalizar JS:"
 
+#: classes/customizer/loginpress-customizer-messages-trait.php:1103
 #. translators: Customize JS.
-#: classes/customizer/loginpress-customizer-messages-trait.php:881
-msgid "Custom JS does not make effect live. For preview please save the setting and visit %1$s login%2$s page or after save refresh the customizer."
-msgstr "JS personalizado não tem efeito ao vivo. Para visualizar, salve a configuração e visite a página de %1$s login%2$s ou, após salvar, atualize o personalizador."
+msgid ""
+"Custom JS does not make effect live. For preview please save the setting "
+"and visit %1$s login%2$s page or after save refresh the customizer."
+msgstr ""
+"JS personalizado não tem efeito ao vivo. Para visualizar, salve a "
+"configuração e visite a página de %1$s login%2$s ou, após salvar, atualize "
+"o personalizador."
 
 #: classes/customizer/loginpress-customizer-sections-trait.php:43
 msgid "Customize Your WordPress Login Page with LoginPress :)"
@@ -1303,83 +1911,65 @@ msgstr "Temas"
 msgid "Choose Theme"
 msgstr "Escolher Tema"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:98
-msgid "Fitness"
-msgstr "Fitness"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:99
-msgid "Shopping"
-msgstr "Compras"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:100
-msgid "Writers"
-msgstr "Escritores"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:102
-msgid "Geek"
-msgstr "Geek"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:103
-msgid "Innovation"
-msgstr "Inovação"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:104
-msgid "Photographers"
-msgstr "Fotógrafos"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:105
-msgid "Animated Wapo"
-msgstr "Wapo Animado"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:106
+#: classes/customizer/loginpress-customizer-sections-trait.php:107
 msgid "Animated Wapo 2"
 msgstr "Wapo Animado 2"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:143
-msgid "Custom Design"
-msgstr "Design Personalizado"
-
-#: classes/customizer/loginpress-customizer-sections-trait.php:177
+#: classes/customizer/loginpress-customizer-sections-trait.php:178
 msgid "Logo"
 msgstr "Logo"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:178
+#: classes/customizer/loginpress-customizer-sections-trait.php:179
 msgid "Customize Your Logo Section"
 msgstr "Personalize a Seção do Seu Logo"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:207
+#: classes/customizer/loginpress-customizer-sections-trait.php:221
 msgid "Disable Logo:"
 msgstr "Desativar Logo:"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:230
+#: classes/customizer/loginpress-customizer-sections-trait.php:244
 msgid "Logo Image:"
 msgstr "Imagem do Logo:"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:253
+#: classes/customizer/loginpress-customizer-sections-trait.php:267
 msgid "Login Favicon:"
 msgstr "Favicon de Login:"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:255
+#: classes/customizer/loginpress-customizer-sections-trait.php:269
 msgid "Add a custom favicon specific for your login page"
 msgstr "Adicione um favicon personalizado específico para sua página de login"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:279
+#: classes/customizer/loginpress-customizer-sections-trait.php:342
+msgid "Screens up to 767px wide. Set to 0 to use the same value as desktop."
+msgstr ""
+"Telões com até 767px de largura. Defina como 0 para usar o mesmo valor que "
+"o desktop."
+
+#: classes/customizer/loginpress-customizer-sections-trait.php:360
+msgid "Mobile Logo Width:"
+msgstr "Largura do Logo Mobile:"
+
+#: classes/customizer/loginpress-customizer-sections-trait.php:390
+msgid "Mobile Logo Height:"
+msgstr "Altura do Logo Mobile:"
+
+#: classes/customizer/loginpress-customizer-sections-trait.php:421
 msgid "Logo Hover Title:"
 msgstr "Título do Logo ao Passar o Mouse:"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:281
+#: classes/customizer/loginpress-customizer-sections-trait.php:423
 msgid "Logo Title:"
 msgstr "Título do Logo:"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:285
+#: classes/customizer/loginpress-customizer-sections-trait.php:427
 msgid "Logo URL:"
 msgstr "URL do Logo:"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:285
+#: classes/customizer/loginpress-customizer-sections-trait.php:427
 msgid "Login Page Title:"
 msgstr "Título da Página de Login:"
 
-#: classes/customizer/loginpress-customizer-sections-trait.php:287
+#: classes/customizer/loginpress-customizer-sections-trait.php:429
 msgid "Login page title that is shown on WordPress login page."
 msgstr "Título da página de login que é exibido na página de login do WordPress."
 
@@ -1391,645 +1981,822 @@ msgstr "Google Fonts"
 msgid "reCAPTCHA"
 msgstr "reCAPTCHA"
 
+#: classes/traits/loginpress-addons-trait.php:672
+#. translators: License expiration.
+msgid "Your license key has been expired on %1$s."
+msgstr "Sua chave de licença expirou em %1$s."
+
+#: classes/traits/loginpress-dashboard-layout-trait.php:398
+msgid "Dashboard layout saved successfully."
+msgstr "Layout do painel salvo com sucesso."
+
+#: classes/traits/loginpress-dashboard-layout-trait.php:407
+msgid "Failed to save dashboard layout."
+msgstr "Falha ao salvar o layout do painel."
+
+#: classes/traits/loginpress-notifications-deals-trait.php:108
+msgid "FLAT 50% OFF"
+msgstr "50% DE DESCONTO"
+
+#: classes/traits/loginpress-notifications-deals-trait.php:142
+#. translators: Winter deal ad.
+msgid ""
+"<strong>Biggest Winter Deal</strong> in the WordPress Universe! Get "
+"<strong>LoginPress Pro and all Premium Add-ons</strong> with <strong>20%% "
+"OFF</strong> [Limited Availability].<a "
+"href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_"
+"medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" "
+"style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" "
+"style=\"margin-left: 10px;\"></span> Grab The Deal</a>\n"
+"  \t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: "
+"10px;\"><span class=\"dashicons dashicons-dismiss\"></span> I'm good with "
+"free version</a>"
+msgstr ""
+"<strong>A Maior Oferta de Inverno</strong> no Universo WordPress! Adquira "
+"<strong>LoginPress Pro e todos os Complementos Premium</strong> com "
+"<strong>20%% DE DESCONTO</strong> [Disponibilidade Limitada].<a "
+"href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_"
+"medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" "
+"style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" "
+"style=\"margin-left: 10px;\"></span> Aproveite a Oferta</a> \n"
+"  \t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: "
+"10px;\"><span class=\"dashicons dashicons-dismiss\"></span> Estou bem com a "
+"versão gratuita</a>"
+
+#: classes/traits/loginpress-notifications-deals-trait.php:181
+#. translators: Summer deal ad.
+msgid ""
+"<strong>Biggest Summer Deal</strong> in the WordPress Universe! Get "
+"<strong>LoginPress Pro and all Premium Add-ons</strong> with <strong>20%% "
+"OFF</strong> [Limited Availability].<a "
+"href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_"
+"medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" "
+"style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" "
+"style=\"margin-left: 10px;\"></span> Grab The Deal</a>\n"
+"\t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: "
+"10px;\"><span class=\"dashicons dashicons-dismiss\"></span> I'm good with "
+"free version</a>"
+msgstr ""
+"<strong>A Maior Oferta de Verão</strong> no Universo WordPress! Adquira "
+"<strong>LoginPress Pro e todos os Complementos Premium</strong> com "
+"<strong>20%% DE DESCONTO</strong> [Disponibilidade Limitada].<a "
+"href=\"https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_"
+"medium=freepluginbanner-button&utm_campaign=early20\" target=\"_blank\" "
+"style=\"text-decoration: none;\"><span class=\"dashicons dashicons-smiley\" "
+"style=\"margin-left: 10px;\"></span> Aproveite a Oferta</a> \n"
+"\t\t\t\t\t<a href=\"%1$s\" style=\"text-decoration: none; margin-left: "
+"10px;\"><span class=\"dashicons dashicons-dismiss\"></span> Estou bem com a "
+"versão gratuita</a>"
+
+#: classes/traits/loginpress-rest-trait.php:208
+msgid ""
+"None of the Restrict Domains entries is a valid domain, so the settings "
+"were not saved. Enter domains like @example.com."
+msgstr ""
+"Nenhuma das entradas de Domínios Restritos é um domínio válido, portanto, "
+"as configurações não foram salvas. Insira domínios como @exemplo.com."
+
+#: classes/traits/loginpress-rest-trait.php:217
+#. translators: %s: Comma-separated list of rejected domain entries.
+msgid ""
+"These Restrict Domains entries are not valid domains, so the settings were "
+"not saved: %s."
+msgstr ""
+"Essas entradas de Domínios Restritos não são domínios válidos, portanto, as "
+"configurações não foram salvas: %s."
+
+#: classes/traits/loginpress-rest-trait.php:221
+msgid ""
+"Unicode domains need the PHP intl extension on your server. Enter them in "
+"their punycode (xn--) form instead."
+msgstr ""
+"Domínios Unicode precisam da extensão PHP intl em seu servidor. Insira-os "
+"em sua forma punycode (xn--) em vez disso."
+
+#: classes/traits/loginpress-rest-trait.php:285
+msgid "Settings could not be saved: the loginpress_setting option was not updated."
+msgstr ""
+"As configurações não puderam ser salvas: a opção loginpress_setting não foi "
+"atualizada."
+
+#: classes/traits/loginpress-rest-trait.php:742
+msgid "Failed to delete error logs"
+msgstr "Falha ao deletar os logs de erro"
+
+#: classes/traits/loginpress-rest-trait.php:752
+#: src/ErrorLogsViewer.js:222
+msgid "All logs deleted successfully"
+msgstr "Todos os logs deletados com sucesso"
+
+#: classes/traits/loginpress-rest-trait.php:752
+msgid "Logs deleted successfully"
+msgstr "Logs deletados com sucesso"
+
+#: classes/traits/loginpress-rest-trait.php:773
+msgid "Error message is required"
+msgstr "Mensagem de erro é obrigatória"
+
+#: classes/traits/loginpress-rest-trait.php:843
 #. translators: Build links.
-#: classes/traits/loginpress-rest-trait.php:213
 msgid "%1$s Settings %2$s | %3$s Customize %4$s"
 msgstr "%1$s Configurações %2$s | %3$s Personalizar %4$s"
 
-#. translators: links based on opt in.
-#. translators: setting link when opted out.
-#: classes/traits/loginpress-rest-trait.php:236
-#: classes/traits/loginpress-rest-trait.php:255
-msgid " | %1$s Opt Out %2$s "
-msgstr " | %1$s Sair %2$s "
+#: classes/traits/loginpress-rest-trait.php:856
+msgid "Welcome Screen"
+msgstr "Tela de Boas-Vindas"
 
-#. translators: Update opt-in state.
-#. translators: Opt-out link.
-#: classes/traits/loginpress-rest-trait.php:265
-#: classes/traits/loginpress-rest-trait.php:275
-msgid " | %1$s Opt In %2$s "
-msgstr " | %1$s Entrar %2$s "
-
+#: classes/traits/loginpress-rest-trait.php:864
 #. translators: Pro upgrade link.
-#: classes/traits/loginpress-rest-trait.php:288
 msgid "%1$s %3$s Upgrade Pro %4$s %2$s"
 msgstr "%1$s %3$s Atualizar Pro %4$s %2$s"
+
+#: classes/traits/loginpress-settings-api-callbacks-trait.php:136
+msgid "Activate Social Login addon to use following settings."
+msgstr "Ative o complemento de Login Social para usar as configurações a seguir."
+
+#: classes/traits/loginpress-settings-api-callbacks-trait.php:173
+msgid "Please enable Captcha first."
+msgstr "Por favor, ative o Captcha primeiro."
 
 #: classes/traits/loginpress-settings-trait.php:88
 msgid "Default Settings Restored."
 msgstr "Configurações Padrão Restauradas."
 
+#: classes/traits/loginpress-settings-trait.php:207
 #: classes/traits/loginpress-settings-trait.php:208
-#: classes/traits/loginpress-settings-trait.php:209
-#: classes/traits/loginpress-settings-trait.php:286
-#: build/index.js:1
-#: src/SettingsLoad.js:159
-#: src/SettingsPage.js:177
+msgid "Dashboard"
+msgstr "Painel"
+
+#: classes/traits/loginpress-settings-trait.php:217
+#: classes/traits/loginpress-settings-trait.php:218
+#: classes/traits/loginpress-settings-trait.php:295
+#: src/SettingsLoad.js:221
+#: src/SettingsPage.js:332
 msgid "Settings"
 msgstr "Configurações"
 
-#: classes/traits/loginpress-settings-trait.php:218
-#: classes/traits/loginpress-settings-trait.php:219
+#: classes/traits/loginpress-settings-trait.php:227
+#: classes/traits/loginpress-settings-trait.php:228
 msgid "Customizer"
 msgstr "Personalizador"
 
-#: classes/traits/loginpress-settings-trait.php:228
-#: classes/traits/loginpress-settings-trait.php:229
+#: classes/traits/loginpress-settings-trait.php:237
+#: classes/traits/loginpress-settings-trait.php:238
 msgid "Help"
 msgstr "Ajuda"
 
-#: classes/traits/loginpress-settings-trait.php:238
+#: classes/traits/loginpress-settings-trait.php:247
 #: include/loginpress-import-export.php:21
 msgid "Import/Export LoginPress Settings"
 msgstr "Importar/Exportar Configurações do LoginPress"
 
-#: classes/traits/loginpress-settings-trait.php:239
+#: classes/traits/loginpress-settings-trait.php:248
+#: src/ErrorLogsViewer.js:24
 msgid "Import / Export"
 msgstr "Importar / Exportar"
 
-#: classes/traits/loginpress-settings-trait.php:248
-#: classes/traits/loginpress-settings-trait.php:249
+#: classes/traits/loginpress-settings-trait.php:257
+#: classes/traits/loginpress-settings-trait.php:258
 msgid "Add-Ons"
 msgstr "Complementos"
 
-#: classes/traits/loginpress-settings-trait.php:258
-#: classes/traits/loginpress-settings-trait.php:259
-#: build/index.js:1
-#: src/Tabs.js:69
+#: classes/traits/loginpress-settings-trait.php:267
+#: classes/traits/loginpress-settings-trait.php:268
+#: src/components/DashboardAddonPromo.jsx:12
+#: src/components/welcome/WelcomeScreen.jsx:100
+#: src/components/welcome/WelcomeScreen.jsx:139
+#: src/Tabs.js:72
 msgid "Upgrade to Pro"
 msgstr "Atualizar para Pro"
 
-#: classes/traits/loginpress-settings-trait.php:287
-#: build/index.js:1
-#: src/SettingsLoad.js:159
+#: classes/traits/loginpress-settings-trait.php:296
+#: src/SettingsLoad.js:221
 msgid "Login Page Settings"
 msgstr "Configurações da Página de Login"
 
+#: classes/traits/loginpress-settings-trait.php:299
 #. translators: WordPress customizer.
-#: classes/traits/loginpress-settings-trait.php:290
-msgid "%3$sEverything else is customizable through %1$sWordPress Customizer%2$s.%4$s"
-msgstr "%3$sTudo o mais é personalizável através do %1$sPersonalizador do WordPress%2$s.%4$s"
+msgid ""
+"%3$sEverything else is customizable through %1$sWordPress "
+"Customizer%2$s.%4$s"
+msgstr ""
+"%3$sTudo o mais é personalizável através do %1$sPersonalizador do "
+"WordPress%2$s.%4$s"
 
-#: classes/traits/loginpress-settings-trait.php:327
-#: build/index.js:1
-#: src/SettingsPage.js:484
-msgid "Register Form"
-msgstr "Formulário de Registro"
-
-#: classes/traits/loginpress-settings-trait.php:328
-msgid "Password Reset Form"
-msgstr "Formulário de Redefinição de Senha"
-
-#: classes/traits/loginpress-settings-trait.php:334
-#: build/index.js:1
-#: src/SettingsPage.js:488
-msgid "WooCommerce Reset Form"
-msgstr "Formulário de Redefinição do WooCommerce"
-
-#: classes/traits/loginpress-settings-trait.php:346
-#: build/index.js:1
-#: src/SettingsPage.js:302
+#: classes/traits/loginpress-settings-trait.php:377
+#: src/components/PasswordResetWidget.jsx:26
+#: src/SettingsPage.js:859
 msgid "Force Password Reset"
 msgstr "Forçar Redefinição de Senha"
 
-#: classes/traits/loginpress-settings-trait.php:347
-#: classes/traits/loginpress-settings-trait.php:348
-#: build/index.js:1
-#: src/SettingsPage.js:305
+#: classes/traits/loginpress-settings-trait.php:378
+#: classes/traits/loginpress-settings-trait.php:379
+#: src/SettingsPage.js:862
 msgid "Enable to enforce password reset after certain duration."
 msgstr "Ativar para forçar a redefinição de senha após um determinado período."
 
-#: classes/traits/loginpress-settings-trait.php:353
-#: build/index.js:1
-#: src/SettingsPage.js:313
+#: classes/traits/loginpress-settings-trait.php:384
+#: src/SettingsPage.js:870
 msgid "Password Reset Duration"
 msgstr "Duração da Redefinição de Senha"
 
-#: classes/traits/loginpress-settings-trait.php:354
-#: build/index.js:1
-#: src/SettingsPage.js:319
-msgid "Set the duration in days after which the user will be forced to change password again. e.g 10."
-msgstr "Defina a duração em dias após a qual o usuário será obrigado a mudar a senha novamente. ex: 10."
+#: classes/traits/loginpress-settings-trait.php:385
+#: src/SettingsPage.js:876
+msgid ""
+"Set the duration in days after which the user will be forced to change "
+"password again. e.g 10."
+msgstr ""
+"Defina a duração em dias após a qual o usuário será obrigado a mudar a "
+"senha novamente. ex: 10."
 
-#: classes/traits/loginpress-settings-trait.php:365
-#: build/index.js:1
-#: src/SettingsPage.js:326
+#: classes/traits/loginpress-settings-trait.php:396
+#: src/components/PasswordResetWidget.jsx:50
+#: src/SettingsPage.js:883
 msgid "Password Reset For"
 msgstr "Redefinição de Senha Para"
 
-#: classes/traits/loginpress-settings-trait.php:366
-#: build/index.js:1
-#: src/SettingsPage.js:340
-msgid "Choose the roles for password reset forcefully to secure the site's security."
-msgstr "Escolha os papéis para forçar a redefinição de senha para garantir a segurança do site."
+#: classes/traits/loginpress-settings-trait.php:397
+#: src/SettingsPage.js:895
+msgid ""
+"Choose the roles for password reset forcefully to secure the site's "
+"security."
+msgstr ""
+"Escolha os papéis para forçar a redefinição de senha para garantir a "
+"segurança do site."
 
-#: classes/traits/loginpress-settings-trait.php:372
-#: build/index.js:1
-#: src/SettingsPage.js:348
+#: classes/traits/loginpress-settings-trait.php:403
+#: src/SettingsPage.js:477
 msgid "Session Expire"
 msgstr "Expiração da Sessão"
 
-#: classes/traits/loginpress-settings-trait.php:374
-#: build/index.js:1
-#: src/SettingsPage.js:353
+#: classes/traits/loginpress-settings-trait.php:405
+#: src/SettingsPage.js:482
 msgid "Set the session expiration time in minutes. e.g: 10"
 msgstr "Defina o tempo de expiração da sessão em minutos. ex: 10"
 
-#: classes/traits/loginpress-settings-trait.php:384
-#: build/index.js:1
-#: src/SettingsPage.js:360
+#: classes/traits/loginpress-settings-trait.php:416
+#: src/SettingsPage.js:510
 msgid "Auto Remember Me"
 msgstr "Lembrar-me Automaticamente"
 
+#: classes/traits/loginpress-settings-trait.php:419
 #. translators: Auto Remember Me.
-#: classes/traits/loginpress-settings-trait.php:387
-msgid "Enable to keep the %1$sRemember Me%2$s option always checked on the Login Page."
-msgstr "Ativar para manter a opção %1$sLembrar-me%2$s sempre marcada na Página de Login."
+msgid ""
+"Enable to keep the %1$sRemember Me%2$s option always checked on the Login "
+"Page."
+msgstr ""
+"Ativar para manter a opção %1$sLembrar-me%2$s sempre marcada na Página de "
+"Login."
 
-#: classes/traits/loginpress-settings-trait.php:395
-#: build/index.js:1
-#: src/SettingsPage.js:381
-#: src/SettingsPage.js:392
+#: classes/traits/loginpress-settings-trait.php:427
+#: src/SettingsPage.js:652
+#: src/SettingsPage.js:663
 msgid "Custom Password Fields"
 msgstr "Campos de Senha Personalizados"
 
+#: classes/traits/loginpress-settings-trait.php:430
 #. translators: Custom Password Fields.
-#: classes/traits/loginpress-settings-trait.php:398
 msgid "Enable to add %1$sCustom Password Fields%2$s to the Registration Form."
-msgstr "Ativar para adicionar %1$sCampos de Senha Personalizados%2$s ao Formulário de Registro."
+msgstr ""
+"Ativar para adicionar %1$sCampos de Senha Personalizados%2$s ao Formulário "
+"de Registro."
 
-#: classes/traits/loginpress-settings-trait.php:406
-#: build/index.js:1
-#: src/SettingsPage.js:404
+#: classes/traits/loginpress-settings-trait.php:438
+#: src/SettingsPage.js:762
 msgid "Enable Password Strength"
 msgstr "Ativar Força da Senha"
 
-#: classes/traits/loginpress-settings-trait.php:407
-#: build/index.js:1
-#: src/SettingsPage.js:407
+#: classes/traits/loginpress-settings-trait.php:439
+#: src/SettingsPage.js:765
 msgid "To Enable password strength setting on password field."
 msgstr "Para habilitar a configuração de força da senha no campo de senha."
 
-#: classes/traits/loginpress-settings-trait.php:412
-#: build/index.js:1
-#: src/SettingsPage.js:415
+#: classes/traits/loginpress-settings-trait.php:444
+#: src/SettingsPage.js:773
 msgid "Minimum Password Strength"
 msgstr "Força Mínima da Senha"
 
-#: classes/traits/loginpress-settings-trait.php:413
-#: build/index.js:1
-#: src/SettingsPage.js:421
+#: classes/traits/loginpress-settings-trait.php:445
+#: src/SettingsPage.js:779
 msgid "Set the minimum password length. e.g: 8"
 msgstr "Defina o comprimento mínimo da senha. ex: 8"
 
-#: classes/traits/loginpress-settings-trait.php:422
-#: build/index.js:1
-#: src/SettingsPage.js:428
+#: classes/traits/loginpress-settings-trait.php:454
+#: src/SettingsPage.js:786
 msgid "Password Strength Options"
 msgstr "Opções de Força da Senha"
 
-#: classes/traits/loginpress-settings-trait.php:425
-#: build/index.js:1
-#: src/SettingsPage.js:444
+#: classes/traits/loginpress-settings-trait.php:457
+#: src/SettingsPage.js:802
 msgid "[a-z | A-Z] At least one lower & upper case character."
 msgstr "[a-z | A-Z] Pelo menos um caractere minúsculo & um caractere maiúsculo."
 
-#: classes/traits/loginpress-settings-trait.php:426
-#: build/index.js:1
-#: src/SettingsPage.js:448
+#: classes/traits/loginpress-settings-trait.php:458
+#: src/SettingsPage.js:806
 msgid "[ @,#,$,% etc ] At least one special character."
 msgstr "[ @,#,$,% etc ] Pelo menos um caractere especial."
 
-#: classes/traits/loginpress-settings-trait.php:427
-#: build/index.js:1
-#: src/SettingsPage.js:452
+#: classes/traits/loginpress-settings-trait.php:459
+#: src/SettingsPage.js:810
 msgid "[0-9] At least one integer number."
 msgstr "[0-9] Pelo menos um número inteiro."
 
-#: classes/traits/loginpress-settings-trait.php:432
-#: build/index.js:1
-#: src/SettingsPage.js:461
+#: classes/traits/loginpress-settings-trait.php:460
+#: src/SettingsPage.js:814
+msgid "[ -_ []{}<>~`+=,.;:/?| ] At least one extra special character."
+msgstr "[ -_ []{}<>~`+=,.;:/?| ] Pelo menos um caractere especial extra."
+
+#: classes/traits/loginpress-settings-trait.php:465
+#: src/components/PasswordStrengthWidget.jsx:103
+#: src/SettingsPage.js:822
 msgid "Password Strength Meter"
 msgstr "Medidor de Força da Senha"
 
-#: classes/traits/loginpress-settings-trait.php:433
-#: build/index.js:1
-#: src/SettingsPage.js:464
+#: classes/traits/loginpress-settings-trait.php:466
+#: src/SettingsPage.js:825
 msgid "Enable to show password strength meter."
 msgstr "Habilitar para mostrar o medidor de força da senha."
 
-#: classes/traits/loginpress-settings-trait.php:438
+#: classes/traits/loginpress-settings-trait.php:471
 msgid "Enable Password Strength on"
 msgstr "Habilitar Força da Senha em"
 
-#: classes/traits/loginpress-settings-trait.php:444
-#: build/index.js:1
-#: src/SettingsPage.js:501
+#: classes/traits/loginpress-settings-trait.php:477
+#: src/SettingsPage.js:673
+msgid "Register with only Email"
+msgstr "Registrar apenas com Email"
+
+#: classes/traits/loginpress-settings-trait.php:478
+#: src/SettingsPage.js:676
+msgid "Only an email address, no username field. Username is set to the email."
+msgstr ""
+"Somente um endereço de email, sem campo de nome de usuário. O nome de "
+"usuário é definido como o email."
+
+#: classes/traits/loginpress-settings-trait.php:486
+#: src/SettingsPage.js:531
 msgid "Login Order"
 msgstr "Ordem de Login"
 
-#: classes/traits/loginpress-settings-trait.php:448
-#: build/index.js:1
-#: src/SettingsPage.js:505
+#: classes/traits/loginpress-settings-trait.php:490
+#: src/SettingsPage.js:535
 msgid "Both Username Or Email Address"
 msgstr "Ambos Nome de Usuário ou Endereço de E-mail"
 
-#: classes/traits/loginpress-settings-trait.php:449
-#: build/index.js:1
-#: src/SettingsPage.js:506
+#: classes/traits/loginpress-settings-trait.php:491
+#: src/SettingsPage.js:536
 msgid "Only Username"
 msgstr "Apenas Nome de Usuário"
 
-#: classes/traits/loginpress-settings-trait.php:450
-#: build/index.js:1
-#: src/SettingsPage.js:507
+#: classes/traits/loginpress-settings-trait.php:492
+#: src/SettingsPage.js:537
 msgid "Only Email Address"
 msgstr "Apenas Endereço de E-mail"
 
-#: classes/traits/loginpress-settings-trait.php:455
-#: build/index.js:1
-#: src/SettingsPage.js:583
+#: classes/traits/loginpress-settings-trait.php:497
+#: src/SettingsPage.js:555
 msgid "Enable PCI Compliance"
 msgstr "Habilitar Conformidade com PCI"
 
+#: classes/traits/loginpress-settings-trait.php:500
 #. translators: Enable PCI Compliance.
-#: classes/traits/loginpress-settings-trait.php:458
 msgid "Enable to add %1$sPCI Compliance%2$s to WordPress Login Forms."
-msgstr "Habilitar para adicionar %1$sConformidade com PCI%2$s aos Formulários de Login do WordPress."
+msgstr ""
+"Habilitar para adicionar %1$sConformidade com PCI%2$s aos Formulários de "
+"Login do WordPress."
 
-#: classes/traits/loginpress-settings-trait.php:466
+#: classes/traits/loginpress-settings-trait.php:508
 msgid "Reset customizer settings"
 msgstr "Redefinir configurações do personalizador"
 
+#: classes/traits/loginpress-settings-trait.php:511
 #. translators: Reset customizer settings.
-#: classes/traits/loginpress-settings-trait.php:469
-msgid "Enable to reset customizer settings.%1$sNote: All your customization will be reverted back to the LoginPress default theme.%2$s"
-msgstr "Habilitar para redefinir as configurações do personalizador.%1$sNota: Todas as suas personalizações serão revertidas para o tema padrão do LoginPress.%2$s"
+msgid ""
+"Enable to reset customizer settings.%1$sNote: All your customization will "
+"be reverted back to the LoginPress default theme.%2$s"
+msgstr ""
+"Habilitar para redefinir as configurações do personalizador.%1$sNota: Todas "
+"as suas personalizações serão revertidas para o tema padrão do "
+"LoginPress.%2$s"
 
-#: classes/traits/loginpress-settings-trait.php:536
-#: build/index.js:1
-#: src/SettingsPage.js:616
+#: classes/traits/loginpress-settings-trait.php:528
+#: src/SettingsPage.js:845
+msgid "Register Form"
+msgstr "Formulário de Registro"
+
+#: classes/traits/loginpress-settings-trait.php:529
+msgid "Password Reset Form"
+msgstr "Formulário de Redefinição de Senha"
+
+#: classes/traits/loginpress-settings-trait.php:534
+#: src/SettingsPage.js:849
+msgid "WooCommerce Reset Form"
+msgstr "Formulário de Redefinição do WooCommerce"
+
+#: classes/traits/loginpress-settings-trait.php:575
+#: src/SettingsPage.js:905
 msgid "Lost Password URL"
 msgstr "URL de Senha Perdida"
 
-#: classes/traits/loginpress-settings-trait.php:537
-#: build/index.js:1
-#: src/SettingsPage.js:619
-msgid "Use WordPress default lost password URL instead of WooCommerce custom lost password URL."
-msgstr "Usar a URL padrão de senha perdida do WordPress em vez da URL de senha perdida personalizada do WooCommerce."
+#: classes/traits/loginpress-settings-trait.php:576
+#: src/SettingsPage.js:908
+msgid ""
+"Use WordPress default lost password URL instead of WooCommerce custom lost "
+"password URL."
+msgstr ""
+"Usar a URL padrão de senha perdida do WordPress em vez da URL de senha "
+"perdida personalizada do WooCommerce."
 
-#: classes/traits/loginpress-settings-trait.php:557
-#: build/index.js:1
-#: src/SettingsPage.js:604
+#: classes/traits/loginpress-settings-trait.php:596
+#: src/SettingsPage.js:545
 msgid "Language Switcher"
 msgstr "Alternador de Idioma"
 
+#: classes/traits/loginpress-settings-trait.php:599
 #. translators: Custom Password Fields.
-#: classes/traits/loginpress-settings-trait.php:560
 msgid "Enable to remove %1$sLanguage Switcher Dropdown%2$s on Login Forms."
-msgstr "Ativar para remover %1$sDropdown do Alternador de Idioma%2$s nos Formulários de Login."
+msgstr ""
+"Ativar para remover %1$sDropdown do Alternador de Idioma%2$s nos "
+"Formulários de Login."
 
-#: include/class-loginpress-domains.php:95
-msgid "Please enter a valid email address."
-msgstr "Por favor, insira um endereço de e-mail válido."
-
-#: include/class-loginpress-domains.php:104
-#: include/class-loginpress-domains.php:110
+#: include/class-loginpress-domains.php:239
+#: include/class-loginpress-domains.php:279
+#: include/class-loginpress-domains.php:378
+#: include/class-loginpress-domains.php:399
+#: include/class-loginpress-domains.php:414
+#: include/class-loginpress-domains.php:459
 msgid "Registration from this domain is not allowed."
 msgstr "Registro deste domínio não é permitido."
 
-#: include/class-loginpress-domains.php:161
-#: include/class-loginpress-domains.php:169
-msgid "<strong>ERROR:</strong> Registration from this domain is not allowed."
-msgstr "<strong>ERRO:</strong> Registro deste domínio não é permitido."
+#: include/class-loginpress-domains.php:275
+#: include/class-loginpress-domains.php:460
+msgid "Please enter a valid email address."
+msgstr "Por favor, insira um endereço de e-mail válido."
 
+#: include/class-loginpress-domains.php:382
+msgid "Error:"
+msgstr "Erro:"
+
+#: include/class-loginpress-domains.php:434
+msgid "<b>Error:</b> Registration from this domain is not allowed."
+msgstr "<b>Erro:</b> Registro deste domínio não é permitido."
+
+#: include/class-loginpress-page-create.php:90
 #. translators: 1: Name of this plugin.
-#: include/class-loginpress-page-create.php:89
-msgid "<p>This page is used by %1$s to preview the login page in the Customizer.</p>"
-msgstr "<p>Esta página é usada por %1$s para visualizar a página de login no Personalizador.</p>"
+msgid ""
+"<p>This page is used by %1$s to preview the login page in the "
+"Customizer.</p>"
+msgstr ""
+"<p>Esta página é usada por %1$s para visualizar a página de login no "
+"Personalizador.</p>"
 
-#: include/class-loginpress-static-addons.php:143
-msgid "Login Logout Menu is a handy plugin which allows you to add login, logout, register and profile menu items in your selected menu."
-msgstr "O Menu de Login e Logout é um plugin útil que permite adicionar itens de menu de login, logout, registro e perfil no seu menu selecionado."
+#: include/class-loginpress-static-addons.php:133
+msgid ""
+"Login Logout Menu is a handy plugin which allows you to add login, logout, "
+"register and profile menu items in your selected menu."
+msgstr ""
+"O Menu de Login e Logout é um plugin útil que permite adicionar itens de "
+"menu de login, logout, registro e perfil no seu menu selecionado."
 
 #: include/class-remote-notification-client.php:138
 #: include/class-remote-notification-client.php:150
+#: include/class-remote-notification-client.php:163
 msgid "Cheatin&#8217; huh?"
 msgstr "Trapaceando&#8217; né?"
 
-#: include/class-remote-notification-client.php:365
+#: include/class-remote-notification-client.php:378
 msgid "Dismiss notification"
 msgstr "Descartar notificação"
 
-#: include/customizer-strings.php:14
+#: include/customizer-strings.php:18
 msgid "Logo Width:"
 msgstr "Largura do Logo:"
 
-#: include/customizer-strings.php:14
+#: include/customizer-strings.php:18
 msgid "Logo Height:"
 msgstr "Altura do Logo:"
 
-#: include/customizer-strings.php:14
+#: include/customizer-strings.php:18
 msgid "Space Bottom:"
 msgstr "Espaço Inferior:"
 
-#: include/customizer-strings.php:46
+#: include/customizer-strings.php:50
 msgid "Input Fields:"
 msgstr "Campos de Entrada:"
 
-#: include/customizer-strings.php:47
+#: include/customizer-strings.php:51
 msgid "Input Field Labels:"
 msgstr "Rótulos dos Campos de Entrada:"
 
-#: include/customizer-strings.php:48
+#: include/customizer-strings.php:52
 msgid "Login Form:"
 msgstr "Formulário de Login:"
 
-#: include/customizer-strings.php:49
+#: include/customizer-strings.php:53
 msgid "Lost Your Password Text"
 msgstr "Texto de Esqueceu Sua Senha"
 
-#: include/customizer-strings.php:50
+#: include/customizer-strings.php:54
 msgid "Back To Site Text"
 msgstr "Texto Voltar ao Site"
 
-#: include/customizer-strings.php:51
+#: include/customizer-strings.php:55
 msgid "LoginPress Footer Text"
 msgstr "Texto do Rodapé do LoginPress"
 
-#: include/customizer-strings.php:52
+#: include/customizer-strings.php:56
 msgid "Background Image"
 msgstr "Imagem de Fundo"
 
-#: include/customizer-strings.php:53
+#: include/customizer-strings.php:57
 msgid "Background Video"
 msgstr "Vídeo de Fundo"
 
-#: include/customizer-strings.php:54
+#: include/customizer-strings.php:58
 msgid "Form Logo"
 msgstr "Logotipo do Formulário"
 
-#: include/customizer-strings.php:55
+#: include/customizer-strings.php:59
 msgid "Login Page Meta"
 msgstr "Meta da Página de Login"
 
-#: include/customizer-strings.php:59
-msgid "This section helps you to easily Customize the login form input field elements."
-msgstr "Esta seção ajuda você a personalizar facilmente os elementos do campo de entrada do formulário de login."
-
-#: include/customizer-strings.php:60
-msgid "This section helps you to easily Customize the login form input field labels."
-msgstr "Esta seção ajuda você a personalizar facilmente os rótulos dos campos do formulário de login."
-
-#: include/customizer-strings.php:61
-msgid "This section helps you to easily Customize the login form elements whether they are form labels, fields or backgrounds."
-msgstr "Esta seção ajuda você a personalizar facilmente os elementos do formulário de login, sejam rótulos, campos ou fundos."
-
-#: include/customizer-strings.php:62
-msgid " Customize the \"Lost your password\" and \"Register\" text section under the form."
-msgstr "Personalize a seção de texto \"Esqueceu sua senha\" e \"Registrar\" abaixo do formulário."
-
 #: include/customizer-strings.php:63
+msgid ""
+"This section helps you to easily Customize the login form input field "
+"elements."
+msgstr ""
+"Esta seção ajuda você a personalizar facilmente os elementos do campo de "
+"entrada do formulário de login."
+
+#: include/customizer-strings.php:64
+msgid ""
+"This section helps you to easily Customize the login form input field "
+"labels."
+msgstr ""
+"Esta seção ajuda você a personalizar facilmente os rótulos dos campos do "
+"formulário de login."
+
+#: include/customizer-strings.php:65
+msgid ""
+"This section helps you to easily Customize the login form elements whether "
+"they are form labels, fields or backgrounds."
+msgstr ""
+"Esta seção ajuda você a personalizar facilmente os elementos do formulário "
+"de login, sejam rótulos, campos ou fundos."
+
+#: include/customizer-strings.php:66
+msgid ""
+" Customize the \"Lost your password\" and \"Register\" text section under "
+"the form."
+msgstr ""
+"Personalize a seção de texto \"Esqueceu sua senha\" e \"Registrar\" abaixo "
+"do formulário."
+
+#: include/customizer-strings.php:67
 msgid "Customize the \"Back to\" text section under the form."
 msgstr "Personalize a seção de texto \"Voltar para\" abaixo do formulário."
 
-#: include/customizer-strings.php:64
-msgid "Customize the copyright note and branding sections at the footer of login page."
-msgstr "Personalize a nota de copyright e as seções de branding no rodapé da página de login."
+#: include/customizer-strings.php:68
+msgid ""
+"Customize the copyright note and branding sections at the footer of login "
+"page."
+msgstr ""
+"Personalize a nota de copyright e as seções de branding no rodapé da página "
+"de login."
 
-#: include/customizer-strings.php:65
+#: include/customizer-strings.php:69
 msgid "Customize the background Image."
 msgstr "Personalize a Imagem de fundo."
 
-#: include/customizer-strings.php:66
+#: include/customizer-strings.php:70
 msgid "Customize the background Video."
 msgstr "Personalize o Vídeo de fundo."
 
-#: include/customizer-strings.php:67
+#: include/customizer-strings.php:71
 msgid "Customize the form logo."
 msgstr "Personalize o logo do formulário."
 
-#: include/customizer-strings.php:68
+#: include/customizer-strings.php:72
 msgid "Customize the login page meta tags."
 msgstr "Personalize as meta tags da página de login."
 
-#: include/customizer-strings.php:69
+#: include/customizer-strings.php:73
 msgid "Customize the Random background images."
 msgstr "Personalize as imagens de fundo aleatórias."
 
-#: include/customizer-strings.php:82
+#: include/customizer-strings.php:86
 msgid "Form Width:"
 msgstr "Largura do Formulário:"
 
-#: include/customizer-strings.php:83
+#: include/customizer-strings.php:87
 msgid "Form Minimum Height:"
 msgstr "Altura Mínima do Formulário:"
 
-#: include/customizer-strings.php:84
+#: include/customizer-strings.php:88
 msgid "Form Radius:"
 msgstr "Raio do Formulário:"
 
-#: include/customizer-strings.php:85
+#: include/customizer-strings.php:89
 msgid "Form Shadow:"
 msgstr "Sombra do Formulário:"
 
-#: include/customizer-strings.php:86
+#: include/customizer-strings.php:90
 msgid "Form Shadow Opacity:"
 msgstr "Opacidade da Sombra do Formulário:"
 
-#: include/customizer-strings.php:87
+#: include/customizer-strings.php:91
 msgid "Input Text Field Width:"
 msgstr "Largura do Campo de Texto:"
 
-#: include/customizer-strings.php:88
+#: include/customizer-strings.php:92
 msgid "Input Text Field Radius:"
 msgstr "Raio do Campo de Texto:"
 
-#: include/customizer-strings.php:89
+#: include/customizer-strings.php:93
 msgid "Input Text Field Shadow:"
 msgstr "Sombra do Campo de Texto de Entrada:"
 
-#: include/customizer-strings.php:90
+#: include/customizer-strings.php:94
 msgid "Input Text Field Shadow Opacity:"
 msgstr "Opacidade da Sombra do Campo de Texto de Entrada:"
 
-#: include/customizer-strings.php:91
+#: include/customizer-strings.php:95
 msgid "Input Field Label Font Size:"
 msgstr "Tamanho da Fonte do Rótulo do Campo de Entrada:"
 
-#: include/customizer-strings.php:92
+#: include/customizer-strings.php:96
 msgid "Remember Me Font Size:"
 msgstr "Tamanho da Fonte \"Lembrar-me\":"
 
-#: include/customizer-strings.php:167
+#: include/customizer-strings.php:173
 msgid "Form Background Color:"
 msgstr "Cor de Fundo do Formulário:"
 
-#: include/customizer-strings.php:168
+#: include/customizer-strings.php:174
 msgid "Input Field Background Color:"
 msgstr "Cor de Fundo do Campo de Entrada:"
 
-#: include/customizer-strings.php:169
+#: include/customizer-strings.php:175
 msgid "Input Field Text Color:"
 msgstr "Cor do Texto do Campo de Entrada:"
 
-#: include/customizer-strings.php:170
+#: include/customizer-strings.php:176
 msgid "Password Eye Icon & checkbox color:"
 msgstr "Cor do Ícone do Olho da Senha & checkbox:"
 
-#: include/customizer-strings.php:171
+#: include/customizer-strings.php:177
 msgid "Input Field Label Color:"
 msgstr "Cor do Rótulo do Campo de Entrada:"
 
-#: include/customizer-strings.php:172
+#: include/customizer-strings.php:178
 msgid "Remember me Label Color:"
 msgstr "Cor do Rótulo \"Lembrar-me\":"
 
-#: include/customizer-strings.php:179
+#: include/customizer-strings.php:185
 msgid "Border (Example: 2px dotted black):"
 msgstr "Borda (Exemplo: 2px pontilhada preta):"
 
-#: include/customizer-strings.php:181
+#: include/customizer-strings.php:187
 msgid "Username Label:"
 msgstr "Rótulo de Nome de Usuário:"
 
-#: include/customizer-strings.php:182
+#: include/customizer-strings.php:188
 msgid "Password Label:"
 msgstr "Rótulo de Senha:"
 
-#: include/customizer-strings.php:196
+#: include/customizer-strings.php:202
 msgid "Button Color:"
 msgstr "Cor do Botão:"
 
-#: include/customizer-strings.php:197
+#: include/customizer-strings.php:203
 msgid "Button Border Color:"
 msgstr "Cor da Borda do Botão:"
 
-#: include/customizer-strings.php:198
+#: include/customizer-strings.php:204
 msgid "Button Color (Hover):"
 msgstr "Cor do Botão (Hover):"
 
-#: include/customizer-strings.php:199
+#: include/customizer-strings.php:205
 msgid "Button Border (Hover):"
 msgstr "Borda do Botão (Hover):"
 
-#: include/customizer-strings.php:200
+#: include/customizer-strings.php:206
 msgid "Button Box Shadow:"
 msgstr "Sombra da Caixa do Botão:"
 
-#: include/customizer-strings.php:201
+#: include/customizer-strings.php:207
 msgid "Button Text Color:"
 msgstr "Cor do Texto do Botão:"
 
-#: include/customizer-strings.php:202
+#: include/customizer-strings.php:208
 msgid "Button Text Color (Hover):"
 msgstr "Cor do Texto do Botão (Hover):"
 
-#: include/customizer-strings.php:207
+#: include/customizer-strings.php:213
 msgid "Button Size:"
 msgstr "Tamanho do Botão:"
 
-#: include/customizer-strings.php:207
+#: include/customizer-strings.php:213
 msgid "Button Top Padding:"
 msgstr "Espaçamento Superior do Botão:"
 
-#: include/customizer-strings.php:207
+#: include/customizer-strings.php:213
 msgid "Button Bottom Padding:"
 msgstr "Espaçamento Inferior do Botão:"
 
-#: include/customizer-strings.php:207
+#: include/customizer-strings.php:213
 msgid "Radius:"
 msgstr "Raio:"
 
-#: include/customizer-strings.php:207
+#: include/customizer-strings.php:213
 msgid "Shadow:"
 msgstr "Sombra:"
 
-#: include/customizer-strings.php:207
+#: include/customizer-strings.php:213
 msgid "Shadow Opacity:"
 msgstr "Opacidade da Sombra:"
 
-#: include/customizer-strings.php:207
+#: include/customizer-strings.php:213
 msgid "Text Size:"
 msgstr "Tamanho do Texto:"
 
+#: include/customizer-strings.php:308
 #. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: include/customizer-strings.php:287
-msgid "%1$sError:%2$s The email address isn't correct."
-msgstr "%1$sErro:%2$s O endereço de e-mail não está correto."
-
-#. translators: 1: Opening strong tag, 2: Closing strong tag.
-#: include/customizer-strings.php:302
 msgid "%1$sError:%2$s Invalid Email Address."
 msgstr "%1$sErro:%2$s Endereço de E-mail Inválido."
 
-#: include/customizer-strings.php:310
+#: include/customizer-strings.php:316
 msgid "Incorrect Username Message:"
 msgstr "Mensagem de Nome de Usuário Incorreto:"
 
-#: include/customizer-strings.php:311
+#: include/customizer-strings.php:317
 msgid "Incorrect Password Message:"
 msgstr "Mensagem de Senha Incorreta:"
 
-#: include/customizer-strings.php:312
+#: include/customizer-strings.php:318
 msgid "Empty Username Message:"
 msgstr "Mensagem de Nome de Usuário Vazio:"
 
-#: include/customizer-strings.php:313
+#: include/customizer-strings.php:319
 msgid "Empty Password Message:"
 msgstr "Mensagem de Senha Vazia:"
 
-#: include/customizer-strings.php:314
+#: include/customizer-strings.php:320
 msgid "Invalid Email Message:"
 msgstr "Mensagem de Email Inválido:"
 
-#: include/customizer-strings.php:315
+#: include/customizer-strings.php:321
 msgid "Empty Email Message:"
 msgstr "Mensagem de Email Vazio:"
 
-#: include/customizer-strings.php:316
+#: include/customizer-strings.php:322
 msgid "Username Already Exist Message:"
 msgstr "Mensagem de Nome de Usuário Já Existe:"
 
-#: include/customizer-strings.php:317
+#: include/customizer-strings.php:323
 msgid "Email Already Exist Message:"
 msgstr "Mensagem de Email Já Existe:"
 
-#: include/customizer-strings.php:318
+#: include/customizer-strings.php:324
 msgid "Forget Password Message:"
 msgstr "Mensagem de Esqueci a Senha:"
 
-#: include/customizer-strings.php:319
+#: include/customizer-strings.php:325
 msgid "Login with Email Message:"
 msgstr "Mensagem de Login com Email:"
 
-#: include/customizer-strings.php:320
+#: include/customizer-strings.php:326
 msgid "Passwords Don't match:"
 msgstr "As senhas não coincidem:"
 
-#: include/customizer-strings.php:334
+#: include/customizer-strings.php:340
 msgid "Welcome Message on Lost Password:"
 msgstr "Mensagem de Boas-Vindas na Senha Perdida:"
 
-#: include/customizer-strings.php:335
+#: include/customizer-strings.php:341
 msgid "Welcome Message on Login Page:"
 msgstr "Mensagem de Boas-Vindas na Página de Login:"
 
-#: include/customizer-strings.php:336
+#: include/customizer-strings.php:342
 msgid "Welcome Message on Registration:"
 msgstr "Mensagem de Boas-Vindas no Registro:"
 
-#: include/customizer-strings.php:337
+#: include/customizer-strings.php:343
 msgid "Logout Message:"
 msgstr "Mensagem de Logout:"
 
-#: include/customizer-strings.php:338
+#: include/customizer-strings.php:344
 msgid "Message Field Border: ( Example: 1px solid #00a0d2; )"
 msgstr "Borda do Campo da Mensagem: ( Exemplo: 1px sólido #00a0d2; )"
 
 #: include/loginpress-import-export.php:23
-msgid "Import/Export your LoginPress Settings for/from other sites. This will export/import all the settings including Customizer settings as well."
-msgstr "Importe/Exporte suas Configurações do LoginPress para/de outros sites. Isso irá exportar/importar todas as configurações, incluindo as configurações do Personalizador também."
+msgid ""
+"Import/Export your LoginPress Settings for/from other sites. This will "
+"export/import all the settings including Customizer settings as well."
+msgstr ""
+"Importe/Exporte suas Configurações do LoginPress para/de outros sites. Isso "
+"irá exportar/importar todas as configurações, incluindo as configurações do "
+"Personalizador também."
 
 #: include/loginpress-import-export.php:30
 msgid "Import Settings:"
@@ -2063,61 +2830,8 @@ msgstr "Configurações do LoginPress Exportadas com Sucesso!"
 msgid "Export LoginPress Settings."
 msgstr "Exportar Configurações do LoginPress."
 
-#: include/loginpress-optin-form.php:466
-msgid "Welcome to LoginPress"
-msgstr "Bem-vindo ao LoginPress"
-
-#. translators: 1: Opt-in disclaimer.
-#: include/loginpress-optin-form.php:475
-msgid "%1$s Hey %2$s,  %4$s If you opt-in some data about your installation of LoginPress will be sent to WPBrigade.com (This doesn't include stats)%4$s and You will receive new feature updates, security notifications etc %5$sNo Spam, I promise.%6$s %4$s%4$s Help us %7$sImprove LoginPress%8$s %4$s %4$s "
-msgstr "%1$s Olá %2$s,  %4$s Se você optar, alguns dados sobre sua instalação do LoginPress serão enviados para WPBrigade.com (Isso não inclui estatísticas)%4$s e você receberá novas atualizações de recursos, notificações de segurança, etc %5$sSem Spam, eu prometo.%6$s %4$s%4$s Ajude-nos %7$sMelhorar o LoginPress%8$s %4$s %4$s "
-
-#: include/loginpress-optin-form.php:485
-msgid "Allow and Continue  "
-msgstr "Permitir e Continuar  "
-
-#: include/loginpress-optin-form.php:486
-msgid "Skip This Step"
-msgstr "Pular esta Etapa"
-
-#: include/loginpress-optin-form.php:488
-msgid "What permissions are being granted?"
-msgstr "Quais permissões estão sendo concedidas?"
-
-#: include/loginpress-optin-form.php:490
-msgid "Your Website Overview"
-msgstr "Visão Geral do Seu Site"
-
-#: include/loginpress-optin-form.php:491
-msgid "Your Site URL, WordPress & PHP version, plugins & themes. This data lets us make sure this plugin always stays compatible with the most popular plugins and themes."
-msgstr "A URL do seu site, versão do WordPress & PHP, plugins & temas. Esses dados nos permitem garantir que este plugin permaneça sempre compatível com os plugins e temas mais populares."
-
-#: include/loginpress-optin-form.php:493
-msgid "Your Profile Overview"
-msgstr "Visão Geral do Seu Perfil"
-
-#: include/loginpress-optin-form.php:494
-msgid "Your name and email address."
-msgstr "Seu nome e endereço de e-mail."
-
-#: include/loginpress-optin-form.php:496
-msgid "Admin Notices"
-msgstr "Notificações do Admin"
-
-#: include/loginpress-optin-form.php:497
-msgid "Updates, Announcement, Marketing. No Spam, I promise."
-msgstr "Atualizações, Anúncio, Marketing. Sem spam, eu prometo."
-
-#: include/loginpress-optin-form.php:499
-msgid "Plugin Actions"
-msgstr "Ações do Plugin"
-
-#: include/loginpress-optin-form.php:500
-msgid "Active, Deactive, Uninstallation and How you use this plugin's features and settings. This is limited to usage data. It does not include any of your sensitive LoginPress data, such as traffic. This data helps us learn which features are most popular, so we can improve the plugin further."
-msgstr "Ativo, Inativo, Desinstalação e como você usa os recursos e configurações deste plugin. Isso é limitado a dados de uso. Não inclui nenhum dos seus dados sensíveis do LoginPress, como tráfego. Esses dados nos ajudam a descobrir quais recursos são mais populares, para que possamos melhorar ainda mais o plugin."
-
-#. translators: Invalid code.
 #: include/loginpress-remote-notification-trait.php:205
+#. translators: Invalid code.
 msgid "The server response was invalid (code %s)"
 msgstr "A resposta do servidor foi inválida (código %s)"
 
@@ -2129,149 +2843,1261 @@ msgstr "A resposta do servidor está vazia"
 msgid "Cannot decode the response content"
 msgstr "Não é possível decodificar o conteúdo da resposta"
 
-#: include/privacy-policy.php:32
+#: include/loginpress-utilities.php:746
+#: src/SettingsLoad.js:81
+msgid "Select and block users from certain countries."
+msgstr "Selecione e bloqueie usuários de certos países."
+
+#: include/loginpress-utilities.php:888
+#: src/SettingsLoad.js:230
+#: src/SettingsLoad.js:460
+msgid "License Manager"
+msgstr "Gerenciador de Licenças"
+
+#: include/loginpress-utilities.php:891
+msgid "Activate your license to get automatic plugin updates and premium support."
+msgstr ""
+"Ative sua licença para obter atualizações automáticas de plugins e suporte "
+"premium."
+
+#: include/loginpress-utilities.php:1490
+msgid ""
+"LoginPress detected that your site is behind a proxy or CDN, so it turned "
+"on \"Trust Proxy IP Headers\". Limit Login Attempts, Hide Login, Block by "
+"Country and Auto Login keep seeing the real IP of each visitor, as before "
+"the update."
+msgstr ""
+"LoginPress detectou que seu site está atrás de um proxy ou CDN, então "
+"ativou \"Confiar nos Cabeçalhos de IP do Proxy\". Limitar Tentativas de "
+"Login, Ocultar Login, Bloquear por País e Login Automático continuam vendo "
+"o IP real de cada visitante, como antes da atualização."
+
+#: include/loginpress-utilities.php:1491
+msgid "Review setting"
+msgstr "Revisar configuração"
+
+#: include/loginpress-utilities.php:1493
+#: src/SettingField.js:300
+#: src/SettingField.js:318
+#: src/SettingField.js:333
+#: src/SettingsPage.js:929
+msgid "Dismiss"
+msgstr "Dispensar"
+
+#: include/loginpress-utilities.php:1711
+#. translators: %s: site homepage URL
+msgid "Homepage/Frontpage (%s)"
+msgstr "Página Inicial/Frontpage (%s)"
+
+#: include/loginpress-utilities.php:1714
+msgid "Site"
+msgstr "Site"
+
+#: include/privacy-policy.php:33
 msgid "%1$sPrivacy Policy%2$s."
 msgstr "%1$sPolítica de Privacidade%2$s."
 
-#: include/privacy-policy.php:53
+#: include/privacy-policy.php:54
 msgid "ERROR: Please accept the privacy policy."
 msgstr "ERRO: Por favor, aceite a política de privacidade."
 
-#: js/script-login.php:38
+#: include/template-loginpress.php:28
+msgid "Login preview link expired. Refresh the LoginPress dashboard and try again."
+msgstr ""
+"O link de visualização de login expirou. Atualize o painel do LoginPress e "
+"tente novamente."
+
+#: include/template-loginpress.php:29
+msgid "Preview unavailable"
+msgstr "Visualização indisponível"
+
+#: js/script-login.php:35
 msgid "Caps Lock is on"
 msgstr "Caps Lock está ativado"
 
-#: lib/wpb-sdk/views/wpb-debug.php:17
-msgid "You do not have permission to access this page."
-msgstr "Você não tem permissão para acessar esta página."
-
-#: lib/wpb-sdk/views/wpb-debug.php:25
-msgid "Debug mode is not enabled."
-msgstr "O modo de depuração não está ativado."
-
-#: lib/wpb-sdk/views/wpb-debug.php:218
-msgid "Successfully set the option."
-msgstr "Opção definida com sucesso."
-
-#: lib/wpb-sdk/views/wpb-debug.php:219
-msgid "Option not set. Name must start with wpb_."
-msgstr "Opção não definida. O nome deve começar com wpb_."
-
-#: lib/wpb-sdk/views/wpb-debug.php:231
-msgid "Admin-only debug page."
-msgstr "Página de depuração apenas para administradores."
-
-#: lib/wpb-sdk/views/wpb-debug.php:232
-msgid "This page shows sensitive data (keys, paths, user info). Do not share screenshots or leave unattended."
-msgstr "Esta página mostra dados sensíveis (chaves, caminhos, informações do usuário). Não compartilhe capturas de tela ou deixe sem supervisão."
-
-#: lib/wpb-sdk/views/wpb-debug.php:235
-msgid "Actions"
-msgstr "Ações"
-
-#: lib/wpb-sdk/views/wpb-debug.php:292
-msgid "Set DB Option"
-msgstr "Definir Opção de DB"
-
-#: lib/wpb-sdk/views/wpb-debug.php:296
-msgid "Option Name (must start with wpb_):"
-msgstr "Nome da Opção (deve começar com wpb_):"
-
-#. translators: Product name
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:110
-msgid "Quick feedback about %s"
-msgstr "Feedback rápido sobre %s"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:113
-msgid "If you have a moment, please let us know why you are deactivating:"
-msgstr "Se você tiver um momento, por favor nos avise por que está desativando:"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:118
-msgid "I only needed the plugin for a short period"
-msgstr "Eu só precisei do plugin por um curto período"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:125
-msgid "I found a better plugin"
-msgstr "Eu encontrei um plugin melhor"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:129
-msgid "Kindly tell us the name of plugin"
-msgstr "Por favor, nos diga o nome do plugin"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:130
-msgid "What's the plugin's name?"
-msgstr "Qual é o nome do plugin?"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:136
-msgid "The plugin broke my site"
-msgstr "O plugin quebrou meu site"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:143
-msgid "The plugin suddenly stopped working"
-msgstr "O plugin parou de funcionar de repente"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:150
-msgid "I no longer need the plugin"
-msgstr "Não preciso mais do plugin"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:157
-msgid "It's a temporary deactivation. I'm just debugging an issue."
-msgstr "É uma desativação temporária. Estou apenas depurando um problema."
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:164
-msgid "Other"
-msgstr "Outro"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:168
-msgid "Kindly tell us the reason so we can improve."
-msgstr "Por favor, nos diga o motivo para que possamos melhorar."
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:169
-msgid "Would you like to share what's other reason?"
-msgstr "Você gostaria de compartilhar qual é o outro motivo?"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:177
-msgid "Anonymous feedback"
-msgstr "Feedback anônimo"
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:184
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: loginpress.php:695
+#: loginpress.php:1038
 msgid "Vote!"
 msgstr "Vote!"
 
-#: loginpress.php:698
+#: loginpress.php:1041
 msgid "Rate"
 msgstr "Avaliar"
 
-#: classes/customizer/class-loginpress-customizer.php:270
+#: src/addons/AddonCard.js:193
+#. translators: %s: add-on title
+msgid "Activating %s…"
+msgstr "Ativando %s…"
+
+#: src/addons/AddonCard.js:198
+#. translators: %s: add-on title
+msgid "Deactivating %s…"
+msgstr "Desativando %s…"
+
+#: src/addons/AddonCard.js:268
+msgid "Something went wrong. Please try again."
+msgstr "Algo deu errado. Por favor, tente novamente."
+
+#: src/addons/AddonsPage.js:27
+#: src/settings.js:98
+msgid "Add-ons could not be loaded. Please refresh this page."
+msgstr "Os complementos não puderam ser carregados. Por favor, atualize esta página."
+
+#: src/components/AutoLoginDonutChart.jsx:45
+msgid "Enabled Links"
+msgstr "Links Ativados"
+
+#: src/components/AutoLoginDonutChart.jsx:46
+msgid "Expired Links"
+msgstr "Links Expirados"
+
+#: src/components/AutoLoginDonutChart.jsx:47
+msgid "Disabled Links"
+msgstr "Links Desativados"
+
+#: src/components/AutoLoginDonutChart.jsx:88
+msgid "No data"
+msgstr "Sem dados"
+
+#: src/components/AutoLoginDonutChart.jsx:97
+msgid "Total auto-login"
+msgstr "Total de login automático"
+
+#: src/components/CustomizerthemeWidet.jsx:208
+msgid "Customize Your Current Theme"
+msgstr "Personalize Seu Tema Atual"
+
+#: src/components/DashboardAddonPromo.jsx:19
+msgid "Enable CAPTCHA"
+msgstr "Ativar CAPTCHA"
+
+#: src/components/DashboardAddonPromo.jsx:25
+msgid "Enable Add-on"
+msgstr "Ativar Complemento"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:60
+#: src/components/DashboardWidget.jsx:209
+msgid "Drag to reorder"
+msgstr "Arraste para reordenar"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:71
+#: src/components/DashboardWidget.jsx:219
+msgid "Card width"
+msgstr "Largura do cartão"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:88
+msgid "Move up"
+msgstr "Mover para cima"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:97
+msgid "Move down"
+msgstr "Mover para baixo"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:143
+#: src/components/DashboardClassicLayoutPanel.jsx:168
+#: src/components/DashboardResetConfirmDialog.jsx:50
+msgid "Close"
+msgstr "Fechar"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:162
+msgid "Customize Dashboard Layout"
+msgstr "Personalizar Layout do Painel"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:174
+msgid "Reorder widgets and set card widths. Changes save automatically."
+msgstr ""
+"Reordene os widgets e defina as larguras dos cartões. As alterações são "
+"salvas automaticamente."
+
+#: src/components/DashboardClassicLayoutPanel.jsx:212
+#: src/components/DashboardLayoutControls.jsx:34
+#: src/components/DashboardResetConfirmDialog.jsx:14
+msgid "Reset to Default"
+msgstr "Redefinir para Padrão"
+
+#: src/components/DashboardClassicLayoutPanel.jsx:219
+msgid "Done"
+msgstr "Concluído"
+
+#: src/components/DashboardLayoutControls.jsx:24
+msgid "Customize Layout"
+msgstr "Personalizar Layout"
+
+#: src/components/DashboardLayoutControls.jsx:42
+msgid "Dashboard view mode"
+msgstr "Modo de visualização do Painel"
+
+#: src/components/DashboardLayoutControls.jsx:53
+msgid "Classic View"
+msgstr "Visualização Clássica"
+
+#: src/components/DashboardLayoutControls.jsx:64
+msgid "Visual Builder"
+msgstr "Construtor Visual"
+
+#: src/components/DashboardProUnavailable.jsx:6
+msgid ""
+"This Pro dashboard chart is not available because the LoginPress Pro "
+"dashboard bundle did not load."
+msgstr ""
+"Este gráfico do painel Pro não está disponível porque o pacote do painel "
+"LoginPress Pro não foi carregado."
+
+#: src/components/DashboardResetConfirmDialog.jsx:15
+msgid "Reset the dashboard layout to the default settings?"
+msgstr "Redefinir o layout do painel para as configurações padrão?"
+
+#: src/components/DashboardResetConfirmDialog.jsx:16
+msgid "Reset Layout"
+msgstr "Redefinir Layout"
+
+#: src/components/DashboardResetConfirmDialog.jsx:83
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/components/DashboardWidget.jsx:245
+msgid "Resize card width"
+msgstr "Redimensionar largura do cartão"
+
+#: src/components/DateRangePicker.jsx:127
+msgid "From:"
+msgstr "De:"
+
+#: src/components/DateRangePicker.jsx:129
+#: src/components/DateRangePicker.jsx:149
+msgid "Select date"
+msgstr "Selecionar data"
+
+#: src/components/DateRangePicker.jsx:147
+msgid "To:"
+msgstr "Para:"
+
+#: src/components/DateRangePicker.jsx:178
+msgid "Submit"
+msgstr "Enviar"
+
+#: src/components/LoginPressDashboardWidgets.jsx:277
+msgid "CAPTCHA(s) Activated"
+msgstr "CAPTCHA(s) Ativado(s)"
+
+#: src/components/LoginPressDashboardWidgets.jsx:283
+msgid "Captcha"
+msgstr "Captcha"
+
+#: src/components/LoginPressDashboardWidgets.jsx:296
+msgid "Selected LoginPress Theme"
+msgstr "Tema LoginPress Selecionado"
+
+#: src/components/LoginPressDashboardWidgets.jsx:412
+msgid "LoginPress Dashboard"
+msgstr "Painel LoginPress"
+
+#: src/components/LoginPressDashboardWidgets.jsx:445
+msgid "Dashboard settings"
+msgstr "Configurações do painel"
+
+#: src/components/LoginPressDashboardWidgets.jsx:468
+msgid ""
+"Visual Builder is active. Drag modules to reorder, resize cards, or switch "
+"widths using the toolbar on each card."
+msgstr ""
+"O construtor visual está ativo. Arraste os módulos para reordenar, "
+"redimensionar cartões ou alternar larguras usando a barra de ferramentas em "
+"cada cartão."
+
+#: src/components/LoginPressDashboardWidgets.jsx:478
+msgid "Exit Builder"
+msgstr "Sair do Construtor"
+
+#: src/components/PasswordResetWidget.jsx:23
+msgid "Password Reset Settings"
+msgstr "Configurações de Redefinição de Senha"
+
+#: src/components/PasswordResetWidget.jsx:30
+#: src/components/PasswordResetWidget.jsx:33
+msgid "Password reset after a set duration is"
+msgstr "Redefinição de senha após um período definido é"
+
+#: src/components/PasswordResetWidget.jsx:30
+msgid "enabled"
+msgstr "ativado"
+
+#: src/components/PasswordResetWidget.jsx:33
+msgid "disabled"
+msgstr "desativado"
+
+#: src/components/PasswordResetWidget.jsx:39
+msgid "Session Expiry"
+msgstr "Expiração da Sessão"
+
+#: src/components/PasswordResetWidget.jsx:42
+msgid "The session expiration time is set to"
+msgstr "O tempo de expiração da sessão está definido para"
+
+#: src/components/PasswordResetWidget.jsx:44
+msgid "minute"
+msgstr "minuto"
+
+#: src/components/PasswordResetWidget.jsx:44
+msgid "minutes"
+msgstr "minutos"
+
+#: src/components/PasswordResetWidget.jsx:63
+msgid "No roles selected"
+msgstr "Nenhum papel selecionado"
+
+#: src/components/PasswordResetWidget.jsx:77
+msgid "View All"
+msgstr "Ver Todos"
+
+#: src/components/PasswordStrengthWidget.jsx:79
+msgid ""
+"Your password strength is excellent. Users are protected with strong "
+"requirements."
+msgstr ""
+"A força da sua senha é excelente. Os usuários estão protegidos com "
+"requisitos fortes."
+
+#: src/components/PasswordStrengthWidget.jsx:81
+msgid ""
+"Your password strength is good. A few small tweaks could make it even "
+"stronger."
+msgstr ""
+"A força da sua senha é boa. Algumas pequenas alterações poderiam torná-la "
+"ainda mais forte."
+
+#: src/components/PasswordStrengthWidget.jsx:83
+msgid ""
+"Your password strength is average. Consider tightening requirements for "
+"better security."
+msgstr ""
+"A força da sua senha é média. Considere reforçar os requisitos para melhor "
+"segurança."
+
+#: src/components/PasswordStrengthWidget.jsx:85
+msgid ""
+"Your password strength is weak. Strengthen your rules to better protect "
+"user accounts."
+msgstr ""
+"A força da sua senha é fraca. Reforce suas regras para proteger melhor as "
+"contas dos usuários."
+
+#: src/components/PasswordStrengthWidget.jsx:87
+msgid "You current password is easily guessable. Try a different one."
+msgstr "Sua senha atual é facilmente adivinhável. Tente uma diferente."
+
+#: src/components/PasswordStrengthWidget.jsx:91
+msgid ""
+"The password strength meter is disabled. Enable it in settings to improve "
+"account security."
+msgstr ""
+"O medidor de força da senha está desativado. Ative-o nas configurações para "
+"melhorar a segurança da conta."
+
+#: src/components/PasswordStrengthWidget.jsx:94
+msgid ""
+"Password strength is enabled but not applied to any forms yet. Select at "
+"least one form in settings."
+msgstr ""
+"A força da senha está ativada, mas ainda não foi aplicada a nenhum "
+"formulário. Selecione pelo menos um formulário nas configurações."
+
+#: src/components/PasswordStrengthWidget.jsx:107
+msgid "Your Password Strength"
+msgstr "A Força da Sua Senha"
+
+#: src/components/PasswordStrengthWidget.jsx:131
+msgid "Update Settings"
+msgstr "Atualizar Configurações"
+
+#: src/components/PciWidget.jsx:11
+#: src/components/PciWidget.jsx:25
+#: src/components/PciWidget.jsx:42
+#: src/SettingsPage.js:566
+msgid "PCI Compliance"
+msgstr "Conformidade PCI"
+
+#: src/components/PciWidget.jsx:24
+msgid "You have activated "
+msgstr "Você ativou "
+
+#: src/components/PciWidget.jsx:26
+msgid "."
+msgstr "."
+
+#: src/components/PciWidget.jsx:30
+msgid "Secured your website from PCI compliance violations."
+msgstr "Protegiu seu site contra violações de conformidade PCI."
+
+#: src/components/PciWidget.jsx:41
+msgid "You haven't activated "
+msgstr "Você não ativou "
+
+#: src/components/PciWidget.jsx:43
+msgid " yet."
+msgstr "ainda."
+
+#: src/components/PciWidget.jsx:47
+msgid "For security reasons, you should "
+msgstr "Por razões de segurança, você deve "
+
+#: src/components/PciWidget.jsx:48
+msgid "Activate it."
+msgstr "Ativá-lo."
+
+#: src/components/welcome/WelcomeCtaSection.jsx:20
+msgid "LoginPress customizer walkthrough"
+msgstr "Tutorial do personalizador do LoginPress"
+
+#: src/components/welcome/WelcomeCtaSection.jsx:31
+msgid "Play customizer walkthrough video"
+msgstr "Assistir ao vídeo do tutorial do personalizador"
+
+#: src/components/welcome/WelcomeCtaSection.jsx:36
+msgid "Customizer walkthrough preview"
+msgstr "Prévia do tutorial do personalizador"
+
+#: src/components/welcome/WelcomeCtaSection.jsx:48
+msgid "Build your first branded login page"
+msgstr "Crie sua primeira página de login personalizada"
+
+#: src/components/welcome/WelcomeCtaSection.jsx:50
+msgid ""
+"Start from a pre-designed template, drop in your logo and background, pick "
+"a Google Font, and preview it live (no code, no CSS)."
+msgstr ""
+"Comece a partir de um modelo pré-desenhado, adicione seu logo e fundo, "
+"escolha uma Fonte do Google e visualize ao vivo (sem código, sem CSS)."
+
+#: src/components/welcome/WelcomeCtaSection.jsx:62
+msgid "Customize"
+msgstr "Personalizar"
+
+#: src/components/welcome/WelcomeCtaSection.jsx:70
+msgid "Guided setup"
+msgstr "Configuração guiada"
+
+#: src/components/welcome/WelcomeScreen.jsx:62
+msgid ""
+"Could not save your welcome progress. Please try again or use the link "
+"below."
+msgstr ""
+"Não foi possível salvar seu progresso de boas-vindas. Por favor, tente "
+"novamente ou use o link abaixo."
+
+#: src/components/welcome/WelcomeScreen.jsx:75
+msgid "Hello"
+msgstr "Olá"
+
+#: src/components/welcome/WelcomeScreen.jsx:78
+msgid "Let's make your login page"
+msgstr "Vamos criar sua página de login"
+
+#: src/components/welcome/WelcomeScreen.jsx:79
+msgid "Yours"
+msgstr "Sua"
+
+#: src/components/welcome/WelcomeScreen.jsx:90
+msgid "Stop bots and brute-force attacks:"
+msgstr "Impedir bots e ataques de força bruta:"
+
+#: src/components/welcome/WelcomeScreen.jsx:92
+msgid "Captchas, IP Intelligence & more with Pro."
+msgstr "Captchas, Inteligência de IP e mais com o Pro."
+
+#: src/components/welcome/WelcomeScreen.jsx:125
+msgid "Continue to Settings without saving"
+msgstr "Continuar para Configurações sem salvar"
+
+#: src/components/welcome/WelcomeScreen.jsx:154
+msgid "Please wait…"
+msgstr "Por favor, aguarde…"
+
+#: src/components/welcome/WelcomeScreen.jsx:155
+msgid "Go to Settings"
+msgstr "Ir para Configurações"
+
+#: src/components/welcome/WelcomeScreen.jsx:167
+msgid "Keep me posted on new features and updates."
+msgstr "Mantenha-me informado sobre novos recursos e atualizações."
+
+#: src/components/welcome/WelcomeScreen.jsx:168
+msgid "No Spam, I promise."
+msgstr "Sem spam, eu prometo."
+
+#: src/dashboard.js:59
+msgid "The LoginPress dashboard could not be loaded. Please refresh this page."
+msgstr ""
+"O painel do LoginPress não pôde ser carregado. Por favor, atualize esta "
+"página."
+
+#: src/ErrorBoundary.js:40
+msgid "Oops! Something went wrong"
+msgstr "Ops! Algo deu errado"
+
+#: src/ErrorBoundary.js:41
+msgid "This component encountered an error. Please refresh the page."
+msgstr "Este componente encontrou um erro. Por favor, atualize a página."
+
+#: src/ErrorBoundary.js:45
+msgid "Technical Details"
+msgstr "Detalhes Técnicos"
+
+#: src/ErrorBoundary.js:59
+msgid "Refresh Page"
+msgstr "Atualizar Página"
+
+#: src/ErrorLogsViewer.js:15
+msgid "General"
+msgstr "Geral"
+
+#: src/ErrorLogsViewer.js:16
+msgid "Authentication"
+msgstr "Autenticação"
+
+#: src/ErrorLogsViewer.js:17
+msgid "CAPTCHA"
+msgstr "CAPTCHA"
+
+#: src/ErrorLogsViewer.js:19
+msgid "Limit Login"
+msgstr "Limitar Login"
+
+#: src/ErrorLogsViewer.js:21
+msgid "License"
+msgstr "Licença"
+
+#: src/ErrorLogsViewer.js:23
+msgid "Email"
+msgstr "Email"
+
+#: src/ErrorLogsViewer.js:25
+msgid "Admin JavaScript"
+msgstr "JavaScript do Admin"
+
+#: src/ErrorLogsViewer.js:27
+msgid "Block by Country"
+msgstr "Bloquear por País"
+
+#: src/ErrorLogsViewer.js:33
+msgid "Error"
+msgstr "Erro"
+
+#: src/ErrorLogsViewer.js:34
+msgid "Warning"
+msgstr "Aviso"
+
+#: src/ErrorLogsViewer.js:35
+msgid "Info"
+msgstr "Info"
+
+#: src/ErrorLogsViewer.js:39
+msgid "Delete after 1 day"
+msgstr "Excluir após 1 dia"
+
+#: src/ErrorLogsViewer.js:40
+msgid "Delete after 1 week"
+msgstr "Excluir após 1 semana"
+
+#: src/ErrorLogsViewer.js:41
+msgid "Delete after 30 days"
+msgstr "Excluir após 30 dias"
+
+#: src/ErrorLogsViewer.js:42
+msgid "Delete after 1 year"
+msgstr "Excluir após 1 ano"
+
+#: src/ErrorLogsViewer.js:46
+msgid "after 1 day"
+msgstr "após 1 dia"
+
+#: src/ErrorLogsViewer.js:47
+msgid "after 1 week"
+msgstr "após 1 semana"
+
+#: src/ErrorLogsViewer.js:48
+msgid "after 30 days"
+msgstr "após 30 dias"
+
+#: src/ErrorLogsViewer.js:49
+msgid "after 1 year"
+msgstr "após 1 ano"
+
+#: src/ErrorLogsViewer.js:162
+msgid "Failed to load error logs"
+msgstr "Falha ao carregar logs de erro"
+
+#: src/ErrorLogsViewer.js:185
+msgid "All Features"
+msgstr "Todos os Recursos"
+
+#: src/ErrorLogsViewer.js:193
+msgid "All Levels"
+msgstr "Todos os Níveis"
+
+#: src/ErrorLogsViewer.js:219
+#. translators: %s: Feature name.
+msgid "%s logs deleted successfully"
+msgstr "%s logs excluídos com sucesso"
+
+#: src/ErrorLogsViewer.js:226
+msgid "Failed to delete logs"
+msgstr "Falha ao excluir logs"
+
+#: src/ErrorLogsViewer.js:232
+msgid "Logs copied to clipboard"
+msgstr "Logs copiados para a área de transferência"
+
+#: src/ErrorLogsViewer.js:271
+msgid "Auto-delete retention updated"
+msgstr "Retenção de exclusão automática atualizada"
+
+#: src/ErrorLogsViewer.js:273
+msgid "Failed to update retention"
+msgstr "Falha ao atualizar retenção"
+
+#: src/ErrorLogsViewer.js:284
+#: src/ErrorLogsViewer.js:443
+msgid "Loading..."
+msgstr "Carregando..."
+
+#: src/ErrorLogsViewer.js:290
+msgid "No error logs match these filters."
+msgstr "Nenhum log de erro corresponde a esses filtros."
+
+#: src/ErrorLogsViewer.js:291
+msgid "No error logs found."
+msgstr "Nenhum log de erro encontrado."
+
+#: src/ErrorLogsViewer.js:314
+#. translators: %s: Log reference ID.
+msgid "ref: %s"
+msgstr "ref: %s"
+
+#: src/ErrorLogsViewer.js:332
+msgid "Error Logs"
+msgstr "Logs de Erro"
+
+#: src/ErrorLogsViewer.js:336
+#. translators: %s: Retention period, e.g. "after 1 week".
+msgid "Error logs are automatically deleted %s."
+msgstr "Logs de erro são excluídos automaticamente %s."
+
+#: src/ErrorLogsViewer.js:349
+msgid "Dismiss this notice"
+msgstr "Descartar este aviso"
+
+#: src/ErrorLogsViewer.js:362
+msgid "Filter by feature"
+msgstr "Filtrar por recurso"
+
+#: src/ErrorLogsViewer.js:371
+msgid "Filter by level"
+msgstr "Filtrar por nível"
+
+#: src/ErrorLogsViewer.js:378
+#: src/ErrorLogsViewer.js:379
+msgid "Search logs"
+msgstr "Buscar logs"
+
+#: src/ErrorLogsViewer.js:391
+msgid "Auto-delete retention period"
+msgstr "Período de retenção de exclusão automática"
+
+#: src/ErrorLogsViewer.js:399
+#: src/SettingsPage.js:919
+msgid "Saving..."
+msgstr "Salvando..."
+
+#: src/ErrorLogsViewer.js:399
+msgid "Save retention"
+msgstr "Salvar retenção"
+
+#: src/ErrorLogsViewer.js:402
+msgid "Copy Logs"
+msgstr "Copiar Logs"
+
+#: src/ErrorLogsViewer.js:405
+msgid "Download (.json)"
+msgstr "Baixar (.json)"
+
+#: src/ErrorLogsViewer.js:416
+#. translators: %s: Feature name.
+msgid "Delete %s Logs"
+msgstr "Excluir %s Logs"
+
+#: src/ErrorLogsViewer.js:419
+msgid "Delete All"
+msgstr "Excluir tudo"
+
+#: src/ErrorLogsViewer.js:427
+#. translators: 1: Number of entries shown, 2: Number of matching entries.
+msgid "Showing %1$d of %2$d entries"
+msgstr "Mostrando %1$d de %2$d entradas"
+
+#: src/ErrorLogsViewer.js:443
+msgid "Load more"
+msgstr "Carregar mais"
+
+#: src/ErrorLogsViewer.js:452
+msgid "Delete Logs"
+msgstr "Excluir Logs"
+
+#: src/ErrorLogsViewer.js:457
+#. translators: %s: Feature name.
+msgid "Delete all %s logs? Logs of other features are kept. This cannot be undone."
+msgstr ""
+"Excluir todos os logs %s? Logs de outros recursos serão mantidos. Isso não "
+"pode ser desfeito."
+
+#: src/ErrorLogsViewer.js:460
+msgid "Delete the logs of every feature? This cannot be undone."
+msgstr "Excluir os logs de todos os recursos? Isso não pode ser desfeito."
+
+#: src/ErrorLogsViewer.js:462
+msgid "Delete"
+msgstr "Excluir"
+
+#: src/LicenseHeaderNotice.js:17
+msgid ""
+"Validating the license key is mandatory to use automatic updates and "
+"receive plugin support."
+msgstr ""
+"A validação da chave de licença é obrigatória para usar atualizações "
+"automáticas e receber suporte para plugins."
+
+#: src/LicenseHeaderNotice.js:47
+msgid "Please activate your license key."
+msgstr "Por favor, ative sua chave de licença."
+
+#: src/LicenseStickyNotice.js:116
+msgid "License Activation Required"
+msgstr "Ativação de Licença Necessária"
+
+#: src/LicenseStickyNotice.js:120
+msgid ""
+"Your LoginPress Pro license is inactive or has expired. Activate now to "
+"unlock future updates, premium features, and priority support."
+msgstr ""
+"Sua licença LoginPress Pro está inativa ou expirou. Ative agora para "
+"desbloquear futuras atualizações, recursos premium e suporte prioritário."
+
+#: src/LicenseStickyNotice.js:133
+msgid "Activate License Now"
+msgstr "Ativar Licença Agora"
+
+#: src/LicenseStickyNotice.js:143
+msgid "Purchase New License"
+msgstr "Comprar Nova Licença"
+
+#: src/MultiSelectDropdown.js:175
+msgid "Remove item"
+msgstr "Remover item"
+
+#: src/MultiSelectDropdown.js:191
+msgid "Search posts, pages, homepage..."
+msgstr "Pesquisar posts, páginas, página inicial..."
+
+#: src/MultiSelectDropdown.js:200
+msgid "Searching..."
+msgstr "Pesquisando..."
+
+#: src/MultiSelectDropdown.js:243
+msgid "No posts found"
+msgstr "Nenhum post encontrado"
+
+#: src/MultiSelectDropdown.js:248
+msgid "Type at least 2 characters to search..."
+msgstr "Digite pelo menos 2 caracteres para pesquisar..."
+
+#: src/SettingField.js:328
+msgid "Domain format is valid!"
+msgstr "O formato do domínio é válido!"
+
+#: src/SettingsLoad.js:18
+msgid "How To Use LoginPress With Google reCaptcha V2"
+msgstr "Como Usar LoginPress Com Google reCaptcha V2"
+
+#: src/SettingsLoad.js:26
+msgid "How Auto Login Works"
+msgstr "Como Funciona o Login Automático"
+
+#: src/SettingsLoad.js:34
+msgid "How Social Logins Works"
+msgstr "Como Funcionam os Logins Sociais"
+
+#: src/SettingsLoad.js:42
+msgid "How Hide Login Works"
+msgstr "Como Funciona o Ocultar Login"
+
+#: src/SettingsLoad.js:50
+msgid "How Limit Login Login Attempts Works"
+msgstr "Como Funciona o Limitar Tentativas de Login"
+
+#: src/SettingsLoad.js:58
+msgid "How Login Redirects Works"
+msgstr "Como Funcionam os Redirecionamentos de Login"
+
+#: src/SettingsLoad.js:63
+msgid "Custom Fields for Registration"
+msgstr "Campos Personalizados para Registro"
+
+#: src/SettingsLoad.js:64
+msgid "Create and manage additional fields for the WordPress registration form."
+msgstr ""
+"Crie e gerencie campos adicionais para o formulário de registro do "
+"WordPress."
+
+#: src/SettingsLoad.js:66
+msgid "How Register Fields Works"
+msgstr "Como Funciona o Registro de Campos"
+
+#: src/SettingsLoad.js:68
+msgid "Upgrade to Pro to use the Register Fields addon"
+msgstr "Atualize para Pro para usar o complemento Registro de Campos"
+
+#: src/SettingsLoad.js:81
+msgid "MaxMind"
+msgstr "MaxMind"
+
+#: src/SettingsLoad.js:82
+msgid "Looking for Another Integration?"
+msgstr "Procurando Outra Integração?"
+
+#: src/SettingsLoad.js:82
+msgid "Need a Integration not listed here?"
+msgstr "Precisa de uma Integração não listada aqui?"
+
+#: src/SettingsLoad.js:82
+msgid "Let us know!"
+msgstr "Deixe-nos saber!"
+
+#: src/SettingsLoad.js:82
+msgid "Contact Us"
+msgstr "Fale Conosco"
+
+#: src/SettingsLoad.js:86
+msgid "Upgrade to Pro for More Features"
+msgstr "Faça upgrade para Pro para mais recursos"
+
+#: src/SettingsLoad.js:87
+msgid "Get access to all premium features by upgrading to LoginPress Pro."
+msgstr ""
+"Tenha acesso a todos os recursos premium fazendo upgrade para LoginPress "
+"Pro."
+
+#: src/SettingsLoad.js:93
+msgid "No promotion available for this tab."
+msgstr "Nenhuma promoção disponível para esta aba."
+
+#: src/SettingsLoad.js:148
+msgid "Video:"
+msgstr "Vídeo:"
+
+#: src/SettingsLoad.js:165
+msgid "Preview:"
+msgstr "Pré-visualização:"
+
+#: src/SettingsLoad.js:202
+msgid "Coming soon"
+msgstr "Em breve"
+
+#: src/SettingsLoad.js:228
+msgid "Add custom fields to registration form"
+msgstr "Adicionar campos personalizados ao formulário de registro"
+
+#: src/SettingsLoad.js:229
+msgid "Integration with other plugins"
+msgstr "Integração com outros plugins"
+
+#: src/SettingsLoad.js:230
+#: src/SettingsLoad.js:461
+msgid "Manage Your License Key"
+msgstr "Gerenciar sua chave de licença"
+
+#: src/SettingsLoad.js:552
+msgid ""
+"LoginPress settings could not be loaded. Check your connection and try "
+"again."
+msgstr ""
+"As configurações do LoginPress não puderam ser carregadas. Verifique sua "
+"conexão e tente novamente."
+
+#: src/SettingsLoad.js:555
+msgid "Retry"
+msgstr "Tentar novamente"
+
+#: src/SettingsPage.js:78
+#. translators: %s: Domain entered by the admin.
+msgid "Domain must start with @ (e.g., @gmail.com): %s"
+msgstr "O domínio deve começar com @ (por exemplo, @gmail.com): %s"
+
+#: src/SettingsPage.js:83
+#. translators: %s: Domain entered by the admin.
+msgid "Domain cannot be just @ (%s)"
+msgstr "O domínio não pode ser apenas @ (%s)"
+
+#: src/SettingsPage.js:92
+#. translators: %s: Domain entered by the admin.
+msgid "Domain must contain at least one dot (e.g., @gmail.com): %s"
+msgstr "O domínio deve conter pelo menos um ponto (por exemplo, @gmail.com): %s"
+
+#: src/SettingsPage.js:100
+#. translators: %s: Domain entered by the admin.
+msgid "Duplicate domain (%s)"
+msgstr "Domínio duplicado (%s)"
+
+#: src/SettingsPage.js:106
+#. translators: %s: Domain entered by the admin.
+msgid "Invalid domain format (%s)"
+msgstr "Formato de domínio inválido (%s)"
+
+#: src/SettingsPage.js:138
+msgid "Login"
+msgstr "Login"
+
+#: src/SettingsPage.js:139
+msgid "Registration"
+msgstr "Registro"
+
+#: src/SettingsPage.js:215
+msgid "Please fix the Restrict Domains list before saving."
+msgstr "Por favor, corrija a lista de Domínios Restritos antes de salvar."
+
+#: src/SettingsPage.js:231
+msgid "Settings saved successfully!"
+msgstr "Configurações salvas com sucesso!"
+
+#: src/SettingsPage.js:259
+msgid "Error saving settings."
+msgstr "Erro ao salvar configurações."
+
+#: src/SettingsPage.js:265
+msgid "An error occurred while saving."
+msgstr "Ocorreu um erro ao salvar."
+
+#: src/SettingsPage.js:335
+msgid "Everything else is customizable through"
+msgstr "Tudo o mais é personalizável através de"
+
+#: src/SettingsPage.js:339
+msgid "WordPress Customizer"
+msgstr "Personalizador do WordPress"
+
+#: src/SettingsPage.js:355
+#: src/SettingsPage.js:361
+msgid "Close video"
+msgstr "Fechar vídeo"
+
+#: src/SettingsPage.js:398
+msgid "Force Login"
+msgstr "Forçar Login"
+
+#: src/SettingsPage.js:401
+msgid "Enable to force prompt user login for exclusive access."
+msgstr "Ativar para forçar o pedido de login do usuário para acesso exclusivo."
+
+#: src/SettingsPage.js:403
+msgid ""
+"Hide Login is active: Force Login sends visitors to your login page, so "
+"they will see your hidden login URL."
+msgstr ""
+"Ocultar Login está ativo: Forçar Login envia visitantes para sua página de "
+"login, então eles verão sua URL de login oculta."
+
+#: src/SettingsPage.js:415
+#: src/SettingsPage.js:417
+msgid "Exclude URLs from Force Login"
+msgstr "Excluir URLs do Forçar Login"
+
+#: src/SettingsPage.js:425
+msgid "Choose posts/pages to exclude..."
+msgstr "Escolha posts/páginas para excluir..."
+
+#: src/SettingsPage.js:428
+msgid "Select posts, pages, or custom post types to exclude from the forced login."
+msgstr ""
+"Selecione posts, páginas ou tipos de posts personalizados para excluir do "
+"login forçado."
+
+#: src/SettingsPage.js:441
+msgid "Allow Crawlers to Access Main Page"
+msgstr "Permitir que Crawlers Acessem a Página Principal"
+
+#: src/SettingsPage.js:444
+msgid ""
+"Enable to allow search engine bots (crawlers) to access the main page "
+"without login."
+msgstr ""
+"Ativar para permitir que bots de motores de busca (crawlers) acessem a "
+"página principal sem login."
+
+#: src/SettingsPage.js:451
+msgid "Choose Crawlers"
+msgstr "Escolher Crawlers"
+
+#: src/SettingsPage.js:463
+msgid "Alternatively, to allow a custom bot, use the "
+msgstr "Alternativamente, para permitir um bot personalizado, use o "
+
+#: src/SettingsPage.js:465
+msgid " filter."
+msgstr " filtro."
+
+#: src/SettingsPage.js:490
+msgid "Trust Proxy IP Headers"
+msgstr "Confiar nos Cabeçalhos de IP do Proxy"
+
+#: src/SettingsPage.js:493
+msgid ""
+"Enable only if your site is behind Cloudflare or another proxy or load "
+"balancer."
+msgstr ""
+"Ativar apenas se seu site estiver atrás do Cloudflare ou de outro proxy ou "
+"balanceador de carga."
+
+#: src/SettingsPage.js:494
+msgid ""
+"LoginPress then reads the visitor IP from CF-Connecting-IP or "
+"X-Forwarded-For instead of the connection, so Limit Login Attempts, Hide "
+"Login, Block by Country and Auto Login see the real visitor. Leave it off "
+"if your site is not behind a proxy; otherwise visitors can fake their IP."
+msgstr ""
+"O LoginPress então lê o IP do visitante de CF-Connecting-IP ou "
+"X-Forwarded-For ao invés da conexão, assim Tentativas de Login Limitadas, "
+"Ocultar Login, Bloquear por País e Login Automático veem o real visitante. "
+"Deixe desativado se seu site não estiver atrás de um proxy; caso contrário, "
+"os visitantes podem falsificar seu IP."
+
+#: src/SettingsPage.js:497
+msgid ""
+"Note: code on this site (the loginpress_trust_proxy_headers filter) "
+"overrides this setting, so the saved value is not the one in effect."
+msgstr ""
+"Nota: o código neste site (o filtro loginpress_trust_proxy_headers) "
+"substitui esta configuração, portanto, o valor salvo não é o que está em "
+"vigor."
+
+#: src/SettingsPage.js:500
+msgid ""
+"We detected a proxy or CDN in front of this site. Without this option, "
+"Limit Login Attempts, Hide Login, Block by Country and Auto Login may see "
+"every visitor as the IP address of the proxy."
+msgstr ""
+"Detectamos um proxy ou CDN na frente deste site. Sem esta opção, Limitar "
+"Tentativas de Login, Ocultar Login, Bloquear por País e Login Automático "
+"podem ver cada visitante como o endereço IP do proxy."
+
+#: src/SettingsPage.js:515
+msgid "Enable to keep the "
+msgstr "Ativar para manter o "
+
+#: src/SettingsPage.js:521
+msgid "Remember Me"
+msgstr "Lembrar-me"
+
+#: src/SettingsPage.js:523
+msgid " option always checked on the Login Page."
+msgstr " opção sempre marcada na Página de Login."
+
+#: src/SettingsPage.js:548
+msgid "Enable to remove Language Switcher Dropdown on Login Forms."
+msgstr ""
+"Ativar para remover o Dropdown de Seleção de Idioma nos Formulários de "
+"Login."
+
+#: src/SettingsPage.js:560
+#: src/SettingsPage.js:657
+msgid "Enable to add "
+msgstr "Ativar para adicionar "
+
+#: src/SettingsPage.js:568
+msgid " to WordPress Login Forms."
+msgstr " aos Formulários de Login do WordPress."
+
+#: src/SettingsPage.js:576
+msgid "Reset Customizer Settings"
+msgstr "Redefinir Configurações do Personalizador"
+
+#: src/SettingsPage.js:581
+msgid "Enable to reset customizer settings."
+msgstr "Ativar para redefinir as configurações do personalizador."
+
+#: src/SettingsPage.js:584
+msgid ""
+"Note: All your customization will be reverted back to the LoginPress "
+"default theme."
+msgstr ""
+"Nota: Todas as suas personalizações serão revertidas para o tema padrão do "
+"LoginPress."
+
+#: src/SettingsPage.js:595
+msgid "Enable to remove all custom settings made by LoginPress upon uninstall."
+msgstr ""
+"Ativar para remover todas as configurações personalizadas feitas pelo "
+"LoginPress ao desinstalar."
+
+#: src/SettingsPage.js:604
+msgid "Enable to remove all custom settings made by LoginPress-Pro upon uninstall."
+msgstr ""
+"Ativar para remover todas as configurações personalizadas feitas pelo "
+"LoginPress-Pro ao desinstalar."
+
+#: src/SettingsPage.js:615
+msgid ""
+"User registration is currently disabled in WordPress. Enable \"Anyone can "
+"register\" in"
+msgstr ""
+"O registro de usuários está atualmente desativado no WordPress. Ative "
+"\"Qualquer um pode registrar\" em"
+
+#: src/SettingsPage.js:621
+msgid "Settings → General"
+msgstr "Configurações → Geral"
+
+#: src/SettingsPage.js:624
+msgid "to use these Registration settings."
+msgstr "para usar essas configurações de Registro."
+
+#: src/SettingsPage.js:642
+msgid "New user verification"
+msgstr "Verificação de novo usuário"
+
+#: src/SettingsPage.js:645
+msgid "Allows admin to verify user's registration request on the site."
+msgstr ""
+"Permite que o administrador verifique o pedido de registro do usuário no "
+"site."
+
+#: src/SettingsPage.js:665
+msgid " to the Registration Form."
+msgstr " ao Formulário de Registro."
+
+#: src/SettingsPage.js:687
+msgid "Allow Special Characters"
+msgstr "Permitir Caracteres Especiais"
+
+#: src/SettingsPage.js:690
+msgid "Enable to allow usernames with special characters from selected languages."
+msgstr ""
+"Ativar para permitir nomes de usuário com caracteres especiais de idiomas "
+"selecionados."
+
+#: src/SettingsPage.js:697
+msgid "Choose Languages"
+msgstr "Escolher Idiomas"
+
+#: src/SettingsPage.js:711
+msgid "Arabic"
+msgstr "Árabe"
+
+#: src/SettingsPage.js:712
+msgid "Latin"
+msgstr "Latim"
+
+#: src/SettingsPage.js:713
+msgid "Armenian"
+msgstr "Armênio"
+
+#: src/SettingsPage.js:714
+msgid "Bengali"
+msgstr "Bengali"
+
+#: src/SettingsPage.js:715
+msgid "Bopomofo"
+msgstr "Bopomofo"
+
+#: src/SettingsPage.js:716
+msgid "Cyrillic"
+msgstr "Cirílico"
+
+#: src/SettingsPage.js:717
+msgid "Georgian"
+msgstr "Georgiano"
+
+#: src/SettingsPage.js:718
+msgid "Greek"
+msgstr "Grego"
+
+#: src/SettingsPage.js:720
+msgid "Select the language whose characters should be allowed in usernames."
+msgstr ""
+"Selecione o idioma cujos caracteres devem ser permitidos em nomes de "
+"usuário."
+
+#: src/SettingsPage.js:729
+msgid "Registration from Specific Domains"
+msgstr "Registro de Domínios Específicos"
+
+#: src/SettingsPage.js:733
+msgid "Allow"
+msgstr "Permitir"
+
+#: src/SettingsPage.js:734
+msgid "Disallow"
+msgstr "Proibir"
+
+#: src/SettingsPage.js:742
+msgid "Restrict Domains"
+msgstr "Restringir Domínios"
+
+#: src/SettingsPage.js:748
+msgid ""
+"Enter each domain in the format @domain.com and press Enter (e.g., "
+"@gmail.com, @yahoo.com)."
+msgstr ""
+"Digite cada domínio no formato @dominio.com e pressione Enter (por exemplo, "
+"@gmail.com, @yahoo.com)."
+
+#: src/SettingsPage.js:831
+msgid "Enable Password Strength On"
+msgstr "Ativar Força da Senha"
+
+#: src/SettingsPage.js:846
+msgid "Reset Password Form"
+msgstr "Redefinir Formulário de Senha"
+
+#: src/SettingsPage.js:919
+msgid "Save Changes"
+msgstr "Salvar Alterações"
+
+#: src/Tabs.js:55
+msgid "Menu"
+msgstr "Menu"
+
+#: src/Tabs.js:75
+msgid "for More Features"
+msgstr "para Mais Recursos"
+
+#: src/Tabs.js:97
+msgid "New"
+msgstr "Novo"
+
+#: classes/customizer/class-loginpress-customizer.php:301
 msgctxt "Wrong YouTube Video ID (Customizer)"
 msgid "Wrong YouTube Video ID"
 msgstr "ID de Vídeo do YouTube Incorreto"
 
-#: classes/customizer/class-loginpress-customizer.php:276
+#: classes/customizer/class-loginpress-customizer.php:311
 msgctxt "Add Images to Gallery (Customizer)"
 msgid "Add Images to Gallery"
 msgstr "Adicionar Imagens à Galeria"
 
-#: classes/customizer/class-loginpress-customizer.php:277
+#: classes/customizer/class-loginpress-customizer.php:312
 msgctxt "Add to Gallery Button Text (Customizer)"
 msgid "Add to Gallery"
 msgstr "Adicionar à Galeria"
 
-#: include/class-loginpress-page-create.php:95
+#: include/class-loginpress-page-create.php:96
 msgctxt "Page slug"
 msgid "loginpress"
 msgstr "loginpress"
 
-#: include/class-loginpress-page-create.php:96
+#: include/class-loginpress-page-create.php:97
 msgctxt "Page title"
 msgid "LoginPress"
 msgstr "LoginPress"
 
-#: loginpress.php:655
+#: loginpress.php:991
 msgctxt "Login Redirect Roles"
 msgid "Name"
 msgstr "Nome"

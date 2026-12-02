@@ -1,0 +1,240 @@
+{
+    "translation-revision-date": "2026-11-26 09:01+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "zh-TW",
+                "plural-forms": "nplurals=1; plural=0;"
+            },
+            "Auto Login": [
+                "\u81ea\u52d5\u767b\u5165"
+            ],
+            "Limit Login Attempts": [
+                "\u9650\u5236\u767b\u5165\u5617\u8a66\u6b21\u6578"
+            ],
+            "Hide Login": [
+                "\u96b1\u85cf\u767b\u5165"
+            ],
+            "Social Login": [
+                "\u793e\u4ea4\u767b\u5165"
+            ],
+            "Default": [
+                "\u9810\u8a2d"
+            ],
+            "Integrations": [
+                "\u6574\u5408"
+            ],
+            "Upgrade to Pro": [
+                "\u5347\u7d1a\u5230\u5c08\u696d\u7248"
+            ],
+            "Force Password Reset": [
+                "\u5f37\u5236\u91cd\u7f6e\u5bc6\u78bc"
+            ],
+            "Password Reset For": [
+                "\u5bc6\u78bc\u91cd\u8a2d\u70ba"
+            ],
+            "Password Strength Meter": [
+                "\u5bc6\u78bc\u5f37\u5ea6\u8a08"
+            ],
+            "Enabled Links": [
+                "\u555f\u7528\u7684\u9023\u7d50"
+            ],
+            "Expired Links": [
+                "\u5df2\u904e\u671f\u7684\u9023\u7d50"
+            ],
+            "Disabled Links": [
+                "\u5df2\u505c\u7528\u7684\u9023\u7d50"
+            ],
+            "No data": [
+                "\u7121\u6578\u64da"
+            ],
+            "Total auto-login": [
+                "\u7e3d\u81ea\u52d5\u767b\u5165"
+            ],
+            "Customize Your Current Theme": [
+                "\u81ea\u8a02\u60a8\u7684\u7576\u524d\u4e3b\u984c"
+            ],
+            "Enable CAPTCHA": [
+                "\u555f\u7528 CAPTCHA"
+            ],
+            "Enable Add-on": [
+                "\u555f\u7528\u9644\u52a0\u5143\u4ef6"
+            ],
+            "Drag to reorder": [
+                "\u62d6\u52d5\u4ee5\u91cd\u65b0\u6392\u5e8f"
+            ],
+            "Card width": [
+                "\u5361\u7247\u5bec\u5ea6"
+            ],
+            "Move up": [
+                "\u5411\u4e0a\u79fb\u52d5"
+            ],
+            "Move down": [
+                "\u5411\u4e0b\u79fb\u52d5"
+            ],
+            "Close": [
+                "\u95dc\u9589"
+            ],
+            "Customize Dashboard Layout": [
+                "\u81ea\u8a02\u5100\u8868\u677f\u4f48\u5c40"
+            ],
+            "Reorder widgets and set card widths. Changes save automatically.": [
+                "\u91cd\u65b0\u6392\u5e8f\u5c0f\u5de5\u5177\u4e26\u8a2d\u7f6e\u5361\u7247\u5bec\u5ea6\u3002\u8b8a\u66f4\u6703\u81ea\u52d5\u4fdd\u5b58\u3002"
+            ],
+            "Reset to Default": [
+                "\u91cd\u7f6e\u70ba\u9810\u8a2d\u503c"
+            ],
+            "Done": [
+                "\u5b8c\u6210"
+            ],
+            "Customize Layout": [
+                "\u81ea\u8a02\u4f48\u5c40"
+            ],
+            "Dashboard view mode": [
+                "\u5100\u8868\u677f\u6aa2\u8996\u6a21\u5f0f"
+            ],
+            "Classic View": [
+                "\u7d93\u5178\u6aa2\u8996"
+            ],
+            "Visual Builder": [
+                "\u8996\u89ba\u5efa\u69cb\u5668"
+            ],
+            "This Pro dashboard chart is not available because the LoginPress Pro dashboard bundle did not load.": [
+                "\u6b64 Pro \u5100\u8868\u677f\u5716\u8868\u4e0d\u53ef\u7528\uff0c\u56e0\u70ba LoginPress Pro \u5100\u8868\u677f\u5305\u672a\u52a0\u8f09\u3002"
+            ],
+            "Reset the dashboard layout to the default settings?": [
+                "\u8981\u5c07\u5100\u8868\u677f\u4f48\u5c40\u91cd\u7f6e\u70ba\u9ed8\u8a8d\u8a2d\u7f6e\u55ce\uff1f"
+            ],
+            "Reset Layout": [
+                "\u91cd\u7f6e\u4f48\u5c40"
+            ],
+            "Cancel": [
+                "\u53d6\u6d88"
+            ],
+            "Resize card width": [
+                "\u8abf\u6574\u5361\u7247\u5bec\u5ea6"
+            ],
+            "From:": [
+                "\u5f9e\uff1a"
+            ],
+            "Select date": [
+                "\u9078\u64c7\u65e5\u671f"
+            ],
+            "To:": [
+                "\u5230\uff1a"
+            ],
+            "Submit": [
+                "\u63d0\u4ea4"
+            ],
+            "CAPTCHA(s) Activated": [
+                "\u5df2\u555f\u7528 CAPTCHA"
+            ],
+            "Captcha": [
+                "\u9a57\u8b49\u78bc"
+            ],
+            "Selected LoginPress Theme": [
+                "\u9078\u64c7\u7684 LoginPress \u4e3b\u984c"
+            ],
+            "LoginPress Dashboard": [
+                "LoginPress \u5100\u8868\u677f"
+            ],
+            "Dashboard settings": [
+                "\u5100\u8868\u677f\u8a2d\u7f6e"
+            ],
+            "Visual Builder is active. Drag modules to reorder, resize cards, or switch widths using the toolbar on each card.": [
+                "\u8996\u89ba\u5efa\u69cb\u5668\u5df2\u555f\u7528\u3002\u62d6\u52d5\u6a21\u584a\u4ee5\u91cd\u65b0\u6392\u5e8f\u3001\u8abf\u6574\u5361\u7247\u5927\u5c0f\uff0c\u6216\u4f7f\u7528\u6bcf\u500b\u5361\u7247\u4e0a\u7684\u5de5\u5177\u6b04\u5207\u63db\u5bec\u5ea6\u3002"
+            ],
+            "Exit Builder": [
+                "\u9000\u51fa\u5efa\u69cb\u5668"
+            ],
+            "Password Reset Settings": [
+                "\u5bc6\u78bc\u91cd\u7f6e\u8a2d\u7f6e"
+            ],
+            "Password reset after a set duration is": [
+                "\u5728\u8a2d\u5b9a\u7684\u6642\u9593\u5f8c\u91cd\u7f6e\u5bc6\u78bc\u70ba"
+            ],
+            "enabled": [
+                "\u555f\u7528"
+            ],
+            "disabled": [
+                "\u7981\u7528"
+            ],
+            "Session Expiry": [
+                "\u6703\u8a71\u904e\u671f"
+            ],
+            "The session expiration time is set to": [
+                "\u6703\u8a71\u904e\u671f\u6642\u9593\u8a2d\u7f6e\u70ba"
+            ],
+            "minute": [
+                "\u5206\u9418"
+            ],
+            "minutes": [
+                "\u5206\u9418"
+            ],
+            "No roles selected": [
+                "\u672a\u9078\u64c7\u4efb\u4f55\u89d2\u8272"
+            ],
+            "View All": [
+                "\u67e5\u770b\u5168\u90e8"
+            ],
+            "Your password strength is excellent. Users are protected with strong requirements.": [
+                "\u60a8\u7684\u5bc6\u78bc\u5f37\u5ea6\u975e\u5e38\u597d\u3002\u7528\u6236\u53d7\u5230\u5f37\u8981\u6c42\u7684\u4fdd\u8b77\u3002"
+            ],
+            "Your password strength is good. A few small tweaks could make it even stronger.": [
+                "\u60a8\u7684\u5bc6\u78bc\u5f37\u5ea6\u4e0d\u932f\u3002\u7a0d\u4f5c\u8abf\u6574\u53ef\u4ee5\u4f7f\u5176\u66f4\u5f37\u3002"
+            ],
+            "Your password strength is average. Consider tightening requirements for better security.": [
+                "\u60a8\u7684\u5bc6\u78bc\u5f37\u5ea6\u4e00\u822c\u3002\u8003\u616e\u52a0\u5f37\u8981\u6c42\u4ee5\u63d0\u9ad8\u5b89\u5168\u6027\u3002"
+            ],
+            "Your password strength is weak. Strengthen your rules to better protect user accounts.": [
+                "\u60a8\u7684\u5bc6\u78bc\u5f37\u5ea6\u8f03\u5f31\u3002\u52a0\u5f37\u60a8\u7684\u898f\u5247\u4ee5\u66f4\u597d\u5730\u4fdd\u8b77\u7528\u6236\u5e33\u6236\u3002"
+            ],
+            "You current password is easily guessable. Try a different one.": [
+                "\u60a8\u7576\u524d\u7684\u5bc6\u78bc\u5bb9\u6613\u88ab\u731c\u5230\u3002\u8acb\u5617\u8a66\u5176\u4ed6\u5bc6\u78bc\u3002"
+            ],
+            "The password strength meter is disabled. Enable it in settings to improve account security.": [
+                "\u5bc6\u78bc\u5f37\u5ea6\u8a08\u91cf\u5668\u5df2\u7981\u7528\u3002\u5728\u8a2d\u7f6e\u4e2d\u555f\u7528\u4ee5\u63d0\u9ad8\u5e33\u6236\u5b89\u5168\u6027\u3002"
+            ],
+            "Password strength is enabled but not applied to any forms yet. Select at least one form in settings.": [
+                "\u5bc6\u78bc\u5f37\u5ea6\u5df2\u555f\u7528\uff0c\u4f46\u5c1a\u672a\u61c9\u7528\u5230\u4efb\u4f55\u8868\u55ae\u3002\u8acb\u5728\u8a2d\u7f6e\u4e2d\u9078\u64c7\u81f3\u5c11\u4e00\u500b\u8868\u55ae\u3002"
+            ],
+            "Your Password Strength": [
+                "\u60a8\u7684\u5bc6\u78bc\u5f37\u5ea6"
+            ],
+            "Update Settings": [
+                "\u66f4\u65b0\u8a2d\u7f6e"
+            ],
+            "PCI Compliance": [
+                "PCI \u5408\u898f\u6027"
+            ],
+            "You have activated ": [
+                "\u60a8\u5df2\u555f\u7528 "
+            ],
+            ".": [
+                "\u3002"
+            ],
+            "Secured your website from PCI compliance violations.": [
+                "\u5df2\u4fdd\u8b77\u60a8\u7684\u7db2\u7ad9\u514d\u53d7 PCI \u5408\u898f\u6027\u9055\u898f\u7684\u5f71\u97ff\u3002"
+            ],
+            "You haven't activated ": [
+                "\u60a8\u5c1a\u672a\u555f\u7528 "
+            ],
+            " yet.": [
+                "\u5c1a\u672a\u3002"
+            ],
+            "For security reasons, you should ": [
+                "\u51fa\u65bc\u5b89\u5168\u539f\u56e0\uff0c\u60a8\u61c9\u8a72 "
+            ],
+            "Activate it.": [
+                "\u555f\u7528\u5b83\u3002"
+            ],
+            "The LoginPress dashboard could not be loaded. Please refresh this page.": [
+                "\u7121\u6cd5\u52a0\u8f09 LoginPress \u5100\u8868\u677f\u3002\u8acb\u5237\u65b0\u6b64\u9801\u9762\u3002"
+            ]
+        }
+    }
+}

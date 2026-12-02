@@ -26,11 +26,9 @@ if ( ! class_exists( 'WP_Customize_Control' ) ) {
 function loginpress_enqueue_spacing_controls_styles() {
 	// Only load this CSS in the Customizer.
 	if ( is_customize_preview() ) {
-		wp_enqueue_style(
+		loginpress_enqueue_style_asset(
 			'loginpress-spacing-controls-style',
-			plugins_url( '../css/controls/spacing-controls.css', __FILE__ ),
-			array(),
-			'1.0.0'
+			'classes/customizer/css/controls/spacing-controls.css'
 		);
 	}
 }
@@ -86,12 +84,12 @@ class LoginPress_Spacing_Control extends WP_Customize_Control {
 	 * Render the control's content.
 	 *
 	 * @return void
+	 * @version 7.0.0
 	 */
 	public function render_content() {
-		$value = $this->value();
-		if ( ! is_array( $value ) ) {
-			$value = (array) $value;
-		}
+		$value = function_exists( 'loginpress_parse_css_spacing' )
+			? loginpress_parse_css_spacing( $this->value() )
+			: array();
 
 		// Determine whether to use "Padding" or "Margin" in the title.
 		$control_type = $this->is_margin ? __( 'Input Text Field Margin:', 'loginpress' ) : __( 'Form Padding:', 'loginpress' );
@@ -129,18 +127,9 @@ class LoginPress_Spacing_Control extends WP_Customize_Control {
 			</div>
 
 			<div class="loginpress-lock-option">
-				<?php
-				$value   = $this->value();
-				$lock_id = esc_attr( $this->id . '_lock' );
-				if ( is_array( $value ) ) {
-					$value = implode( ',', $value );
-				}
-				?>
-				<input type="checkbox" id="<?php echo esc_attr( $lock_id ); ?>" value="<?php echo esc_attr( $value ); ?>" 
-														<?php
-														$this->link();
-														checked( $value );
-														?>
+				<?php $lock_id = esc_attr( $this->id . '_lock' ); ?>
+				<input type="checkbox" id="<?php echo esc_attr( $lock_id ); ?>" value="1"
+					<?php checked( ! empty( $value['lock'] ) ); ?>
 				>
 				<span class="dashicons dashicons-editor-unlink"></span>
 			</div>

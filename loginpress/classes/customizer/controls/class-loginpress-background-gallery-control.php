@@ -52,9 +52,8 @@ class LoginPress_Background_Gallery_Control extends WP_Customize_Control {
 	/**
 	 * Displays the control content.
 	 *
-	 * @since  1.1.0
-	 * @version 3.0.0
-	 *
+	 * @since   1.1.0
+	 * @version 7.0.0
 	 * @access public
 	 * @return void
 	 */
@@ -75,7 +74,7 @@ class LoginPress_Background_Gallery_Control extends WP_Customize_Control {
 		<div id="loginpress-gallery" class="gallery">
 			<?php foreach ( $this->choices as $value ) : ?>
 				<div class="loginpress_gallery_thumbnails">
-					<input id="<?php echo esc_attr( $this->id . $value['id'] ); ?>" class="image-select" type="radio" value="<?php echo esc_attr( $value['id'] ); ?>" name="<?php echo esc_attr( $name ); ?>" 
+					<input id="<?php echo esc_attr( $this->id . $value['id'] ); ?>" class="image-select" type="radio" value="<?php echo esc_attr( $value['id'] ); ?>" name="<?php echo esc_attr( $name ); ?>"
 											<?php
 											$this->link();
 											checked( $this->value(), $value['id'] );
@@ -115,11 +114,13 @@ class LoginPress_Random_BG_Gallery_Control extends WP_Customize_Control {
 	 * Displays the control content.
 	 *
 	 * @since 6.0.0
+	 * @version 7.0.0
 	 * @return void
 	 */
 	public function render_content() {
+		$control_id = '_customize-input-' . $this->id;
 		?>
-		<label>
+		<label for="<?php echo esc_attr( $control_id ); ?>">
 			<?php if ( ! empty( $this->label ) ) : ?>
 				<span class="customize-control-title"><?php echo esc_html( $this->label ); ?></span>
 			<?php endif; ?>
@@ -135,16 +136,14 @@ class LoginPress_Random_BG_Gallery_Control extends WP_Customize_Control {
 
 				if ( ! empty( $images ) ) {
 					foreach ( $images as $image ) {
-						if ( ! empty( $image ) ) {
-							if ( filter_var( $image, FILTER_VALIDATE_URL ) ) {
-								echo '<li class="loginpress-gallery-item" style="width: 30%; display:inline-block; padding: 4px;"><img src="' . esc_url( $image ) . '" alt="' . esc_attr__( 'Image', 'loginpress' ) . '" /><span class="remove-image" style="color:red; cursor: pointer;"><br>x</span></li>';
-							}
+						if ( ! empty( $image ) && filter_var( $image, FILTER_VALIDATE_URL ) ) {
+							echo '<li class="loginpress-gallery-item" style="width: 30%; display:inline-block; padding: 4px;"><img src="' . esc_url( $image ) . '" alt="' . esc_attr__( 'Image', 'loginpress' ) . '" /><span class="remove-image" style="color:red; cursor: pointer;"><br>x</span></li>';
 						}
 					}
 				}
 				?>
 			</ul>
-			<input type="hidden" <?php $this->link(); ?> value="<?php echo esc_attr( implode( ',', $images ) ); ?>" />
+			<input type="hidden" id="<?php echo esc_attr( $control_id ); ?>" <?php $this->link(); ?> value="<?php echo esc_attr( implode( ',', $images ) ); ?>" />
 			<button type="button" class="button loginpress-upload-gallery-button"><?php esc_html_e( 'Add Images', 'loginpress' ); ?></button>
 		</div>
 		<?php

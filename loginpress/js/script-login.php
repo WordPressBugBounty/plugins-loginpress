@@ -17,19 +17,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Script-login.php is created for adding JS code in login page footer.
  *
- * @param string $loginpress_key The key to retrieve from loginpress_customization option.
  * @since 1.2.2
- * @version 1.2.3
+ * @version 7.0.0
+ * @param string $loginpress_key The key to retrieve from loginpress_customization option.
  * @return string|null The custom JS code if found, null otherwise.
  */
 function loginpress_custom_js( $loginpress_key ) {
 
 	$loginpress_array = (array) get_option( 'loginpress_customization' );
-	if ( array_key_exists( $loginpress_key, $loginpress_array ) ) {
-
-		if ( 'loginpress_custom_js' === $loginpress_key ) {
-			return $loginpress_array[ $loginpress_key ];
-		}
+	if ( array_key_exists( $loginpress_key, $loginpress_array ) && 'loginpress_custom_js' === $loginpress_key ) {
+		return $loginpress_array[ $loginpress_key ];
 	}
 }
 
@@ -87,7 +84,7 @@ if ( ! empty( $loginpress_custom_js ) ) : ?>
 		var capsLock      = 'off';
 		var passwordField = document.getElementById("user_pass");
 		if ( passwordField ) {
-			
+
 			passwordField.onkeydown = function(e) {
 				var el   = this;
 				var caps = event.getModifierState && event.getModifierState( 'CapsLock' );
@@ -125,11 +122,19 @@ if ( ! empty( $loginpress_custom_js ) ) : ?>
 		//   document.getElementById("lostpasswordform").addEventListener( "submit", _LoginPressFormSubmitLoader );
 		// }
 
+		/**
+		 *
+		 * @version 7.0.0
+		 */
 		function _LoginPressFormSubmitLoader() {
 
 		var subButton = document.getElementsByClassName("submit");
-		var myButton  = document.getElementById("wp-submit");
+		var myButton  = document.querySelector('input[name="wp-submit"]');
 		var image     = document.createElement("img");
+
+		if ( ! myButton ) {
+			return;
+		}
 
 		myButton.setAttribute('disabled', 'disabled');
 		image.setAttribute( "src", "<?php echo esc_url( admin_url( 'images/loading.gif' ) ); ?>" );
@@ -139,10 +144,11 @@ if ( ! empty( $loginpress_custom_js ) ) : ?>
 			image.setAttribute( "style", "display: block;margin: 0 auto;position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);" );
 			subButton[0].appendChild(image);
 		}
-		if(jQuery('.login-container').length==0){
-			jQuery('.language-switcher').appendTo(jQuery('#login'));
-		}else{
-			jQuery('.language-switcher').appendTo(jQuery('.login-container'));
+		// Plain DOM: jQuery is not enqueued on the register and lost password screens.
+		var _LoginPressSwitcher       = document.querySelector('.language-switcher');
+		var _LoginPressSwitcherTarget = document.querySelector('.login-container') || document.getElementById('login');
+		if ( _LoginPressSwitcher && _LoginPressSwitcherTarget ) {
+			_LoginPressSwitcherTarget.appendChild(_LoginPressSwitcher);
 		}
 	};
 

@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * New Default template stylesheet.
  *
+ * @since   1.0.0
+ * @version 7.0.0
  * @package LoginPress
- * @since 1.0.0
- * @version 3.0.6
  * @return string style.
  */
 function free_minimalist_presets() {
@@ -54,7 +54,7 @@ function free_minimalist_presets() {
 			}
 			body #login{
 				position: relative;
-	
+
 			}
 			.wp-core-ui #login .button-primary{
 				margin-left: 0;
@@ -69,20 +69,20 @@ function free_minimalist_presets() {
 				padding-bottom: 13px;
 				width: 100%;
 				text-align: center;
-				background-color: #008ec2;
+				background-color: #007cad;
 				border: 0;
 				margin-bottom: 8px;
 				border-radius: 5px;
 			}
 			.admin-email__actions-primary .button:first-child:hover {
-				background-color: #008ec2;
+				background-color: #007cad;
 			}
 			.login form.admin-email-confirm-form {
 				max-width: 360px;
 				margin: 0 auto;
 			}
 			.login-action-confirm_admin_email #backtoblog a {
-				color: #008ec2 !important;
+				color: #007cad !important;
 			}
 			input[type=checkbox],input[type=checkbox]:checked{
 				border-color: #F6366A !important;
@@ -99,6 +99,8 @@ function free_minimalist_presets() {
 			.dashicons-hidden:hover::before {
 				color: inherit;
 			}
+			.loginpress-reg-pass-wrap-1 .show-password-toggle,
+			.loginpress-reg-pass-wrap-2 .show-password-toggle,
 			body.login .button.wp-hide-pw .dashicons.dashicons-visibility, body.login .button.wp-hide-pw .dashicons.dashicons-hidden:hover {
 				color: #F6366A;
 			}
@@ -126,7 +128,7 @@ function free_minimalist_presets() {
 		body.login {
 			--background-desktop-image: url(<?php echo esc_url( apply_filters( 'loginpress_default_bg', plugins_url( 'img/minimalist.jpg', LOGINPRESS_PLUGIN_BASENAME ) ) ); ?>);
 			background-image: var(--background-desktop-image,url(<?php echo esc_url( apply_filters( 'loginpress_default_bg', plugins_url( 'img/minimalist.jpg', LOGINPRESS_PLUGIN_BASENAME ) ) ); ?>));
-			
+
 			/*background-color: #ddd5c3;*/
 			background-repeat: no-repeat;
 			background-position: center;
@@ -166,7 +168,7 @@ function free_minimalist_presets() {
 			background: #fff;
 			margin-bottom: 18px;
 			font: normal 15px Segoe UI,Frutiger,Frutiger Linotype,Dejavu Sans,Helvetica Neue,Arial,sans-serif;
-			color: #7f7f7f;
+			color: #757575;
 			border-color: #bdbdbd;
 			padding-left: 15px;
 			font-weight: normal;
@@ -194,7 +196,7 @@ function free_minimalist_presets() {
 		.wp-core-ui.login .button.button-large, .wp-core-ui.login .button-primary{
 			height: 46px;
 			line-height: 0;
-			background: #008ec2;
+			background: #007cad;
 		}
 		.wp-core-ui.login  .two-factor-email-resend .button{
 			color: #444;
@@ -202,7 +204,7 @@ function free_minimalist_presets() {
 		.login #nav {
 			text-align: center;
 		}
-		#login_error { 
+		#login_error {
 			display:block;
 		}
 		/*.message { display:none; }*/
@@ -481,7 +483,7 @@ function free_minimalist_presets() {
 			color: #2C3338;
 
 			text-align: center;
-			font-family: Segoe UI,Frutiger,Frutiger Linotype,Dejavu Sans,Helvetica Neue,Arial,sans-serif; 
+			font-family: Segoe UI,Frutiger,Frutiger Linotype,Dejavu Sans,Helvetica Neue,Arial,sans-serif;
 		}
 		.loginpress-seprator{
 			display: none;
@@ -523,8 +525,7 @@ function free_minimalist_presets() {
 			}
 		}
 	</style>
-	
-	
+
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {
 			// Find the element with the ID "nav"
@@ -535,12 +536,11 @@ function free_minimalist_presets() {
 				// Replace the "|" with "<span>|</span>"
 				navElement.innerHTML = navElement.innerHTML.replace(/\|/g, '<span class="loginpress-seprator">|</span>');
 			}
-			if(document.querySelector('.footer-cont').innerHTML == ''){
+			if(document.querySelector('.footer-cont').innerHTML === ''){
 				document.querySelector('.footer-wrapper').style.display = "none";
 			}
 		});
 	</script>
 	<?php
-	$content = ob_get_clean();
-	return $content;
+	return ob_get_clean();
 }

@@ -65,6 +65,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 		 * Check addons status.
 		 *
 		 * @since 1.5.8
+		 * @version 7.0.0
 		 * @param string $version The version type.
 		 * @param string $slug The addon slug.
 		 * @return void
@@ -90,20 +91,9 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 				<button type="button" class="button button-primary loginpress-active-pro-addon" data-slug="<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Activate', 'loginpress' ); ?></button>
 				<?php
 			} elseif ( 'free' === $version && ! array_key_exists( sanitize_text_field( $slug ), $plugins_list ) ) {
-				$action = 'install-plugin';
 				if ( empty( get_option( 'loginpress_pro_license_key' ) ) ) {
 					$slug = 'login-logout-menu';
 				}
-				$link = wp_nonce_url(
-					add_query_arg(
-						array(
-							'action' => $action,
-							'plugin' => sanitize_text_field( $slug ),
-						),
-						admin_url( 'update.php' )
-					),
-					$action . '_' . sanitize_text_field( $slug )
-				);
 				?>
 				<input name="loginpress_pro_addon_nonce" type="hidden"
 					value="<?php echo esc_attr( wp_create_nonce( 'install-plugin_' . $slug ) ); ?>">
@@ -125,7 +115,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 		/**
 		 * The Static addons cards for pro.
 		 *
-		 * @version 1.5.8
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public static function pro_static_addon_cards() {
@@ -137,7 +127,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=addons-coming-soon&amp;utm_campaign=pro-upgrade"
 						class="loginpress_addons_links">
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/login-logout-menu.svg' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Login Logout Menu' ); ?></span>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Login Logout Menu' ); ?></span>
 						</h3>
 					</a>
 					<p><?php esc_html_e( 'Login Logout Menu is a handy plugin which allows you to add login, logout, register and profile menu items in your selected menu.', 'loginpress' ); ?>
@@ -154,7 +144,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=addons-coming-soon&amp;utm_campaign=pro-upgrade"
 						class="loginpress_addons_links">
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/login-redirects.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span>
+								class="loginpress_addons_thumbnails" alt=""><span>
 								<?php
 								echo esc_html( 'Login Redirects' );
 								?>
@@ -177,7 +167,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=addons-coming-soon&amp;utm_campaign=pro-upgrade"
 						class="loginpress_addons_links">
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/social-login.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span>
+								class="loginpress_addons_thumbnails" alt=""><span>
 								<?php
 								echo esc_html( 'Social Login' );
 								?>
@@ -201,7 +191,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=addons-coming-soon&amp;utm_campaign=pro-upgrade"
 						class="loginpress_addons_links">
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/login-widget.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Login Widget' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Login Widget' ); ?></span></h3>
 					</a>
 					<p><?php echo esc_html( 'This LoginPress add-on is a widget you can use into your blog sidebar. It uses an Ajax way to login via the sidebar. You may need to know HTML/CSS to give it style according to your site even we have styled it in general.' ); ?>
 					</p>
@@ -218,7 +208,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=addons-coming-soon&amp;utm_campaign=pro-upgrade"
 						class="loginpress_addons_links">
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/limit-login-attempts.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Limit Login Attempts' ); ?></span>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Limit Login Attempts' ); ?></span>
 						</h3>
 					</a>
 					<p><?php echo esc_html( 'Everybody needs a control of their Login page. This will help you to track your login attempts by each user. You can limit the login attempts for each user. Brute force attacks are the most common way to gain access to your website. This add-on acts as a sheild to these hacking attacks and gives you control to set the time between each login attempts.' ); ?>
@@ -235,7 +225,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=addons-coming-soon&amp;utm_campaign=pro-upgrade"
 						class="loginpress_addons_links">
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/auto-login.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Auto Login' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Auto Login' ); ?></span></h3>
 					</a>
 					<p><?php echo esc_html( 'This LoginPress add-on lets you (Administrator) generates a unique URL for your certain users who you don\'t want to provide a password to login to your site. This Pro add-on gives you a list of all the users who you have given auto-generated login links. You can disable someone\'s access and delete certain users.' ); ?>
 					</p>
@@ -251,7 +241,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&amp;utm_medium=addons-coming-soon&amp;utm_campaign=pro-upgrade"
 						class="loginpress_addons_links">
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/hide-login.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Hide Login' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Hide Login' ); ?></span></h3>
 					</a>
 					<p><?php echo esc_html( 'This LoginPress add-on lets you change the login page URL to anything you want. It will give a hard time to spammers who keep hitting to your login page. This is helpful for Brute force attacks. One caution to use this add-on is you need to remember the custom login url after you change it. We have an option to email your custom login url so you remember it.' ); ?>
 					</p>
@@ -265,9 +255,10 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 				<?php
 		}
 
-		/** The Static addons cards for pro.
+		/**
+		 * The Static addons cards for free.
 		 *
-		 * @version 1.5.8
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public static function free_static_addon_cards() {
@@ -281,7 +272,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						class="loginpress_addons_links">
 
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/login-logout-menu.svg' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Login Logout Menu' ); ?></span>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Login Logout Menu' ); ?></span>
 						</h3>
 					</a>
 
@@ -300,7 +291,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						class="loginpress_addons_links">
 
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/login-redirects.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Login Redirects' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Login Redirects' ); ?></span></h3>
 					</a>
 
 					<p><?php echo esc_html( 'Redirects users based on their roles. This is helpful, If you have an editor and want to redirect him to his editor stats page. Restrict your subscribers, guests or even customers to certain pages instead of wp-admin. This add-on has a cool UX/UI to manage all the login redirects you have created on your site.' ); ?>
@@ -318,7 +309,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						class="loginpress_addons_links">
 
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/social-login.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Social Login' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Social Login' ); ?></span></h3>
 					</a>
 
 					<p><?php echo esc_html( 'Social login from LoginPress is an add-on which provides facility your users to log in and Register via Facebook, Google, and Twitter. This add-on will eliminate the Spam and Bot registrations. This add-on will help your users to hassle-free registrations/logins on your site.' ); ?>
@@ -336,7 +327,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						class="loginpress_addons_links">
 
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/login-widget.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Login Widget' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Login Widget' ); ?></span></h3>
 					</a>
 
 					<p><?php echo esc_html( 'This LoginPress add-on is a widget you can use into your blog sidebar. It uses an Ajax way to login via the sidebar. You may need to know HTML/CSS to give it style according to your site even we have styled it in general.' ); ?>
@@ -355,7 +346,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						class="loginpress_addons_links">
 
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/limit-login-attempts.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Limit Login Attempts' ); ?></span>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Limit Login Attempts' ); ?></span>
 						</h3>
 					</a>
 
@@ -374,7 +365,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						class="loginpress_addons_links">
 
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/auto-login.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Auto Login' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Auto Login' ); ?></span></h3>
 					</a>
 
 					<p><?php echo esc_html( 'This LoginPress add-on lets you (Administrator) generates a unique URL for your certain users who you don\'t want to provide a password to login to your site. This Pro add-on gives you a list of all the users who you have given auto-generated login links. You can disable someone\'s access and delete certain users.' ); ?>
@@ -392,7 +383,7 @@ if ( ! class_exists( 'LoginPress_Static_Addons' ) ) :
 						class="loginpress_addons_links">
 
 						<h3><img src="<?php echo esc_url( LOGINPRESS_DIR_URL . 'img/addons/hide-login.png' ); ?>"
-								class="loginpress_addons_thumbnails"><span><?php echo esc_html( 'Hide Login' ); ?></span></h3>
+								class="loginpress_addons_thumbnails" alt=""><span><?php echo esc_html( 'Hide Login' ); ?></span></h3>
 					</a>
 
 					<p><?php echo esc_html( 'This LoginPress add-on lets you change the login page URL to anything you want. It will give a hard time to spammers who keep hitting to your login page. This is helpful for Brute force attacks. One caution to use this add-on is you need to remember the custom login url after you change it. We have an option to email your custom login url so you remember it.' ); ?>

@@ -3,13 +3,14 @@
  * Plugin Name: LoginPress
  * Plugin URI: https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&utm_campaign=pro-upgrade&utm_content=plugin-uri
  * Description: LoginPress is the best <code>wp-login</code> Login Page Customizer plugin by <a href="https://wpbrigade.com/?utm_source=loginpress-lite&utm_medium=plugins&utm_campaign=wpbrigade-home&utm_content=WPBrigade-text-link">WPBrigade</a> which allows you to completely change the layout of login, register and forgot password forms.
- * Version: 6.2.5
+ * Version: 7.0.0
  * Author: LoginPress
  * Author URI: https://loginpress.pro?utm_source=loginpress-lite&utm_medium=plugin-header&utm_campaign=pro-upgrade&utm_content=author-uri
  * Text Domain: loginpress
  * Domain Path: /languages
- * Requires at least: 4.0
- * Tested up to: 7.0
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
+ * Tested up to: 7.2
  * License: GPLv2 or later
  * GitHub Plugin URI: https://github.com/WPBrigade/loginpress
  *
@@ -23,8 +24,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-
 // Define constants for PHPStan.
 if ( ! defined( 'LOGINPRESS_PLUGIN_BASENAME' ) ) {
 	define( 'LOGINPRESS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -42,7 +41,7 @@ if ( ! defined( 'LOGINPRESS_ROOT_FILE' ) ) {
 	define( 'LOGINPRESS_ROOT_FILE', __FILE__ );
 }
 if ( ! defined( 'LOGINPRESS_VERSION' ) ) {
-	define( 'LOGINPRESS_VERSION', '6.2.5' );
+	define( 'LOGINPRESS_VERSION', '7.0.0' );
 }
 if ( ! defined( 'LOGINPRESS_FEEDBACK_SERVER' ) ) {
 	define( 'LOGINPRESS_FEEDBACK_SERVER', 'https://wpbrigade.com/' );
@@ -55,6 +54,7 @@ if ( ! function_exists( 'loginpress_wpb53407382' ) ) {
 	/**
 	 * Create a helper function for easy SDK access.
 	 *
+	 * @version 7.0.0
 	 * @return mixed
 	 */
 	function loginpress_wpb53407382() {
@@ -103,6 +103,7 @@ if ( ! function_exists( 'loginpress_wpb53407382' ) ) {
 						'loginpress_review_dismiss'      => '',
 						'loginpress_active_time'         => '',
 						'_loginpress_optin'              => '',
+						'_loginpress_welcome_completed'  => '',
 						'wpb_sdk_loginpress'             => '',
 						'wpb_sdk_loginpress_fallback_verify_token' => '',
 						'wpb_sdk_loginpress_initial_log_sent' => '',
@@ -132,7 +133,7 @@ if ( ! class_exists( 'LoginPress' ) ) :
 	 *
 	 * @package   LoginPress
 	 * @since 1.0.0
-	 * @version 6.2.5
+	 * @version 7.0.0
 	 */
 	final class LoginPress {
 		use LoginPress_Rest_Trait;
@@ -142,7 +143,7 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 *
 		 * @var string Current version of the LoginPress plugin.
 		 */
-		public $version = '6.2.5';
+		public $version = '7.0.0';
 
 		/**
 		 * The single instance of the LoginPress class.
@@ -174,6 +175,76 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 * @var mixed Array of countries data or null if not loaded.
 		 */
 		public $countries = null;
+
+		/**
+		 * Custom password field module (constructor registers hooks).
+		 *
+		 * @var LoginPress_Custom_Password|null
+		 */
+		public $custom_password = null;
+
+		/**
+		 * Password strength module (constructor registers hooks).
+		 *
+		 * @var LoginPress_Password_Strength|null
+		 */
+		public $password_strength = null;
+
+		/**
+		 * Force password reset module (constructor registers hooks).
+		 *
+		 * @var LoginPress_Force_Password_Reset|null
+		 */
+		public $force_password_reset = null;
+
+		/**
+		 * Compatibility helpers (constructor registers hooks).
+		 *
+		 * @var LoginPress_Compatibility|null
+		 */
+		public $compatibility = null;
+
+		/**
+		 * Addons meta (constructor registers hooks).
+		 *
+		 * @var LoginPress_Addons_Meta|null
+		 */
+		public $addons_meta = null;
+
+		/**
+		 * Customizer module (constructor registers hooks).
+		 *
+		 * @var LoginPress_Customizer|null
+		 */
+		public $customizer = null;
+
+		/**
+		 * Welcome screen module.
+		 *
+		 * @var LoginPress_Welcome_Screen|null
+		 */
+		public $welcome_screen = null;
+
+		/**
+		 * Settings module (constructor registers hooks).
+		 *
+		 * @var LoginPress_Settings|null
+		 */
+		public $settings = null;
+
+		/**
+		 * Login order module (username/email login preference).
+		 *
+		 * @var LoginPress_Login_Order|null
+		 */
+		public $login_order = null;
+
+		/**
+		 * Auto-creates the LoginPress page when missing.
+		 *
+		 * @var LoginPress_Page_Create|null
+		 */
+		public $loginpress_page_create = null;
 
 		/**
 		 * Class Constructor.
@@ -209,19 +280,28 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 * Include required core files used in admin and on the frontend.
 		 *
 		 * @since 1.0.0
-		 * @version 3.0.0
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function includes() {
 
+			include_once LOGINPRESS_DIR_PATH . 'include/loginpress-utilities.php';
 			include_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-compatibility.php';
+			$this->compatibility = new LoginPress_Compatibility();
 			include_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-domains.php';
 			include_once LOGINPRESS_DIR_PATH . 'classes/customizer/class-loginpress-customizer.php';
 			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-setup.php';
 			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-ajax.php';
+			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-welcome-screen.php';
+			$this->welcome_screen = new LoginPress_Welcome_Screen();
+			$this->welcome_screen->loginpress_welcome_init();
 			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-developer-hooks.php';
 			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-notifications.php';
-			include_once LOGINPRESS_DIR_PATH . 'include/loginpress-utilities.php';
+			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-dashboard.php';
+			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-error-logger.php';
+			// Load early so addons_options_array() can hook `init` to sync new addons (meta was previously loaded only on Add-ons page, after init). since 6.3.0.
+			require_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-addons-meta.php';
+			$this->addons_meta = new LoginPress_Addons_Meta();
 			if ( is_multisite() ) {
 				require_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-theme-template.php';
 			}
@@ -236,20 +316,30 @@ if ( ! class_exists( 'LoginPress' ) ) :
 			$login_with_email = isset( $loginpress_setting['login_order'] ) ? $loginpress_setting['login_order'] : 'default';
 			if ( 'default' !== $login_with_email ) {
 				include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-login-order.php';
-				new LoginPress_Login_Order();
+				$this->login_order = new LoginPress_Login_Order();
 			}
 
 			$enable_reg_pass_field = isset( $loginpress_setting['enable_reg_pass_field'] ) ? $loginpress_setting['enable_reg_pass_field'] : 'off';
 			if ( 'off' !== $enable_reg_pass_field ) {
 				include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-custom-password.php';
-				new LoginPress_Custom_Password();
+				$this->custom_password = new LoginPress_Custom_Password();
+			}
+
+			// Evaluated on every load so the one-time flag reflects the settings at upgrade time. since 7.0.0.
+			$pass_strength_legacy = loginpress_pass_strength_legacy_mode( $loginpress_setting );
+			$enable_pass_strength = isset( $loginpress_setting['enable_pass_strength'] ) ? $loginpress_setting['enable_pass_strength'] : 'off';
+			if ( 'off' !== $enable_pass_strength ) {
+				// Always define the class: Pro widgets call its static hint helper.
 				include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-password-strength.php';
-				new LoginPress_Password_Strength();
+				// Sites upgraded from 6.x with Custom Password Fields off keep the 6.x scope.
+				if ( 'off' !== $enable_reg_pass_field || ! $pass_strength_legacy ) {
+					$this->password_strength = new LoginPress_Password_Strength();
+				}
 			}
 			$loginpress_password_reset_time_limit = isset( $loginpress_setting['loginpress_password_reset_time_limit'] ) ? $loginpress_setting['loginpress_password_reset_time_limit'] : 'off';
 			if ( 'off' !== $loginpress_password_reset_time_limit ) {
 				include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-force-password-reset.php';
-				new LoginPress_Force_Password_Reset();
+				$this->force_password_reset = new LoginPress_Force_Password_Reset();
 			}
 		}
 
@@ -257,7 +347,7 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 * Hook into actions and filters
 		 *
 		 * @since  1.0.0
-		 * @version 3.0.0
+		 * @version 7.0.0
 		 * @return void
 		 *
 		 * phpcs:disable PSR2.Methods.MethodDeclaration.Underscore
@@ -266,11 +356,15 @@ if ( ! class_exists( 'LoginPress' ) ) :
 			add_action( 'rest_api_init', array( $this, 'loginpress_register_routes' ) );
 			add_action( 'admin_menu', array( $this, 'register_options_page' ) );
 			add_action( 'init', array( $this, 'textdomain' ) );
+			add_filter( 'get_pages', array( $this, 'loginpress_exclude_page_from_pages' ) );
+			add_filter( 'render_block_core/navigation-link', array( $this, 'loginpress_hide_navigation_link' ), 10, 2 );
+			add_filter( 'wp_nav_menu_objects', array( $this, 'loginpress_exclude_page_from_nav_menu' ) );
+			add_filter( 'wp_list_pages_excludes', array( $this, 'loginpress_exclude_page_from_list_pages' ) );
 			add_filter( 'plugin_row_meta', array( $this, '_row_meta' ), 10, 2 );
 			add_action( 'admin_enqueue_scripts', array( $this, '_admin_scripts' ) );
 			add_filter( 'plugin_action_links', array( $this, 'loginpress_action_links' ), 10, 2 );
 			add_action( 'admin_init', array( $this, 'redirect_optin' ) );
-			add_filter( 'auth_cookie_expiration', array( $this, '_change_auth_cookie_expiration' ), 10, 3 );
+			add_filter( 'auth_cookie_expiration', array( $this, '_change_auth_cookie_expiration' ), 10, 2 );
 			add_action( 'wp_wpb_sdk_after_uninstall', array( $this, 'plugin_uninstallation' ) );
 			if ( is_multisite() ) {
 				add_action( 'admin_init', array( $this, 'redirect_loginpress_edit_page' ) );
@@ -295,6 +389,130 @@ if ( ! class_exists( 'LoginPress' ) ) :
 					}
 				}
 			}
+			add_filter( 'wpb_sdk_optin_logo_url_loginpress', array( $this, 'loginpress_sdk_optin_form_logo_url' ) );
+		}
+
+		/**
+		 * Get the LoginPress page ID.
+		 *
+		 * @since 7.0.0
+		 * @return int
+		 */
+		public function loginpress_get_customizer_page_id() {
+			$settings = get_option( 'loginpress_setting', array() );
+			return isset( $settings['loginpress_page'] ) ? absint( $settings['loginpress_page'] ) : 0;
+		}
+
+		/**
+		 * Check if the LoginPress page should be hidden on this request.
+		 *
+		 * @since 7.0.0
+		 * @return bool
+		 */
+		public function loginpress_should_hide_page() {
+			if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_customize_preview() ) {
+				return false;
+			}
+
+			return (bool) $this->loginpress_get_customizer_page_id();
+		}
+
+		/**
+		 * Remove the LoginPress page from frontend page lists (block themes).
+		 *
+		 * Runs on get_pages() so the Page List block (block themes) also hides the page.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Post[] $pages List of page objects.
+		 * @return WP_Post[] Pages without the LoginPress page.
+		 */
+		public function loginpress_exclude_page_from_pages( $pages ) {
+			if ( ! $this->loginpress_should_hide_page() ) {
+				return $pages;
+			}
+
+			$page_id = $this->loginpress_get_customizer_page_id();
+
+			if ( ! $page_id ) {
+				return $pages;
+			}
+
+			foreach ( $pages as $key => $page ) {
+				if ( $page_id === (int) $page->ID ) {
+					unset( $pages[ $key ] );
+				}
+			}
+
+			return array_values( $pages );
+		}
+
+		/**
+		 * Hide the LoginPress page from the frontend navigation block (link and submenu).
+		 *
+		 * @since 7.0.0
+		 * @param string $block_content Rendered block HTML.
+		 * @param array  $block         Parsed block data.
+		 * @return string Empty string for the LoginPress page link, otherwise the original HTML.
+		 */
+		public function loginpress_hide_navigation_link( $block_content, $block ) {
+			if ( ! $this->loginpress_should_hide_page() ) {
+				return $block_content;
+			}
+
+			$page_id = $this->loginpress_get_customizer_page_id();
+			$link_id = isset( $block['attrs']['id'] ) ? absint( $block['attrs']['id'] ) : 0;
+			$kind    = $block['attrs']['kind'] ?? '';
+			$type    = $block['attrs']['type'] ?? '';
+
+			if ( 'post-type' !== $kind || 'page' !== $type ) {
+				return $block_content;
+			}
+
+			if ( $page_id && $page_id === $link_id ) {
+				return '';
+			}
+
+			return $block_content;
+		}
+
+		/**
+		 * Remove the LoginPress page from classic nav menus.
+		 *
+		 * @since 7.0.0
+		 * @param array $items Menu items.
+		 * @return array
+		 */
+		public function loginpress_exclude_page_from_nav_menu( $items ) {
+			if ( ! $this->loginpress_should_hide_page() ) {
+				return $items;
+			}
+
+			$page_id = $this->loginpress_get_customizer_page_id();
+
+			foreach ( $items as $key => $item ) {
+				if ( 'page' === $item->object && $page_id === (int) $item->object_id ) {
+					unset( $items[ $key ] );
+				}
+			}
+
+			return $items;
+		}
+
+		/**
+		 * Exclude the LoginPress page from wp_list_pages().
+		 *
+		 * @since 7.0.0
+		 * @param array $exclude_array Page IDs to exclude.
+		 * @return array
+		 */
+		public function loginpress_exclude_page_from_list_pages( $exclude_array ) {
+			if ( ! $this->loginpress_should_hide_page() ) {
+				return $exclude_array;
+			}
+
+			$exclude_array[] = $this->loginpress_get_customizer_page_id();
+
+			return $exclude_array;
 		}
 
 		/**
@@ -319,36 +537,11 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 * Redirect to Optin page.
 		 *
 		 * @since 1.0.15
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function redirect_optin() {
-			if ( ! current_user_can( 'manage_options' ) ) {
-				return;
-			}
-
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only `page` admin query arg for redirect routing (not POST form data).
-			$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['page'] ) ) : '';
-
-			if (
-				$page
-				&& in_array( $page, array( 'loginpress-settings', 'loginpress', 'abw' ), true )
-				&& ! get_option( '_loginpress_optin' )
-			) {
-				$page_redirect = 'loginpress' === $page ? 'loginpress' : 'loginpress-settings';
-				wp_safe_redirect( admin_url( 'admin.php?page=loginpress-optin&redirect-page=' . rawurlencode( $page_redirect ) ) );
-				exit;
-			}
-
-			if (
-				get_option( '_loginpress_optin' )
-				&& 'yes' === get_option( '_loginpress_optin' )
-				&& isset( $_GET['page'] )
-				&& 'loginpress-optin' === sanitize_text_field( wp_unslash( (string) $_GET['page'] ) )
-			) {
-				wp_safe_redirect( admin_url( 'admin.php?page=loginpress-settings' ) );
-				exit;
-			}
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+			LoginPress_Welcome_Screen::loginpress_maybe_redirect_welcome();
 		}
 
 		/**
@@ -404,6 +597,7 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 * Create LoginPress Page Template.
 		 *
 		 * @since 1.1.3
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function check_loginpress_page() {
@@ -411,7 +605,7 @@ if ( ! class_exists( 'LoginPress' ) ) :
 			// Retrieve the LoginPress admin page option, that was created during the activation process.
 			$option = $this->get_loginpress_page();
 
-			include LOGINPRESS_DIR_PATH . 'include/class-loginpress-page-create.php';
+			include_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-page-create.php';
 			// Retrieve the status of the page, if the option is available.
 			if ( $option ) {
 				$page   = get_post( $option );
@@ -422,7 +616,7 @@ if ( ! class_exists( 'LoginPress' ) ) :
 
 			// Check the status of the page. Let's fix it, if the page is missing or in the trash.
 			if ( empty( $status ) || 'trash' === $status ) {
-				new LoginPress_Page_Create();
+				$this->loginpress_page_create = new LoginPress_Page_Create();
 			}
 		}
 
@@ -447,8 +641,8 @@ if ( ! class_exists( 'LoginPress' ) ) :
 			// Generate the redirect url.
 			$url = add_query_arg(
 				array(
-					'autofocus[section]' => 'loginpress_panel',
-					'url'                => rawurlencode( $page_url ? $page_url : '' ),
+					'autofocus[panel]' => 'loginpress_panel',
+					'url'              => rawurlencode( $page_url ? $page_url : '' ),
 				),
 				admin_url( 'customize.php' )
 			);
@@ -479,26 +673,25 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 * Show Opt-in Page.
 		 *
 		 * @since 1.0.15
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function render_optin() {
-			include LOGINPRESS_DIR_PATH . 'lib/wpb-sdk/views/loginpress-optin-form.php';
+			if ( function_exists( 'wpb_sdk_render_optin_form' ) ) {
+				wpb_sdk_render_optin_form( 'loginpress' );
+			}
 		}
 
 		/**
 		 * Session Expiration.
 		 *
-		 * @since  1.0.18
-		 * @version 6.2.3
-		 * @param int  $expiration Default expiration time in seconds.
-		 * @param int  $user_id    The user ID.
-		 * @param bool $remember   Whether to remember the user.
+		 * @since 1.0.18
+		 * @version 7.0.0
+		 * @param int $expiration Default expiration time in seconds.
+		 * @param int $user_id    User ID.
 		 * @return int Modified expiration time in seconds.
-		 *
-		 * phpcs:disable PSR2.Methods.MethodDeclaration.Underscore
-		 * phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		 */
-		public function _change_auth_cookie_expiration( $expiration, $user_id, $remember ) {
+		public function _change_auth_cookie_expiration( $expiration, $user_id ) {
 			$loginpress_setting = get_option( 'loginpress_setting' );
 			$expiration_time    = isset( $loginpress_setting['session_expiration'] ) ? absint( $loginpress_setting['session_expiration'] ) : 0;
 			$expiration_max     = loginpress_session_expiration_max();
@@ -526,45 +719,87 @@ if ( ! class_exists( 'LoginPress' ) ) :
 			 */
 			$filter_role = apply_filters( 'loginpress_exclude_role_session', false );
 
-			if ( $filter_role ) {
-				$user_data = get_userdata( $user_id );
-				if ( ! $user_data ) {
-					return $expiration;
-				}
-				$user_roles = $user_data->roles;
-
-				// if $filter_role is array, return the default $expiration for each defined role.
-				if ( is_array( $filter_role ) ) {
-					foreach ( $filter_role as $role ) {
-						if ( in_array( $role, $user_roles, true ) ) {
-							return $expiration;
-						}
-					}
-				} elseif ( in_array( $filter_role, $user_roles, true ) ) {
-					return $expiration;
-				}
+			if ( $this->loginpress_user_excluded_from_session_expiration( $filter_role, $user_id ) ) {
+				return $expiration;
 			}
 
 			// Convert Duration (minutes) of the expiration period in seconds.
-			$expiration = $expiration_time * 60;
+			return $expiration_time * 60;
+		}
 
-			return $expiration;
+		/**
+		 * Whether the user role is excluded from LoginPress session expiration.
+		 *
+		 * @since 7.0.0
+		 * @param string|array|false $filter_role Role name, list of roles, or false.
+		 * @param int                $user_id     User ID.
+		 * @return bool
+		 */
+		private function loginpress_user_excluded_from_session_expiration( $filter_role, $user_id ) {
+			if ( ! $filter_role ) {
+				return false;
+			}
+
+			$user_data = get_userdata( $user_id );
+			if ( ! $user_data ) {
+				return true;
+			}
+
+			$user_roles = $user_data->roles;
+
+			if ( is_array( $filter_role ) ) {
+				foreach ( $filter_role as $role ) {
+					if ( in_array( $role, $user_roles, true ) ) {
+						return true;
+					}
+				}
+				return false;
+			}
+
+			return in_array( $filter_role, $user_roles, true );
 		}
 
 		/**
 		 * Load JS or CSS files at admin side and enqueue them.
 		 *
+		 * phpcs:disable PSR2.Methods.MethodDeclaration.Underscore
+		 *
+		 * @version 7.0.0
 		 * @param string $hook The current admin page hook identifier.
 		 * @return void
-		 * @version 6.2.3
-		 *
-		 * phpcs:disable PSR2.Methods.MethodDeclaration.Underscore
 		 */
 		public function _admin_scripts( $hook ) {
-			if ( 'toplevel_page_loginpress-settings' === $hook ) {
-				wp_enqueue_script( 'youtube-api', 'https://www.youtube.com/iframe_api', array(), LOGINPRESS_VERSION, true );
+			if ( 'loginpress_page_loginpress-settings' === $hook ) {
+				$this->loginpress_enqueue_youtube_api();
+			}
 
-				$js_code = '
+			$should_load = $this->loginpress_should_load_admin_assets( $hook );
+			$pro_loaded  = class_exists( 'LoginPress_Pro' );
+			// The Dashboard has its own bundle and Free adds nothing to users.php; there the
+			// settings bundle only hosts Pro's React (which depends on it) and license notices.
+			$pro_host_hook = in_array( $hook, array( 'toplevel_page_loginpress-dashboard', 'users.php' ), true );
+			$react_load    = $pro_host_hook ? $pro_loaded : $should_load;
+
+			if ( $react_load ) {
+				$this->loginpress_enqueue_react_settings( $hook );
+			}
+			if ( $should_load || $react_load ) {
+				$this->loginpress_enqueue_admin_page_assets( $hook );
+			}
+
+			wp_enqueue_script( 'lp_outside_plugin_admin', loginpress_get_asset_url( 'js/outside-plugin-admin.js' ), array(), loginpress_get_asset_version( 'js/outside-plugin-admin.js' ), false );
+		}
+
+		/**
+		 * Enqueue YouTube iframe API and pause-other-videos inline script.
+		 *
+		 * @since 7.0.0
+		 * @return void
+		 */
+		private function loginpress_enqueue_youtube_api() {
+			wp_enqueue_script( 'youtube-api', 'https://www.youtube.com/iframe_api', array(), LOGINPRESS_VERSION, true );
+
+			$js_code = '
 			var ytPlayers = {};
 
 			function onYouTubeIframeAPIReady() {
@@ -602,82 +837,173 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		}
 		';
 
-				wp_add_inline_script( 'youtube-api', $js_code );
+			wp_add_inline_script( 'youtube-api', $js_code );
+		}
+
+		/**
+		 * Whether the current admin hook should load LoginPress admin assets.
+		 *
+		 * @since 7.0.0
+		 * @param string $hook Current admin page hook.
+		 * @return bool
+		 */
+		private function loginpress_should_load_admin_assets( $hook ) {
+			$hooks = array(
+				'loginpress_page_loginpress-settings',
+				'toplevel_page_loginpress-dashboard',
+				'loginpress_page_loginpress-addons',
+				'loginpress_page_loginpress-help',
+				'loginpress_page_loginpress-import-export',
+				'loginpress_page_loginpress-license',
+				'admin_page_loginpress-optin',
+			);
+
+			return in_array( $hook, $hooks, true );
+		}
+
+		/**
+		 * Register and localize the React settings bundle.
+		 *
+		 * @since 7.0.0
+		 * @param string $hook Current admin page hook.
+		 * @return void
+		 */
+		private function loginpress_enqueue_react_settings( $hook ) {
+			$asset_file = LOGINPRESS_DIR_PATH . 'build/settings.asset.php';
+			$asset      = file_exists( $asset_file ) ? require $asset_file : array(
+				'dependencies' => array( 'wp-element', 'wp-i18n', 'wp-api-fetch' ),
+				'version'      => LOGINPRESS_VERSION,
+			);
+
+			wp_register_script(
+				'loginpress-react-settings',
+				LOGINPRESS_DIR_URL . 'build/settings.js',
+				$asset['dependencies'],
+				$asset['version'],
+				true
+			);
+
+			wp_enqueue_script( 'loginpress-react-settings' );
+			wp_enqueue_style(
+				'loginpress_style_react',
+				plugins_url( 'build/settings.css', __FILE__ ),
+				array(),
+				$asset['version']
+			);
+			wp_style_add_data( 'loginpress_style_react', 'rtl', 'replace' );
+
+			wp_set_script_translations( 'loginpress-react-settings', 'loginpress', LOGINPRESS_DIR_PATH . 'languages' );
+
+			wp_localize_script(
+				'loginpress-react-settings',
+				'loginpressReactData',
+				$this->loginpress_build_react_localize_data( $hook )
+			);
+
+			loginpress_enqueue_pro_settings_compat( $hook );
+		}
+
+		/**
+		 * Build localize data for the React settings script.
+		 *
+		 * @since 7.0.0
+		 * @param string $hook Current admin page hook.
+		 * @return array<string, mixed>
+		 */
+		private function loginpress_build_react_localize_data( $hook ) {
+			$is_pro_active        = is_plugin_active( 'loginpress-pro/loginpress-pro.php' );
+			$is_license_activated = false;
+			if ( $is_pro_active && class_exists( 'LoginPress_Pro' ) && is_callable( array( 'LoginPress_Pro', 'is_activated' ) ) ) {
+				$is_license_activated = LoginPress_Pro::is_activated();
 			}
 
-			$should_load = ( 'toplevel_page_loginpress-settings' === $hook || 'loginpress_page_loginpress-addons' === $hook || 'loginpress_page_loginpress-help' === $hook || 'loginpress_page_loginpress-import-export' === $hook || 'loginpress_page_loginpress-license' === $hook || 'admin_page_loginpress-optin' === $hook );
+			$license_tab_url = admin_url( 'admin.php?page=loginpress-settings&tab=loginpress_pro_license' );
 
-			if ( version_compare( LOGINPRESS_VERSION, '6.0.0', '>=' ) ) {
-				if ( $should_load || 'users.php' == $hook ) { // phpcs:ignore
-					// Register script first with all parameters.
-					wp_register_script( 'loginpress-react-settings', LOGINPRESS_DIR_URL . 'build/index.js', array( 'wp-element', 'wp-i18n', 'wp-api-fetch' ), LOGINPRESS_VERSION, true );
+			/**
+			 * Filters the purchase / pricing URL in the license sticky notice.
+			 *
+			 * @since 6.2.3
+			 *
+			 * @param string $url Pricing page URL.
+			 */
+			$purchase_license_url = apply_filters(
+				'loginpress_license_sticky_purchase_url',
+				'https://loginpress.pro/pricing/?utm_source=loginpress-pro&utm_medium=license-sticky-notice&utm_campaign=pro-upgrade&utm_content=Purchase+New+License'
+			);
 
-					// Enqueue the registered script.
-					wp_enqueue_script( 'loginpress-react-settings' );
-					wp_enqueue_style( 'loginpress_style_react', plugins_url( 'build/index.css', __FILE__ ), array(), LOGINPRESS_VERSION );
+			$active_addons = $is_pro_active ? loginpress_get_pro_active_addon_slugs() : array();
+			$hidelogin     = get_option( 'loginpress_hidelogin' );
 
-					// Set translations.
-					wp_set_script_translations( 'loginpress-react-settings', 'loginpress', LOGINPRESS_DIR_PATH . 'languages' );
+			$react_data = array(
+				'ajaxUrl'                 => admin_url( 'admin-ajax.php' ),
+				'isProActive'             => $is_pro_active,
+				// Force Login must show visitors the login page, which reveals a Hide Login slug.
+				'hideLoginSlugSet'        => in_array( 'hide-login', (array) $active_addons, true ) && is_array( $hidelogin ) && ! empty( $hidelogin['rename_login_slug'] ),
+				'proxyHeadersDetected'    => loginpress_proxy_headers_detected(),
+				'proxyTrustOverridden'    => $is_pro_active && loginpress_trust_proxy_headers() !== ( 'on' === loginpress_get_saved_proxy_trust() ),
+				'activeAddons'            => $active_addons,
+				'isLicenseActivated'      => $is_license_activated,
+				'licenseTabUrl'           => esc_url( $license_tab_url ),
+				'purchaseLicenseUrl'      => esc_url( $purchase_license_url ),
+				'licenseStickyInCore'     => true,
+				'wp_login_url'            => wp_login_url(),
+				'language_switcher'       => ! empty( get_available_languages() ),
+				'sessionExpirationMax'    => loginpress_session_expiration_max(),
+				'showRegisterFieldsAddon' => LoginPress_Addons_Meta::loginpress_show_register_fields_addon_ui(),
+				'usersCanRegister'        => (bool) get_option( 'users_can_register' ),
+				'generalSettingsUrl'      => esc_url( admin_url( 'options-general.php' ) ),
+			);
 
-					// Localize script data.
-					$is_pro_active = is_plugin_active( 'loginpress-pro/loginpress-pro.php' );
-
-					$is_license_activated = false;
-					if ( $is_pro_active && class_exists( 'LoginPress_Pro' ) && is_callable( array( 'LoginPress_Pro', 'is_activated' ) ) ) {
-						$is_license_activated = LoginPress_Pro::is_activated();
-					}
-
-					$license_tab_url = admin_url( 'admin.php?page=loginpress-settings&tab=loginpress_pro_license' );
-
-					/**
-					 * Filters the purchase / pricing URL in the license sticky notice.
-					 *
-					 * @since 6.2.3
-					 *
-					 * @param string $url Pricing page URL.
-					 */
-					$purchase_license_url = apply_filters(
-						'loginpress_license_sticky_purchase_url',
-						'https://loginpress.pro/pricing/?utm_source=loginpress-pro&utm_medium=license-sticky-notice&utm_campaign=pro-upgrade&utm_content=Purchase+New+License'
-					);
-
-					$languages = ! empty( get_available_languages() );
-
-					wp_localize_script(
-						'loginpress-react-settings',
-						'loginpressReactData',
-						array(
-							'ajaxUrl'              => admin_url( 'admin-ajax.php' ),
-							'isProActive'          => $is_pro_active,
-							'isLicenseActivated'   => $is_license_activated,
-							'licenseTabUrl'        => esc_url( $license_tab_url ),
-							'purchaseLicenseUrl'   => esc_url( $purchase_license_url ),
-							'licenseStickyInCore'  => true,
-							'wp_login_url'         => wp_login_url(),
-							'language_switcher'    => $languages,
-							'sessionExpirationMax' => loginpress_session_expiration_max(),
-						)
-					);
-				}
+			if ( 'loginpress_page_loginpress-addons' === $hook && loginpress_addons_react() ) {
+				require_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-addons.php';
+				$loginpress_addons_boot = new LoginPress_Addons();
+				/**
+				 * Ignore next line for PHPStan analysis.
+				 *
+				 * @phpstan-ignore-next-line
+				 */
+				$loginpress_addons_boot->addons_array_construct();
+				/**
+				 * Ignore next line for PHPStan analysis.
+				 *
+				 * @phpstan-ignore-next-line
+				 */
+				$react_data['addonsPage'] = $loginpress_addons_boot->get_addons_page_config();
 			}
 
-			if ( $should_load ) {
-				wp_enqueue_style( 'loginpress_style', plugins_url( 'css/style.css', __FILE__ ), array(), LOGINPRESS_VERSION );
-				wp_enqueue_script( 'loginpress_js', plugins_url( 'js/admin-custom.js', __FILE__ ), array(), LOGINPRESS_VERSION, false );
+			return $react_data;
+		}
 
-				// Array for localize.
-				$loginpress_localize = array(
-					'plugin_url'            => plugins_url(),
-					'localize_translations' => array(
-						_x( 'Name', 'Login Redirect Roles', 'loginpress' ),
-					),
-					'help_nonce'            => wp_create_nonce( 'loginpress-log-nonce' ),
+		/**
+		 * Enqueue classic admin CSS/JS for LoginPress screens.
+		 *
+		 * @since 7.0.0
+		 * @param string $hook Current admin page hook.
+		 * @return void
+		 */
+		private function loginpress_enqueue_admin_page_assets( $hook ) {
+			loginpress_enqueue_style_asset( 'loginpress_style', 'css/style.css' );
+			loginpress_enqueue_script_asset( 'loginpress_js', 'js/admin-custom.js', array(), false );
 
-				);
+			$loginpress_localize = array(
+				'plugin_url'            => plugins_url(),
+				'localize_translations' => array(
+					_x( 'Name', 'Login Redirect Roles', 'loginpress' ),
+				),
+				'help_nonce'            => wp_create_nonce( 'loginpress-log-nonce' ),
+			);
 
-				wp_localize_script( 'loginpress_js', 'loginpress_script', $loginpress_localize );
+			wp_localize_script( 'loginpress_js', 'loginpress_script', $loginpress_localize );
+
+			if ( function_exists( 'loginpress_addons_react' ) && loginpress_addons_react() && 'loginpress_page_loginpress-addons' === $hook ) {
+				$loginpress_addons_notice_move = 'document.addEventListener( "DOMContentLoaded", function () {'
+					. 'var notices = document.querySelectorAll( ".notice:not(.loginpress-notice)" );'
+					. 'var container = document.getElementById( "loginpress-notices-container" );'
+					. 'if ( ! container ) { return; }'
+					. 'notices.forEach( function ( notice ) { container.appendChild( notice ); } );'
+					. '} );';
+				wp_add_inline_script( 'loginpress_js', $loginpress_addons_notice_move );
 			}
-			wp_enqueue_script( 'lp_outside_plugin_admin', plugins_url( 'js/outside-plugin-admin.js', __FILE__ ), array(), LOGINPRESS_VERSION, false );
 		}
 
 		/**
@@ -721,10 +1047,13 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		 * Plugin activation.
 		 *
 		 * @since  1.0.15
-		 * @version 1.0.22
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public static function plugin_activation() {
+
+			include_once LOGINPRESS_DIR_PATH . 'classes/class-loginpress-error-logger.php';
+			loginpress_schedule_error_log_cleanup();
 
 			$loginpress_key     = get_option( 'loginpress_customization' );
 			$loginpress_setting = get_option( 'loginpress_setting' );
@@ -741,11 +1070,29 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		}
 
 		/**
-		 * Plugin uninstallation.
+		 * Plugin deactivation: stop the error log cleanup cron.
 		 *
+		 * @since 7.0.0
 		 * @return void
 		 */
-		public function plugin_uninstallation() {
+		public static function plugin_deactivation() {
+			wp_clear_scheduled_hook( 'loginpress_cleanup_error_logs' );
+		}
+
+		/**
+		 * Plugin uninstallation callback for the shared WPB SDK action.
+		 *
+		 * Only cleans LoginPress data when LoginPress itself is uninstalled —
+		 * other WPBrigade products fire the same action with their own slug.
+		 *
+		 * @param string $slug Uninstalling product slug from the SDK.
+		 * @return void
+		 */
+		public function plugin_uninstallation( $slug = '' ) {
+			if ( 'loginpress' !== $slug ) {
+				return;
+			}
+
 			include_once LOGINPRESS_DIR_PATH . 'include/uninstall.php';
 		}
 
@@ -753,9 +1100,9 @@ if ( ! class_exists( 'LoginPress' ) ) :
 		/**
 		 * Pull the LoginPress page from options.
 		 *
-		 * @access public
 		 * @since 1.1.3
-		 * @version 1.1.7
+		 * @version 7.0.0
+		 * @access public
 		 * @return mixed
 		 */
 		public function get_loginpress_page() {
@@ -764,9 +1111,20 @@ if ( ! class_exists( 'LoginPress' ) ) :
 			if ( ! is_array( $loginpress_setting ) && empty( $loginpress_setting ) ) {
 				$loginpress_setting = array();
 			}
-			$page = array_key_exists( 'loginpress_page', $loginpress_setting ) ? get_post( $loginpress_setting['loginpress_page'] ) : false;
 
-			return $page;
+			return array_key_exists( 'loginpress_page', $loginpress_setting )
+				? get_post( $loginpress_setting['loginpress_page'] )
+				: false;
+		}
+
+		/**
+		 * LoginPress SDK Optin Form Logo URL.
+		 *
+		 * @since 7.0.0
+		 * @return string
+		 */
+		public function loginpress_sdk_optin_form_logo_url() {
+			return plugins_url( 'img/loginpress-optin-logo.svg', __FILE__ );
 		}
 	} // End Of Class.
 endif;
@@ -782,16 +1140,10 @@ function loginpress_loader() {
 	return LoginPress::instance();
 }
 
-// Call the function.
-loginpress_loader();
-
-/**
-* Create the Object of Custom Login Entities and Settings.
-*
-* @since  1.0.0
-*/
-new LoginPress_Customizer();
-new LoginPress_Settings();
+// Call the function and boot Customizer / Settings.
+$loginpress_loader_instance             = loginpress_loader();
+$loginpress_loader_instance->customizer = new LoginPress_Customizer();
+$loginpress_loader_instance->settings   = new LoginPress_Settings();
 
 /**
 * Create the Object of Remote Notification.
@@ -799,8 +1151,9 @@ new LoginPress_Settings();
 * @since  1.0.9
 */
 if ( ! class_exists( 'TAV_Remote_Notification_Client' ) ) {
-	require LOGINPRESS_ROOT_PATH . 'include/class-remote-notification-client.php';
+	require_once LOGINPRESS_ROOT_PATH . 'include/class-remote-notification-client.php';
 }
 $notification = new TAV_Remote_Notification_Client( 125, '16765c0902705d62', 'https://wpbrigade.com?post_type=notification' );
 
 register_activation_hook( __FILE__, array( 'LoginPress', 'plugin_activation' ) );
+register_deactivation_hook( __FILE__, array( 'LoginPress', 'plugin_deactivation' ) );

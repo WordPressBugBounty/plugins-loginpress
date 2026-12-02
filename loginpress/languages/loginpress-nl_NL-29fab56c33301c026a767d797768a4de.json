@@ -1,0 +1,240 @@
+{
+    "translation-revision-date": "2026-11-26 08:53+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl-NL",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Auto Login": [
+                "Automatisch Inloggen"
+            ],
+            "Limit Login Attempts": [
+                "Beperk inlogpogingen"
+            ],
+            "Hide Login": [
+                "Verberg inloggen"
+            ],
+            "Social Login": [
+                "Sociale inlog"
+            ],
+            "Default": [
+                "Standaard"
+            ],
+            "Integrations": [
+                "Integraties"
+            ],
+            "Upgrade to Pro": [
+                "Upgrade naar Pro"
+            ],
+            "Force Password Reset": [
+                "Forceer wachtwoordreset"
+            ],
+            "Password Reset For": [
+                "Wachtwoord reset voor"
+            ],
+            "Password Strength Meter": [
+                "Wachtwoordsterkte Meter"
+            ],
+            "Enabled Links": [
+                "Ingeschakelde Links"
+            ],
+            "Expired Links": [
+                "Verlopen Links"
+            ],
+            "Disabled Links": [
+                "Uitgeschakelde Links"
+            ],
+            "No data": [
+                "Geen gegevens"
+            ],
+            "Total auto-login": [
+                "Totaal automatische aanmelding"
+            ],
+            "Customize Your Current Theme": [
+                "Pas uw huidige thema aan"
+            ],
+            "Enable CAPTCHA": [
+                "CAPTCHA inschakelen"
+            ],
+            "Enable Add-on": [
+                "Add-on inschakelen"
+            ],
+            "Drag to reorder": [
+                "Slepen om te herschikken"
+            ],
+            "Card width": [
+                "Kaartbreedte"
+            ],
+            "Move up": [
+                "Omhoog verplaatsen"
+            ],
+            "Move down": [
+                "Omlaag verplaatsen"
+            ],
+            "Close": [
+                "Sluiten"
+            ],
+            "Customize Dashboard Layout": [
+                "Pas dashboardlay-out aan"
+            ],
+            "Reorder widgets and set card widths. Changes save automatically.": [
+                "Herschik widgets en stel kaartbreedtes in. Wijzigingen worden automatisch opgeslagen."
+            ],
+            "Reset to Default": [
+                "Reset naar standaard"
+            ],
+            "Done": [
+                "Klaar"
+            ],
+            "Customize Layout": [
+                "Pas lay-out aan"
+            ],
+            "Dashboard view mode": [
+                "Dashboard weergavemodus"
+            ],
+            "Classic View": [
+                "Classic View"
+            ],
+            "Visual Builder": [
+                "Visuele Builder"
+            ],
+            "This Pro dashboard chart is not available because the LoginPress Pro dashboard bundle did not load.": [
+                "Deze Pro-dashboardgrafiek is niet beschikbaar omdat het LoginPress Pro-dashboardpakket niet is geladen."
+            ],
+            "Reset the dashboard layout to the default settings?": [
+                "De dashboardlay-out terugzetten naar de standaardinstellingen?"
+            ],
+            "Reset Layout": [
+                "Lay-out Terugzetten"
+            ],
+            "Cancel": [
+                "Annuleren"
+            ],
+            "Resize card width": [
+                "Kaartbreedte aanpassen"
+            ],
+            "From:": [
+                "Van:"
+            ],
+            "Select date": [
+                "Selecteer datum"
+            ],
+            "To:": [
+                "Tot:"
+            ],
+            "Submit": [
+                "Indienen"
+            ],
+            "CAPTCHA(s) Activated": [
+                "CAPTCHA(s) Geactiveerd"
+            ],
+            "Captcha": [
+                "Captcha"
+            ],
+            "Selected LoginPress Theme": [
+                "Geselecteerd LoginPress Thema"
+            ],
+            "LoginPress Dashboard": [
+                "LoginPress Dashboard"
+            ],
+            "Dashboard settings": [
+                "Dashboardinstellingen"
+            ],
+            "Visual Builder is active. Drag modules to reorder, resize cards, or switch widths using the toolbar on each card.": [
+                "Visuele Builder is actief. Sleep modules om de volgorde te wijzigen, pas kaarten aan of wissel breedtes met de werkbalk op elke kaart."
+            ],
+            "Exit Builder": [
+                "Builder Verlaten"
+            ],
+            "Password Reset Settings": [
+                "Instellingen voor Wachtwoordreset"
+            ],
+            "Password reset after a set duration is": [
+                "Wachtwoordreset na een bepaalde duur is"
+            ],
+            "enabled": [
+                "ingeschakeld"
+            ],
+            "disabled": [
+                "uitgeschakeld"
+            ],
+            "Session Expiry": [
+                "Sessie verlopen"
+            ],
+            "The session expiration time is set to": [
+                "De vervaltijd van de sessie is ingesteld op"
+            ],
+            "minute": [
+                "minuut"
+            ],
+            "minutes": [
+                "minuten"
+            ],
+            "No roles selected": [
+                "Geen rollen geselecteerd"
+            ],
+            "View All": [
+                "Bekijk alles"
+            ],
+            "Your password strength is excellent. Users are protected with strong requirements.": [
+                "De sterkte van uw wachtwoord is uitstekend. Gebruikers worden beschermd met sterke vereisten."
+            ],
+            "Your password strength is good. A few small tweaks could make it even stronger.": [
+                "De sterkte van uw wachtwoord is goed. Een paar kleine aanpassingen kunnen het nog sterker maken."
+            ],
+            "Your password strength is average. Consider tightening requirements for better security.": [
+                "De sterkte van uw wachtwoord is gemiddeld. Overweeg de vereisten aan te scherpen voor betere beveiliging."
+            ],
+            "Your password strength is weak. Strengthen your rules to better protect user accounts.": [
+                "De sterkte van uw wachtwoord is zwak. Versterk uw regels om gebruikersaccounts beter te beschermen."
+            ],
+            "You current password is easily guessable. Try a different one.": [
+                "Uw huidige wachtwoord is gemakkelijk te raden. Probeer een ander."
+            ],
+            "The password strength meter is disabled. Enable it in settings to improve account security.": [
+                "De meter voor wachtwoordsterkte is uitgeschakeld. Schakel het in de instellingen in om de beveiliging van uw account te verbeteren."
+            ],
+            "Password strength is enabled but not applied to any forms yet. Select at least one form in settings.": [
+                "Wachtwoordsterkte is ingeschakeld, maar nog niet op enige formulieren toegepast. Selecteer ten minste \u00e9\u00e9n formulier in de instellingen."
+            ],
+            "Your Password Strength": [
+                "Uw wachtwoordsterkte"
+            ],
+            "Update Settings": [
+                "Instellingen bijwerken"
+            ],
+            "PCI Compliance": [
+                "PCI-naleving"
+            ],
+            "You have activated ": [
+                "U heeft geactiveerd "
+            ],
+            ".": [
+                "."
+            ],
+            "Secured your website from PCI compliance violations.": [
+                "Beveiligde uw website tegen PCI-naleving schendingen."
+            ],
+            "You haven't activated ": [
+                "U heeft niet geactiveerd "
+            ],
+            " yet.": [
+                "nog."
+            ],
+            "For security reasons, you should ": [
+                "Om veiligheidsredenen moet je "
+            ],
+            "Activate it.": [
+                "Het activeren."
+            ],
+            "The LoginPress dashboard could not be loaded. Please refresh this page.": [
+                "Het LoginPress-dashboard kon niet worden geladen. Vernieuw deze pagina alstublieft."
+            ]
+        }
+    }
+}

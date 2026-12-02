@@ -13,10 +13,8 @@
 
 .loginpress-spacing-box input::-webkit-outer-spin-button,
 .loginpress-spacing-box input::-webkit-inner-spin-button {
-	/* display: none; <- Crashes Chrome on hover */
 	-webkit-appearance: none;
 	margin: 0;
-	/* <-- Apparently some margin are still there even though it's hidden */
 }
 
 .loginpress-lock-option {

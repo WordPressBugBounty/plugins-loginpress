@@ -9,6 +9,10 @@
  * @version 6.2.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $loginpress_logo_range_control = array( 'customize_logo_width', 'customize_logo_height', 'customize_logo_padding' );
 $loginpress_logo_range_default = array( '84', '84', '0' );
 $loginpress_logo_range_label   = array( esc_html__( 'Logo Width:', 'loginpress' ), esc_html__( 'Logo Height:', 'loginpress' ), esc_html__( 'Space Bottom:', 'loginpress' ) );
@@ -93,11 +97,12 @@ $loginpress_form_range_label   = array(
 );
 $loginpress_form_range_attrs   = array(
 	array(
-		'min'    => 320,
+		'min'    => 0,
 		'max'    => 800,
 		'step'   => 1,
 		'suffix' => 'px',
 	), // form width.
+
 	array(
 		'min'    => 0,
 		'max'    => 500,
@@ -147,19 +152,20 @@ $loginpress_form_range_attrs   = array(
 		'suffix' => '%',
 	), // textfield Opacity.
 	array(
-		'min'    => 9,
+		'min'    => 0,
 		'max'    => 30,
 		'step'   => 1,
 		'suffix' => 'px',
 	), // textfield label.
 	array(
-		'min'    => 9,
+		'min'    => 0,
 		'max'    => 30,
 		'step'   => 1,
 		'suffix' => 'px',
 	), // readme label.
+
 );
-$loginpress_form_range_unit    = array( 'px', 'px', 'px', 'px', '%', '%', 'px', 'px', '%', 'px', 'px' );
+$loginpress_form_range_unit = array( 'px', 'px', 'px', 'px', '%', '%', 'px', 'px', '%', 'px', 'px' );
 // @version 6.2.0. Added default value for visibility_icon_color color.
 $loginpress_form_color_control = array( 'form_background_color', 'textfield_background_color', 'textfield_color', 'visibility_icon_color', 'textfield_label_color', 'remember_me_label_size' );
 $loginpress_form_color_default = array( '#FFF', '#FFF', '#333', '#333', '#777', '#72777c' );
@@ -207,7 +213,7 @@ $loginpress_button_range_default = array( '100', '13', '13', '5', '0', '80', '15
 $loginpress_button_range_label   = array( __( 'Button Size:', 'loginpress' ), __( 'Button Top Padding:', 'loginpress' ), __( 'Button Bottom Padding:', 'loginpress' ), __( 'Radius:', 'loginpress' ), __( 'Shadow:', 'loginpress' ), __( 'Shadow Opacity:', 'loginpress' ), __( 'Text Size:', 'loginpress' ) );
 $loginpress_button_range_attrs   = array(
 	array(
-		'min'    => 20,
+		'min'    => 0,
 		'max'    => 100,
 		'step'   => 1,
 		'suffix' => '%',
@@ -243,7 +249,7 @@ $loginpress_button_range_attrs   = array(
 		'suffix' => 'px',
 	),
 	array(
-		'min'    => 7,
+		'min'    => 0,
 		'max'    => 35,
 		'step'   => 1,
 		'suffix' => 'px',

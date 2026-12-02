@@ -1,0 +1,72 @@
+{
+    "translation-revision-date": "2026-11-26 08:53+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/welcome.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "nl-NL",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Upgrade to Pro": [
+                "Upgrade naar Pro"
+            ],
+            "LoginPress customizer walkthrough": [
+                "LoginPress aanpasser rondleiding"
+            ],
+            "Play customizer walkthrough video": [
+                "Speel aanpasser rondleiding video"
+            ],
+            "Customizer walkthrough preview": [
+                "Voorbeeld van de aanpasser rondleiding"
+            ],
+            "Build your first branded login page": [
+                "Bouw je eerste merk loginpagina"
+            ],
+            "Start from a pre-designed template, drop in your logo and background, pick a Google Font, and preview it live (no code, no CSS).": [
+                "Begin met een vooraf ontworpen sjabloon, voeg je logo en achtergrond toe, kies een Google Font en bekijk het live (geen code, geen CSS)."
+            ],
+            "Customize": [
+                "Aanpassen"
+            ],
+            "Guided setup": [
+                "Geleide installatie"
+            ],
+            "Could not save your welcome progress. Please try again or use the link below.": [
+                "Kon je je welkomstvoortgang niet opslaan. Probeer het opnieuw of gebruik de onderstaande link."
+            ],
+            "Hello": [
+                "Hallo"
+            ],
+            "Let's make your login page": [
+                "Laten we je loginpagina maken"
+            ],
+            "Yours": [
+                "Jouw"
+            ],
+            "Stop bots and brute-force attacks:": [
+                "Stop bots en brute-force aanvallen:"
+            ],
+            "Captchas, IP Intelligence & more with Pro.": [
+                "Captchas, IP-intelligentie & meer met Pro."
+            ],
+            "Continue to Settings without saving": [
+                "Ga verder naar Instellingen zonder op te slaan"
+            ],
+            "Please wait\u2026": [
+                "Even geduld\u2026"
+            ],
+            "Go to Settings": [
+                "Ga naar Instellingen"
+            ],
+            "Keep me posted on new features and updates.": [
+                "Houd me op de hoogte van nieuwe functies en updates."
+            ],
+            "No Spam, I promise.": [
+                "Geen spam, dat beloof ik."
+            ]
+        }
+    }
+}

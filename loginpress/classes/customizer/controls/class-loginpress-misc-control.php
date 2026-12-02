@@ -6,6 +6,10 @@
  * @since 1.0.23
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * LoginPress Miscellaneous Control Class.
  *
@@ -39,17 +43,15 @@ class LoginPress_Misc_Control extends WP_Customize_Control {
 	/**
 	 * Displays the control content.
 	 *
-	 * @since  1.0.23
+	 * @since   1.0.23
+	 * @version 7.0.0
 	 * @access public
 	 * @return void
 	 */
 	public function render_content() {
 
-		switch ( $this->type ) {
-			default:
-			case 'hr':
-				echo '<hr />';
-				break;
+		if ( 'hr' === $this->type || empty( $this->type ) ) {
+			echo '<hr />';
 		}
 	}
 }

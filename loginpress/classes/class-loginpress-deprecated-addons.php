@@ -29,8 +29,9 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * Class constructor. Get the plugins list.
 		 *
 		 * @since 3.0.5
+		 * @version 7.0.0
 		 */
-		function __construct() {
+		public function __construct() {
 			$this->plugins_list = get_plugins();
 		}
 
@@ -92,49 +93,25 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * The Addons listings from the plugin API.
 		 *
 		 * @since 3.0.5
+		 * @version 7.0.0
 		 * @return array $plugins_list The plugins list array.
 		 */
 		public function _get_addons() {
-
-			// For Testing
-			// delete_transient( 'loginpress_api_addons' );
 			// Get the transient where the addons are stored on-site.
-			$data = get_transient( 'loginpress_api_addons' );
+			$data = get_transient( loginpress_addons_catalog_transient_key() );
+
 			// If we already have data, return it.
 			if ( ! empty( $data ) ) {
 				return $data;
-			} else {
-				$json_data = file_get_contents( plugin_dir_path( __FILE__ ) . '../js/loginpress_addons.json' );
-
-				// Decode the JSON into an associative array
-				$data = json_decode( $json_data );
-				if ( ! empty( $data ) && is_array( $data ) ) {
-					set_transient( 'loginpress_api_addons', $data, 7 * DAY_IN_SECONDS );
-					return $data;
-				} else {
-					return array( 'error_message' => __( 'Something went wrong in loading the Add-Ons, Try again later!', 'loginpress' ) );
-				}
 			}
 
-			// Make sure this matches the exact URL from your site.
-			// $url = 'https://wpbrigade.com/wp-json/wpbrigade/v1/plugins?addons=loginpress-pro-add-ons';.
+			$json_data = file_get_contents( plugin_dir_path( __FILE__ ) . '../js/loginpress_addons.json' );
+			$data      = json_decode( $json_data );
 
-			// Get data from the remote URL.
-			// $response = wp_remote_get( $url, array( 'timeout' => 20 ) );.
-
-			// if ( ! is_wp_error( $response ) ) {.
-
-			// Decode the data that we got.
-			// $data = json_decode( wp_remote_retrieve_body( $response ) );.
-
-			// if ( ! empty( $data ) && is_array( $data ) ) {.
-
-					// Store the data for a week.
-			// set_transient( 'loginpress_api_addons', $data, 7 * DAY_IN_SECONDS );.
-
-			// return $data;.
-			// }
-			// }.
+			if ( ! empty( $data ) && is_array( $data ) ) {
+				set_transient( loginpress_addons_catalog_transient_key(), $data, 7 * DAY_IN_SECONDS );
+				return $data;
+			}
 
 			return array( 'error_message' => __( 'Something went wrong in loading the Add-Ons, Try again later!', 'loginpress' ) );
 		}
@@ -143,7 +120,7 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * Addon card for a specific addon.
 		 *
 		 * @since 3.0.5
-		 * @version 6.2.0
+		 * @version 7.0.0
 		 * @param object $addon The LoginPress addon object.
 		 * @return void
 		 */
@@ -152,25 +129,22 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 			if ( in_array( 'loginpress-free-add-ons', $this->convert_to_array( $addon->categories ) ) ) {
 				$extra_class = ' loginpress-free-add-ons';
 			}
+			$icon_url = $addon->media->icon->url
+				? $addon->media->icon->url
+				: plugins_url( '../img/thumbnail/gray-loginpress.png', __FILE__ );
 			?>
 			<div class="loginpress-extension<?php esc_attr( $extra_class ); ?>">
 				<a target="_blank" href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_medium=addons-coming-soon&utm_campaign=pro-upgrade" class="loginpress_addons_links">
 
-					<h3><img src=
-					<?php
-					if ( $addon->media->icon->url ) {
-						echo esc_url( $addon->media->icon->url );
-					} else {
-						echo esc_url( plugins_url( '../img/thumbnail/gray-loginpress.png', __FILE__ ) );
-					}
-					?>
-					class="loginpress_addons_thumbnails"/><span><?php echo esc_html( $addon->title ); ?></span></h3>
+					<h3><img src="<?php echo esc_url( $icon_url ); ?>"
+						class="loginpress_addons_thumbnails"
+						alt="<?php echo esc_attr( $addon->title ); ?>"/>
+					<span><?php echo esc_html( $addon->title ); ?></span></h3>
 				</a>
 
 				<?php echo wp_kses( wpautop( wp_strip_all_tags( $addon->excerpt ) ), $this->loginpress_allowed_html_excerpt() ); ?>
 				<p>
 					<?php
-					// $this->check_plugin_status( $addon->id, $addon->slug, $this->convert_to_array( $addon->categories ) );
 						$this->sa_check_plugin_status( $addon->id, $addon->slug, $this->convert_to_array( $addon->categories ) );
 					?>
 				</p>
@@ -249,6 +223,7 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * The free addon card of LoginPress.
 		 *
 		 * @since 3.0.5
+		 * @version 7.0.0
 		 * @param object $addon The object of the addon.
 		 * @return string $html The html of the card.
 		 */
@@ -257,19 +232,17 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 			if ( in_array( 'loginpress-free-add-ons', $this->convert_to_array( $addon->categories ) ) ) {
 				$extra_class = ' loginpress-free-add-ons';
 			}
+			$icon_url = $addon->media->icon->url
+				? $addon->media->icon->url
+				: plugins_url( '../img/thumbnail/gray-loginpress.png', __FILE__ );
 			?>
 			<div class="loginpress-extension<?php esc_attr( $extra_class ); ?>">
 				<a target="_blank" href="https://loginpress.pro/pricing/?utm_source=loginpress-lite&utm_medium=addons-coming-soon&utm_campaign=pro-upgrade" class="loginpress_addons_links">
 
-					<h3><img src=
-					<?php
-					if ( $addon->media->icon->url ) {
-						echo esc_url( $addon->media->icon->url );
-					} else {
-						echo esc_url( plugins_url( '../img/thumbnail/gray-loginpress.png', __FILE__ ) );
-					}
-					?>
-					class="loginpress_addons_thumbnails"/><span><?php echo esc_html( $addon->title ); ?></span></h3>
+					<h3><img src="<?php echo esc_url( $icon_url ); ?>"
+						class="loginpress_addons_thumbnails"
+						alt="<?php echo esc_attr( $addon->title ); ?>"/>
+					<span><?php echo esc_html( $addon->title ); ?></span></h3>
 				</a>
 
 				<?php
@@ -283,7 +256,7 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 
 					<input name="loginpress_pro_addon_nonce" type="hidden" value="<?php echo esc_attr( wp_create_nonce( 'uninstall_' . $slug ) ); ?>">
 					<input name="loginpress_pro_addon_slug" type="hidden" value="<?php echo esc_attr( $slug ); ?>">
-					<button type="button" class="button button-secondary loginpress-uninstall-pro-addon" data-slug="<?php echo esc_attr( $slugid ); ?>"><?php esc_html_e( 'Deactivate', 'loginpress' ); ?></button>
+					<button type="button" class="button button-secondary loginpress-uninstall-pro-addon" data-slug="<?php echo esc_attr( $slug_id ); ?>"><?php esc_html_e( 'Deactivate', 'loginpress' ); ?></button>
 
 					<?php
 				} elseif ( array_key_exists( $slug, $this->plugins_list ) ) {
@@ -291,7 +264,7 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 
 					<input name="loginpress_pro_addon_nonce" type="hidden" value="<?php echo esc_attr( wp_create_nonce( 'install-plugin_' . $slug ) ); ?>">
 					<input name="loginpress_pro_addon_slug" type="hidden" value="<?php echo esc_attr( $slug ); ?>">
-					<button type="button" class="button button-primary loginpress-active-pro-addon" data-slug="<?php echo esc_attr( $slugid ); ?>"><?php esc_html_e( 'Activate', 'loginpress' ); ?></button>
+					<button type="button" class="button button-primary loginpress-active-pro-addon" data-slug="<?php echo esc_attr( $slug_id ); ?>"><?php esc_html_e( 'Activate', 'loginpress' ); ?></button>
 
 					<?php
 				} else {
@@ -299,7 +272,7 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 					<input name="loginpress_pro_addon_nonce" type="hidden" value="<?php echo esc_attr( wp_create_nonce( 'install-plugin_' . $slug ) ); ?>">
 					<input name="loginpress_pro_addon_slug" type="hidden" value="<?php echo esc_attr( $slug ); ?>">
 					<input name="loginpress_pro_addon_id" type="hidden" value="<?php echo esc_attr( $id ); ?>">
-					<button type="button" class="button button-primary loginpress-install-pro-addon" data-slug="<?php echo esc_attr( $slugid ); ?>"><?php esc_html_e( 'Install', 'loginpress' ); ?></button>
+					<button type="button" class="button button-primary loginpress-install-pro-addon" data-slug="<?php echo esc_attr( $slug_id ); ?>"><?php esc_html_e( 'Install', 'loginpress' ); ?></button>
 					<?php
 				}
 				} else {
@@ -339,17 +312,17 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * Get the addon link for downloading.
 		 *
 		 * @since 3.0.5
+		 * @version 7.0.0
 		 * @return string $link The link for downloading.
 		 */
-		function get_addons_link() {
+		public function get_addons_link() {
 
 			$addons = $this->get_addons_name();
 			if ( $addons ) {
 				foreach ( $addons as $addon ) {
-
 					$action = 'install-plugin';
 					$slug   = $addon['key'];
-					$link   = wp_nonce_url(
+					wp_nonce_url(
 						add_query_arg(
 							array(
 								'action' => $action,
@@ -369,39 +342,38 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * Is the addon license valid and belongs to the category?
 		 *
 		 * @since 3.0.5
+		 * @version 7.0.0
 		 * @param array $categories The categories of the addon.
 		 * @return boolean $valid The validity of the addon.
 		 */
-		function is_addon_licensed( $categories ) {
+		public function is_addon_licensed( $categories ) {
+			$license_id         = LoginPress_Pro::get_license_id();
+			$license_categories = array(
+				'1' => 'loginpress-free-add-ons',
+				'2' => 'loginpress-pro-small-business',
+				'3' => 'loginpress-pro-agency',
+				'4' => 'loginpress-pro-agency',
+				'7' => 'loginpress-pro-agency',
+				'8' => 'loginpress-pro-agency',
+				'9' => 'loginpress-pro-agency',
+			);
 
-			if ( LoginPress_Pro::get_license_id() === '2' && in_array( 'loginpress-pro-small-business', $categories ) ) {
+			if ( in_array( $license_id, array( '5', '6' ), true ) ) {
 				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '3' && in_array( 'loginpress-pro-agency', $categories ) ) {
-				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '4' && in_array( 'loginpress-pro-agency', $categories ) ) {
-				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '5' ) {
-				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '6' ) {
-				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '7' && in_array( 'loginpress-pro-agency', $categories ) ) {
-				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '8' && in_array( 'loginpress-pro-agency', $categories ) ) {
-				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '9' && in_array( 'loginpress-pro-agency', $categories ) ) {
-				return true;
-			} elseif ( LoginPress_Pro::get_license_id() === '1' && in_array( 'loginpress-free-add-ons', $categories ) ) {
-				return true;
-			} else {
+			}
+
+			if ( ! isset( $license_categories[ $license_id ] ) ) {
 				return false;
 			}
+
+			return in_array( $license_categories[ $license_id ], $categories );
 		}
 
 		/**
 		 * Check plugin status
 		 *
 		 * @since 3.0.5
-		 * @version 6.2.0
+		 * @version 7.0.0
 		 * @return array
 		 */
 		public function check_plugin_status( $id, $slug, $categories = array() ) {
@@ -418,7 +390,6 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 					<a class="button-primary loginpress-uninstall-pro-addon" href="#"><?php esc_html_e( 'Uninstall', 'loginpress' ); ?></a>
 
 					<?php
-					// echo sprintf( esc_html__( '%1$s Already Installed %2$s', 'loginpress' ), '<button class="button-primary">', '</button>' );
 				} elseif ( array_key_exists( $slug, $this->plugins_list ) ) {
 					?>
 
@@ -427,12 +398,7 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 					<a class="button-primary loginpress-active-pro-addon" href="#"><?php esc_html_e( 'Activate Plugin', 'loginpress' ); ?></a>
 
 					<?php
-					// $link = wp_nonce_url( add_query_arg( array( 'action' => 'activate', 'plugin' => $slug ), admin_url( 'plugins.php' ) ),  'activate-plugin_' . $slug ) ;
-					// echo sprintf( esc_html__( '%1$s Activate Plugin %2$s', 'loginpress' ), '<a href="' .  $link . '" class="button-primary">', '</a>' );
 				} else {
-					// $link   = wp_nonce_url( add_query_arg( array( 'action' => 'install-plugin', 'plugin' => $slug, 'lgp' => 1, 'id' => $id), admin_url( 'update.php' ) ), 'install-plugin_' . $slug );
-					// echo sprintf( esc_html__( '%1$s Install %2$s', 'loginpress' ), '<a  href="' . $link . '" class="button-primary">', '</a>' );
-
 					?>
 					<input name="loginpress_pro_addon_nonce" type="hidden" value="<?php echo esc_attr( wp_create_nonce( 'install-plugin_' . $slug ) ); ?>">
 					<input name="loginpress_pro_addon_slug" type="hidden" value="<?php echo esc_attr( $slug ); ?>">
@@ -451,7 +417,7 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * Check plugin status
 		 *
 		 * @since 3.0.5
-		 * @version 6.2.0
+		 * @version 7.0.0
 		 * @return array
 		 */
 		public function sa_check_plugin_status( $id, $slug, $categories = array() ) {
@@ -477,9 +443,6 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 
 						<?php
 					} else {
-					// $link   = wp_nonce_url( add_query_arg( array( 'action' => 'install-plugin', 'plugin' => $slug, 'lgp' => 1, 'id' => $id), admin_url( 'update.php' ) ), 'install-plugin_' . $slug );
-					// echo sprintf( esc_html__( '%1$s Install %2$s', 'loginpress' ), '<a  href="' . $link . '" class="button-primary">', '</a>' );
-
 					?>
 					<input name="loginpress_pro_addon_nonce" type="hidden" value="<?php echo esc_attr( wp_create_nonce( 'install-plugin_' . $slug ) ); ?>">
 					<input name="loginpress_pro_addon_slug" type="hidden" value="<?php echo esc_attr( $slug ); ?>">
@@ -499,111 +462,117 @@ if ( ! class_exists( 'LoginPress_Addons' ) ) :
 		 * Check if the plugin is already installed
 		 *
 		 * @since 3.0.5
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function validate_addons() {
-			$data = get_transient( 'loginpress_api_addons' );
+			get_transient( loginpress_addons_catalog_transient_key() );
 		}
 
 		/**
 		 * All addon page content.
 		 *
-		 * @version 6.2.0
+		 * @since 1.0.19
+		 * @version 7.0.0
 		 * @return
 		 */
 		public function show_addon_page() {
-
 			$addons_list = $this->_get_addons();
 
-			if ( class_exists( 'LoginPress_Pro' ) ) {
-
-				if ( LoginPress_Pro::is_activated() ) {
-
-					$expiration_date = LoginPress_Pro::get_expiration_date();
-
-					if ( 'lifetime' == $expiration_date ) {
-						echo '<div class="main_notice_msg">' . esc_html__( 'You have a lifetime license, it will never expire.', 'loginpress' ) . '</div>';
-					} else {
-						echo '<div class="main_notice_msg">' . sprintf(
-							// translators: License key validity
-							esc_html__( 'Your (%2$s) license key is valid until %1$s.', 'loginpress' ),
-							'<strong>' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $expiration_date, current_time( 'timestamp' ) ) ) ) . '</strong>',
-							esc_html( LoginPress_Pro::get_license_type() )
-						) . '</div>';
-					}
-
-					?>
-					<div class="addon_cards_wraper"> 
-					<?php
-					foreach ( $addons_list as $key => $addon ) {
-						if ( 'error_message' === $key ) {
-							include_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-static-addons.php';
-							if ( class_exists( 'LoginPress_Pro' ) && LoginPress_Pro::is_activated() && LoginPress_Pro::get_license_type() ) {
-								LoginPress_Static_Addons::pro_static_addon_cards();
-							} else {
-								LoginPress_Static_Addons::free_static_addon_cards();
-							}
-							return;
-						}
-						$this->_addon_card( $addon );
-					}
-					?>
-					</div> 
-					<?php
-
-				} else {
-
-					echo '<div class="main_notice_msg">' . sprintf( esc_html__( 'You need to activate your license to download the following add-ons.', 'loginpress' ) ) . '</div>';
-
-					// Show full list of add-ons
-					?>
-					<div class="addon_cards_wraper"> 
-					<?php
-					foreach ( $addons_list as $key => $addon ) {
-						if ( 'error_message' === $key ) {
-							include_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-static-addons.php';
-							if ( class_exists( 'LoginPress_Pro' ) && LoginPress_Pro::is_activated() && LoginPress_Pro::get_license_type() ) {
-								LoginPress_Static_Addons::pro_static_addon_cards();
-							} else {
-								LoginPress_Static_Addons::free_static_addon_cards();
-							}
-							return;
-						}
-						$this->_addon_card_free( $addon );
-					}
-					?>
-					</div> 
-					<?php
-				}
-			} else {
-
+			if ( ! class_exists( 'LoginPress_Pro' ) ) {
 				echo '<div class="main_notice_msg">' . esc_html__( 'You need to upgrade to LoginPress Pro to access these add-ons.', 'loginpress' ) . '</div>';
-
-				// Show full list of add-ons
-				echo '<div class="addon_cards_wraper">';
-				foreach ( $addons_list as $key => $addon ) {
-					if ( 'error_message' === $key ) {
-						include_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-static-addons.php';
-						if ( class_exists( 'LoginPress_Pro' ) && LoginPress_Pro::is_activated() && LoginPress_Pro::get_license_type() ) {
-							LoginPress_Static_Addons::pro_static_addon_cards();
-						} else {
-							LoginPress_Static_Addons::free_static_addon_cards();
-						}
-						return;
-					}
-					$this->_addon_card_free( $addon );
-				}
-				echo '</div>';
+				$this->render_addon_cards( $addons_list, true );
+				return;
 			}
+
+			if ( ! LoginPress_Pro::is_activated() ) {
+				echo '<div class="main_notice_msg">' . esc_html__( 'You need to activate your license to download the following add-ons.', 'loginpress' ) . '</div>';
+				$this->render_addon_cards( $addons_list, true );
+				return;
+			}
+
+			$this->render_license_notice();
+			$this->render_addon_cards( $addons_list, false );
+		}
+
+		/**
+		 * Render the current license notice.
+		 *
+		 * @since 7.0.0
+		 * @return void
+		 */
+		private function render_license_notice() {
+			$expiration_date = LoginPress_Pro::get_expiration_date();
+
+			if ( 'lifetime' === $expiration_date ) {
+				echo '<div class="main_notice_msg">' . esc_html__( 'You have a lifetime license, it will never expire.', 'loginpress' ) . '</div>';
+				return;
+			}
+
+			echo '<div class="main_notice_msg">' . sprintf(
+				// translators: License key validity.
+				esc_html__( 'Your (%2$s) license key is valid until %1$s.', 'loginpress' ),
+				'<strong>' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $expiration_date, time() ) ) ) . '</strong>',
+				esc_html( LoginPress_Pro::get_license_type() )
+			) . '</div>';
+		}
+
+		/**
+		 * Render addon cards from the API or static fallback.
+		 *
+		 * @since 7.0.0
+		 * @param array $addons_list The addons to render.
+		 * @param bool  $show_free Whether to show free addon cards.
+		 * @return void
+		 */
+		private function render_addon_cards( $addons_list, $show_free ) {
+			echo '<div class="addon_cards_wraper">';
+
+			foreach ( $addons_list as $key => $addon ) {
+				if ( 'error_message' === $key ) {
+					$this->render_static_addon_cards();
+					return;
+				}
+
+				if ( $show_free ) {
+					$this->_addon_card_free( $addon );
+				} else {
+					$this->_addon_card( $addon );
+				}
+			}
+
+			echo '</div>';
+		}
+
+		/**
+		 * Render static addon cards when the API data is unavailable.
+		 *
+		 * @since 7.0.0
+		 * @return void
+		 */
+		private function render_static_addon_cards() {
+			include_once LOGINPRESS_DIR_PATH . 'include/class-loginpress-static-addons.php';
+
+			if (
+				class_exists( 'LoginPress_Pro' )
+				&& LoginPress_Pro::is_activated()
+				&& LoginPress_Pro::get_license_type()
+			) {
+				LoginPress_Static_Addons::pro_static_addon_cards();
+				return;
+			}
+
+			LoginPress_Static_Addons::free_static_addon_cards();
 		}
 
 		/**
 		 * Addon card.
 		 *
 		 * @since 3.0.5
+		 * @version 7.0.0
 		 * @return void
 		 */
-		function _addon_html() {
+		public function _addon_html() {
 
 			?>
 

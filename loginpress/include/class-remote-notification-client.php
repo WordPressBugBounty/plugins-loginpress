@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! class_exists( 'Remote_Dashboard_Notifications_Client' ) ) {
-	include LOGINPRESS_DIR_PATH . 'include/loginpress-remote-notification-trait.php';
+	include_once LOGINPRESS_DIR_PATH . 'include/loginpress-remote-notification-trait.php';
 	/**
 	 * LoginPress Remote Dashboard Notifications Client Class.
 	 *
@@ -146,6 +146,19 @@ if ( ! class_exists( 'Remote_Dashboard_Notifications_Client' ) ) {
 		 * @return void
 		 */
 		public function __wakeup() {
+			// Unserializing instances of the class is forbidden.
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'loginpress' ), '3.2.5' );
+		}
+
+		/**
+		 * Disable array-based unserialization of the class (PHP 7.4+).
+		 *
+		 * @since 7.0.0
+		 * @param array $data Serialized property data.
+		 * @return void
+		 */
+		public function __unserialize( $data ) {
+			unset( $data );
 			// Unserializing instances of the class is forbidden.
 			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'loginpress' ), '3.2.5' );
 		}
@@ -412,7 +425,7 @@ if ( ! class_exists( 'Remote_Dashboard_Notifications_Client' ) ) {
 		 * Adds the script that hooks into the Heartbeat API.
 		 *
 		 * @since 1.3.0
-		 * @version 6.2.0
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function script() {
@@ -422,8 +435,7 @@ if ( ! class_exists( 'Remote_Dashboard_Notifications_Client' ) ) {
 			foreach ( $this->get_notifications() as $id => $n ) {
 				$maybe_fetch[] = (string) $id;
 			}
-
-			if ( false === get_transient( 'loginpress_rdn_fetch_notifications' ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_options' ) && false === get_transient( 'loginpress_rdn_fetch_notifications' ) ) {
 				$rdn_nonce = wp_create_nonce( 'rdn_fetch_notifications' );
 				?>
 
@@ -434,11 +446,9 @@ if ( ! class_exists( 'Remote_Dashboard_Notifications_Client' ) ) {
 						$(document).on('heartbeat-send', function (e, data) {
 							data['rdn_maybe_fetch'] = <?php echo wp_json_encode( $maybe_fetch ); ?>;
 						});
-
 						// Listen for the custom event "heartbeat-tick" on $(document).
 						$(document).on('heartbeat-tick', function (e, data) {
-
-							if (data.rdn_fetch !== '') {
+							if (Array.isArray(data.rdn_fetch) && data.rdn_fetch.length > 0) {
 
 								ajax_data = {
 									'action': 'rdn_fetch_notifications',
@@ -500,28 +510,22 @@ if ( ! class_exists( 'Remote_Dashboard_Notifications_Client' ) ) {
 		 * Triggers the remote requests that fetches notices for this particular instance.
 		 *
 		 * @since 1.3.0
-		 * @version 6.2.0
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function remote_get_notice_ajax() {
 			check_ajax_referer( 'rdn_fetch_notifications', 'nonce' );
-
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( 'Unauthorized', 403 );
+			}
 			// Transient set for 1 week.
 			set_transient( 'loginpress_rdn_fetch_notifications', 'rdn_fetch_notifications', 604800 );
-
-			if ( isset( $_POST['notices'] ) ) {
-				$notices = sanitize_text_field( wp_unslash( $_POST['notices'] ) );
-			} else {
+			if( ! isset( $_POST['notices'] ) || empty( $_POST['notices'] ) ) {
 				echo 'No notice ID';
 				die();
 			}
-
-			if ( ! is_array( $notices ) ) {
-				$notices = array( $notices );
-			}
-
+			$notices = array_filter( array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['notices'] ) ) );
 			foreach ( $notices as $notice_id ) {
-
 				$notification = $this->get_notification( $notice_id );
 				if ( false === $notification ) {
 					continue;

@@ -56,6 +56,7 @@ if ( ! class_exists( 'LoginPress_Theme_Template' ) ) :
 		 * Initializes the plugin by setting filters and administration functions.
 		 *
 		 * @since 1.1.3
+		 * @version 7.0.0
 		 * @return void
 		 */
 		private function __construct() {
@@ -74,7 +75,7 @@ if ( ! class_exists( 'LoginPress_Theme_Template' ) ) :
 			// Add a filter to the save post to inject out template into the page cache.
 			add_filter( 'wp_insert_post_data', array( $this, 'register_project_templates' ) );
 
-			// Add a filter to the template include to determine if the page has our template assigned and return it's path.
+			// Add a filter to the template_include to determine if the page has our template assigned and return it's path.
 			add_filter( 'template_include', array( $this, 'view_project_template' ) );
 
 			// Add templates.

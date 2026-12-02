@@ -18,18 +18,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'register_form', 'loginpress_add_privacy_policy_field' );
 
 // Add validation. In this case, we make sure lp_privacy_policy is required.
-add_filter( 'registration_errors', 'loginpress_privacy_policy_auth', 10, 3 );
+add_filter( 'registration_errors', 'loginpress_privacy_policy_auth', 10, 1 );
 
 /**
  * Add privacy policy field.
  *
  * @since 1.0.19
+ * @version 7.0.0
  * @return void
  */
 function loginpress_add_privacy_policy_field() {
 
 	$loginpress_setting = get_option( 'loginpress_setting' );
-	$privacy_policy     = isset( $loginpress_setting['privacy_policy'] ) ? $loginpress_setting['privacy_policy'] : __( sprintf( __( '%1$sPrivacy Policy%2$s.', 'loginpress' ), '<a href="' . admin_url( 'admin.php?page=loginpress-settings' ) . '">', '</a>' ), 'loginpress' ); // @codingStandardsIgnoreLine.?> 
+	$privacy_policy     = isset( $loginpress_setting['privacy_policy'] ) ? $loginpress_setting['privacy_policy'] : sprintf( __( '%1$sPrivacy Policy%2$s.', 'loginpress' ), '<a href="' . admin_url( 'admin.php?page=loginpress-settings' ) . '">', '</a>' ); // @codingStandardsIgnoreLine.?>
 	<p>
 		<label for="lp_privacy_policy"><br />
 		<input type="checkbox" name="lp_privacy_policy" id="lp_privacy_policy" class="checkbox" />

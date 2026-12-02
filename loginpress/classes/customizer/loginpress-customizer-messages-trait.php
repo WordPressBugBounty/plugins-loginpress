@@ -29,9 +29,9 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 		/**
 		 * Setup error section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.2.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_error_section( $wp_customize ) {
@@ -72,14 +72,112 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 				);
 				++$error;
 			endwhile;
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'error_background_color',
+				__( 'Error Message Background Color:', 'loginpress' ),
+				__( 'You can change the background color of error messages on the login, register, and forgot password pages.', 'loginpress' ),
+				'section_error',
+				30
+			);
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'error_text_color',
+				__( 'Error Message Text Color:', 'loginpress' ),
+				__( 'You can change the text color of error messages on the login, register, and forgot password pages.', 'loginpress' ),
+				'section_error',
+				31
+			);
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'error_border_color',
+				__( 'Error Message Border Color:', 'loginpress' ),
+				__( 'You can change the color of the left border of error messages on the login, register, and forgot password pages.', 'loginpress' ),
+				'section_error',
+				32
+			);
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'warning_background_color',
+				__( 'Warning Message Background Color:', 'loginpress' ),
+				__( 'You can change the background color of warning messages on the login, register, and forgot password pages.', 'loginpress' ),
+				'section_error',
+				33
+			);
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'warning_text_color',
+				__( 'Warning Message Text Color:', 'loginpress' ),
+				__( 'You can change the text color of warning messages on the login, register, and forgot password pages.', 'loginpress' ),
+				'section_error',
+				34
+			);
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'warning_border_color',
+				__( 'Warning Message Border Color:', 'loginpress' ),
+				__( 'You can change the color of the left border of warning messages on the login, register, and forgot password pages.', 'loginpress' ),
+				'section_error',
+				35
+			);
+		}
+
+		/**
+		 * Add an alpha color picker setting and control for a login message type.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @param string               $key          Option key inside loginpress_customization.
+		 * @param string               $label        Control label.
+		 * @param string               $description  Control description.
+		 * @param string               $section      Customizer section ID.
+		 * @param int                  $priority     Control priority.
+		 * @return void
+		 */
+		private function add_message_color_control( $wp_customize, $key, $label, $description, $section, $priority ) {
+			$setting = "loginpress_customization[{$key}]";
+
+			$wp_customize->add_setting(
+				$setting,
+				array(
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'loginpress_sanitize_color',
+				)
+			);
+
+			$wp_customize->add_control(
+				new LoginPress_Color_Picker_Alpha(
+					$wp_customize,
+					$setting,
+					array(
+						'label'       => $label,
+						'description' => $description,
+						'section'     => $section,
+						'priority'    => $priority,
+						'settings'    => $setting,
+						'input_attrs' => array(
+							'name'               => $setting,
+							'data-alpha-enabled' => 'true',
+						),
+					)
+				)
+			);
 		}
 
 		/**
 		 * Setup welcome section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.2.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_welcome_section( $wp_customize ) {
@@ -141,6 +239,7 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 					'loginpress_customization[message_background_color]',
 					array(
 						'label'       => __( 'Message Field Background Color:', 'loginpress' ),
+						'description' => __( 'You can change the message field background color for all default forms including login, register, and forgot password pages.', 'loginpress' ),
 						'section'     => 'section_welcome',
 						'priority'    => 30,
 						'settings'    => 'loginpress_customization[message_background_color]',
@@ -151,14 +250,32 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 					)
 				)
 			);
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'message_text_color',
+				__( 'Message Field Text Color:', 'loginpress' ),
+				__( 'You can change the text color of info and welcome messages on the login, register, and forgot password pages.', 'loginpress' ),
+				'section_welcome',
+				31
+			);
+
+			$this->add_message_color_control(
+				$wp_customize,
+				'message_border_color',
+				__( 'Message Field Border Color:', 'loginpress' ),
+				__( 'You can change the color of the left border of info and welcome messages. Not used when "Message Field Border" is set, because that sets the whole border.', 'loginpress' ),
+				'section_welcome',
+				32
+			);
 		}
 
 		/**
 		 * Setup footer section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.2.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_footer_section( $wp_customize ) {
@@ -175,7 +292,37 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 				)
 			);
 
+			$this->setup_footer_lost_password_controls( $wp_customize );
+			$this->setup_footer_back_to_controls( $wp_customize );
+			$this->setup_footer_copyright_and_love_controls( $wp_customize );
+		}
+
+		/**
+		 * Setup footer lost password controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_lost_password_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
+
 			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_footer', 3, 4 );
+			$this->setup_footer_lost_password_text_controls( $wp_customize );
+			$this->setup_footer_lost_password_style_controls( $wp_customize );
+		}
+
+		/**
+		 * Setup footer lost password text controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_lost_password_text_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$wp_customize->add_setting(
 				'loginpress_customization[footer_display_text]',
@@ -304,6 +451,18 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 					)
 				)
 			);
+		}
+
+		/**
+		 * Setup footer lost password style controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_lost_password_style_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$wp_customize->add_setting(
 				'loginpress_customization[login_footer_font_size]',
@@ -365,8 +524,34 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 			);
 
 			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_footer', 0, 36 );
+		}
+
+		/**
+		 * Setup footer back to controls.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_back_to_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_footer', 4, 40 );
+			$this->setup_footer_back_to_text_controls( $wp_customize );
+			$this->setup_footer_back_to_style_controls( $wp_customize );
+		}
+
+		/**
+		 * Setup footer back to text controls.
+		 *
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_back_to_text_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$wp_customize->add_setting(
 				'loginpress_customization[back_display_text]',
@@ -454,6 +639,18 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 					)
 				)
 			);
+		}
+
+		/**
+		 * Setup footer back to style controls.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_back_to_style_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$wp_customize->add_setting(
 				'loginpress_customization[login_back_color_hover]',
@@ -490,16 +687,6 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 					'capability'        => 'manage_options',
 					'transport'         => 'postMessage',
 					'sanitize_callback' => 'absint',
-				)
-			);
-			$wp_customize->add_setting(
-				'loginpress_customization[loginpress_show_love]',
-				array(
-					'default'           => true,
-					'type'              => 'option',
-					'capability'        => 'manage_options',
-					'transport'         => 'postMessage',
-					'sanitize_callback' => 'loginpress_sanitize_checkbox',
 				)
 			);
 
@@ -558,8 +745,46 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 			);
 
 			$this->loginpress_hr_setting( $wp_customize, $loginpress_close_control, 'section_footer', 1, 71 );
+		}
+
+		/**
+		 * Setup footer copyright and love controls.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_copyright_and_love_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			$this->loginpress_group_setting( $wp_customize, $loginpress_group_control, $loginpress_group_label, $loginpress_group_info, 'section_footer', 5, 72 );
+
+			$wp_customize->add_setting(
+				'loginpress_customization[loginpress_show_love]',
+				array(
+					'default'           => true,
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'loginpress_sanitize_checkbox',
+				)
+			);
+
+			$this->setup_footer_copyright_controls( $wp_customize );
+			$this->setup_footer_love_controls( $wp_customize );
+		}
+
+		/**
+		 * Setup footer copyright controls.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_copyright_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			/**
 			 * [Enable / Disable Footer Text with LoginPress_Radio_Control]
@@ -593,7 +818,7 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[copyright_background_color]',
 				array(
-					'default'           => '#efefef',
+					'default'           => '',
 					'type'              => 'option',
 					'capability'        => 'manage_options',
 					'transport'         => 'postMessage',
@@ -622,7 +847,7 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[copyright_text_color]',
 				array(
-					'default'           => '#000000',
+					'default'           => '',
 					'type'              => 'option',
 					'capability'        => 'manage_options',
 					'transport'         => 'postMessage',
@@ -644,22 +869,6 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 							'data-alpha-enabled' => 'true',
 						),
 					)
-				)
-			);
-
-			$wp_customize->add_setting(
-				'loginpress_customization[login_footer_copy_right]',
-				array(
-					'default'           => sprintf(
-						// translators: Rights Reserved.
-						__( '© %1$s %2$s, All Rights Reserved.', 'loginpress' ),
-						date( 'Y' ), // phpcs:ignore
-						get_bloginfo( 'name' )
-					),
-					'type'              => 'option',
-					'capability'        => 'manage_options',
-					'transport'         => 'postMessage',
-					'sanitize_callback' => 'wp_kses_post',
 				)
 			);
 
@@ -693,6 +902,18 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 					'settings'    => 'loginpress_customization[login_footer_copy_right]',
 				)
 			);
+		}
+
+		/**
+		 * Setup footer love controls.
+		 *
+		 * @since 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
+		 * @return void
+		 */
+		private function setup_footer_love_controls( $wp_customize ) {
+			// Include required variables.
+			include LOGINPRESS_ROOT_PATH . 'include/customizer-strings.php';
 
 			/**
 			 * [Enable / Disable Footer Text with LoginPress_Radio_Control]
@@ -722,7 +943,7 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[show_love_text_color]',
 				array(
-					'default'           => '#263466',
+					'default'           => '',
 					'type'              => 'option',
 					'capability'        => 'manage_options',
 					'transport'         => 'postMessage',
@@ -754,7 +975,7 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[show_love_link_hover_color]',
 				array(
-					'default'           => '#263466',
+					'default'           => '',
 					'type'              => 'option',
 					'capability'        => 'manage_options',
 					'transport'         => 'postMessage',
@@ -813,9 +1034,9 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 		/**
 		 * Setup custom CSS/JS section.
 		 *
-		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @since 1.0.0
-		 * @version 6.0.0
+		 * @version 7.0.0
+		 * @param WP_Customize_Manager $wp_customize The WordPress Customize object.
 		 * @return void
 		 */
 		private function setup_custom_css_js_section( $wp_customize ) {
@@ -835,9 +1056,10 @@ if ( ! trait_exists( 'LoginPress_Customizer_Messages' ) ) {
 			$wp_customize->add_setting(
 				'loginpress_customization[loginpress_custom_css]',
 				array(
-					'type'       => 'option',
-					'capability' => 'manage_options',
-					'transport'  => 'postMessage',
+					'type'              => 'option',
+					'capability'        => 'manage_options',
+					'transport'         => 'postMessage',
+					'sanitize_callback' => 'wp_strip_all_tags',
 				)
 			);
 

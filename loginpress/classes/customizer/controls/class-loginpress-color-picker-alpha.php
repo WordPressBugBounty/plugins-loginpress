@@ -6,6 +6,10 @@
  * @since 6.0.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * LoginPress Color Picker Alpha Control Class.
  *
@@ -37,7 +41,12 @@ class LoginPress_Color_Picker_Alpha extends WP_Customize_Color_Control {
 	public function enqueue() {
 		parent::enqueue();
 
-		wp_enqueue_script( 'loginpress-color-picker-alpha', ( defined( 'LOGINPRESS_DIR_URL' ) ? LOGINPRESS_DIR_URL : '' ) . 'classes/customizer/js/controls/loginpress-color-picker-alpha.js', array( 'customize-controls', 'jquery' ), defined( 'LOGINPRESS_VERSION' ) ? LOGINPRESS_VERSION : '1.0.0', true );
+		loginpress_enqueue_script_asset(
+			'loginpress-color-picker-alpha',
+			'classes/customizer/js/controls/loginpress-color-picker-alpha.js',
+			array( 'customize-controls', 'jquery' ),
+			true
+		);
 	}
 
 	/**

@@ -1,0 +1,240 @@
+{
+    "translation-revision-date": "2026-11-26 08:50+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es-ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Auto Login": [
+                "Inicio de sesi\u00f3n autom\u00e1tico"
+            ],
+            "Limit Login Attempts": [
+                "Limitar intentos de inicio de sesi\u00f3n"
+            ],
+            "Hide Login": [
+                "Ocultar inicio de sesi\u00f3n"
+            ],
+            "Social Login": [
+                "Inicio de sesi\u00f3n social"
+            ],
+            "Default": [
+                "Predeterminado"
+            ],
+            "Integrations": [
+                "Integraciones"
+            ],
+            "Upgrade to Pro": [
+                "Actualizar a Pro"
+            ],
+            "Force Password Reset": [
+                "Forzar Restablecimiento de Contrase\u00f1a"
+            ],
+            "Password Reset For": [
+                "Restablecimiento de Contrase\u00f1a Para"
+            ],
+            "Password Strength Meter": [
+                "Medidor de fuerza de la contrase\u00f1a"
+            ],
+            "Enabled Links": [
+                "Enlaces habilitados"
+            ],
+            "Expired Links": [
+                "Enlaces expuestos"
+            ],
+            "Disabled Links": [
+                "Enlaces deshabilitados"
+            ],
+            "No data": [
+                "Sin datos"
+            ],
+            "Total auto-login": [
+                "Inicio de sesi\u00f3n autom\u00e1tico total"
+            ],
+            "Customize Your Current Theme": [
+                "Personaliza tu tema actual"
+            ],
+            "Enable CAPTCHA": [
+                "Habilitar CAPTCHA"
+            ],
+            "Enable Add-on": [
+                "Habilitar complemento"
+            ],
+            "Drag to reorder": [
+                "Arrastra para reordenar"
+            ],
+            "Card width": [
+                "Ancho de la tarjeta"
+            ],
+            "Move up": [
+                "Mover arriba"
+            ],
+            "Move down": [
+                "Mover abajo"
+            ],
+            "Close": [
+                "Cerrar"
+            ],
+            "Customize Dashboard Layout": [
+                "Personalizar dise\u00f1o del panel"
+            ],
+            "Reorder widgets and set card widths. Changes save automatically.": [
+                "Reordena widgets y establece anchos de tarjeta. Los cambios se guardan autom\u00e1ticamente."
+            ],
+            "Reset to Default": [
+                "Restablecer a los valores predeterminados"
+            ],
+            "Done": [
+                "Hecho"
+            ],
+            "Customize Layout": [
+                "Personalizar dise\u00f1o"
+            ],
+            "Dashboard view mode": [
+                "Modo de vista del panel"
+            ],
+            "Classic View": [
+                "Vista cl\u00e1sica"
+            ],
+            "Visual Builder": [
+                "Constructor Visual"
+            ],
+            "This Pro dashboard chart is not available because the LoginPress Pro dashboard bundle did not load.": [
+                "Este gr\u00e1fico del panel Pro no est\u00e1 disponible porque el paquete del panel Pro de LoginPress no se carg\u00f3."
+            ],
+            "Reset the dashboard layout to the default settings?": [
+                "\u00bfRestablecer el dise\u00f1o del panel a la configuraci\u00f3n predeterminada?"
+            ],
+            "Reset Layout": [
+                "Restablecer Dise\u00f1o"
+            ],
+            "Cancel": [
+                "Cancelar"
+            ],
+            "Resize card width": [
+                "Redimensionar ancho de tarjeta"
+            ],
+            "From:": [
+                "De:"
+            ],
+            "Select date": [
+                "Seleccionar fecha"
+            ],
+            "To:": [
+                "A:"
+            ],
+            "Submit": [
+                "Enviar"
+            ],
+            "CAPTCHA(s) Activated": [
+                "CAPTCHA(s) Activados"
+            ],
+            "Captcha": [
+                "Captcha"
+            ],
+            "Selected LoginPress Theme": [
+                "Tema de LoginPress Seleccionado"
+            ],
+            "LoginPress Dashboard": [
+                "Panel de Control de LoginPress"
+            ],
+            "Dashboard settings": [
+                "Configuraciones del panel"
+            ],
+            "Visual Builder is active. Drag modules to reorder, resize cards, or switch widths using the toolbar on each card.": [
+                "Constructor Visual est\u00e1 activo. Arrastra m\u00f3dulos para reorganizar, redimensionar tarjetas o cambiar anchos utilizando la barra de herramientas en cada tarjeta."
+            ],
+            "Exit Builder": [
+                "Salir del Constructor"
+            ],
+            "Password Reset Settings": [
+                "Configuraciones de Restablecimiento de Contrase\u00f1a"
+            ],
+            "Password reset after a set duration is": [
+                "El restablecimiento de contrase\u00f1a despu\u00e9s de una duraci\u00f3n establecida es"
+            ],
+            "enabled": [
+                "habilitado"
+            ],
+            "disabled": [
+                "deshabilitado"
+            ],
+            "Session Expiry": [
+                "Expiraci\u00f3n de sesi\u00f3n"
+            ],
+            "The session expiration time is set to": [
+                "El tiempo de expiraci\u00f3n de la sesi\u00f3n est\u00e1 establecido en"
+            ],
+            "minute": [
+                "minuto"
+            ],
+            "minutes": [
+                "minutos"
+            ],
+            "No roles selected": [
+                "No se han seleccionado roles"
+            ],
+            "View All": [
+                "Ver todo"
+            ],
+            "Your password strength is excellent. Users are protected with strong requirements.": [
+                "La fortaleza de tu contrase\u00f1a es excelente. Los usuarios est\u00e1n protegidos con requisitos fuertes."
+            ],
+            "Your password strength is good. A few small tweaks could make it even stronger.": [
+                "La fortaleza de tu contrase\u00f1a es buena. Algunos peque\u00f1os ajustes podr\u00edan hacerla a\u00fan m\u00e1s fuerte."
+            ],
+            "Your password strength is average. Consider tightening requirements for better security.": [
+                "La fortaleza de tu contrase\u00f1a es media. Considera reforzar los requisitos para una mejor seguridad."
+            ],
+            "Your password strength is weak. Strengthen your rules to better protect user accounts.": [
+                "La fortaleza de tu contrase\u00f1a es d\u00e9bil. Refuerza tus reglas para proteger mejor las cuentas de usuario."
+            ],
+            "You current password is easily guessable. Try a different one.": [
+                "Tu contrase\u00f1a actual es f\u00e1cil de adivinar. Prueba con otra diferente."
+            ],
+            "The password strength meter is disabled. Enable it in settings to improve account security.": [
+                "El medidor de fortaleza de la contrase\u00f1a est\u00e1 deshabilitado. Act\u00edvalo en la configuraci\u00f3n para mejorar la seguridad de la cuenta."
+            ],
+            "Password strength is enabled but not applied to any forms yet. Select at least one form in settings.": [
+                "La fortaleza de la contrase\u00f1a est\u00e1 habilitada pero a\u00fan no se aplica a ning\u00fan formulario. Selecciona al menos un formulario en la configuraci\u00f3n."
+            ],
+            "Your Password Strength": [
+                "La fortaleza de tu contrase\u00f1a"
+            ],
+            "Update Settings": [
+                "Actualizar configuraci\u00f3n"
+            ],
+            "PCI Compliance": [
+                "Cumplimiento PCI"
+            ],
+            "You have activated ": [
+                "Has activado "
+            ],
+            ".": [
+                "."
+            ],
+            "Secured your website from PCI compliance violations.": [
+                "Aseguraste tu sitio web de violaciones de cumplimiento PCI."
+            ],
+            "You haven't activated ": [
+                "No has activado "
+            ],
+            " yet.": [
+                "todav\u00eda."
+            ],
+            "For security reasons, you should ": [
+                "Por razones de seguridad, deber\u00edas "
+            ],
+            "Activate it.": [
+                "Activarlo."
+            ],
+            "The LoginPress dashboard could not be loaded. Please refresh this page.": [
+                "No se pudo cargar el panel de LoginPress. Por favor, actualiza esta p\u00e1gina."
+            ]
+        }
+    }
+}

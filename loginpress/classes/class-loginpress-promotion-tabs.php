@@ -115,10 +115,10 @@ if ( ! class_exists( 'LoginPress_Promotion_Tabs' ) ) :
 		/**
 		 * Return promoted Add-on description.
 		 *
+		 * @since 1.1.24
+		 * @version 7.0.0
 		 * @param string $slug   Add-on slug.
 		 * @param bool   $button Show button or not.
-		 * @since 1.1.24
-		 * @version 3.0.8
 		 * @return string
 		 */
 		public function tabs_description( $slug, $button = true ) {

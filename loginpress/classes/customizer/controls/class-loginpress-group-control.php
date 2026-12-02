@@ -6,6 +6,10 @@
  * @since  1.1.3
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * LoginPress Group Control Class.
  *
@@ -43,7 +47,7 @@ class LoginPress_Group_Control extends WP_Customize_Control {
 	 * @return void
 	 */
 	public function enqueue() {
-		wp_enqueue_style( 'loginpress-group-control-css', ( defined( 'LOGINPRESS_DIR_URL' ) ? LOGINPRESS_DIR_URL : '' ) . 'classes/customizer/css/controls/loginpress-group-control.css', array(), defined( 'LOGINPRESS_VERSION' ) ? LOGINPRESS_VERSION : '1.0.0' );
+		loginpress_enqueue_style_asset( 'loginpress-group-control-css', 'classes/customizer/css/controls/loginpress-group-control.css' );
 	}
 
 	/**

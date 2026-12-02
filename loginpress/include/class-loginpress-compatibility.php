@@ -23,7 +23,7 @@ add_filter( 'init', 'loginpress_upgrade_1_0_22', 1 );
 
 $loginpress_preset = get_option( 'customize_presets_settings' );
 
-if ( ( ! isset( $loginpress_preset ) || empty( $loginpress_preset ) ) ) {
+if ( ! isset( $loginpress_preset ) || empty( $loginpress_preset ) ) {
 	add_action( 'init', 'loginpress_upgrade_3_0_3', 1 );
 }
 
@@ -75,6 +75,7 @@ function loginpress_upgrade_1_0_22() {
 }
 
 if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
+	require_once LOGINPRESS_DIR_PATH . 'classes/traits/loginpress-compatibility-conflicts-trait.php';
 
 	/**
 	 * LoginPress compatibility Class is used to make LoginPress compatible with other plugins.
@@ -85,6 +86,7 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 	 * @version 1.3.2
 	 */
 	class LoginPress_Compatibility {
+		use LoginPress_Compatibility_Conflicts_Trait;
 
 		/**
 		 * Variable that Check for LoginPress Key.
@@ -93,6 +95,13 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 		 * @since 1.3.2
 		 */
 		public $loginpress_key;
+
+		/**
+		 * Whether the PCI compliance output buffer is active.
+		 *
+		 * @var bool
+		 */
+		private $pci_compliance_buffer_active = false;
 
 		/**
 		 * Constructor.
@@ -156,6 +165,15 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 			 */
 			add_filter( 'whl_logged_in_redirect', array( $this, 'wps_hide_login_compatibility' ), 10, 3 );
 			add_filter( 'wps_hide_login_before_redirect', array( $this, 'wps_hide_login_redirect' ) );
+
+			/**
+			 * PCI Compliance: disable autocomplete server-side on wp-login.php.
+			 *
+			 * @since 7.0.0
+			 */
+			add_action( 'login_init', array( $this, 'loginpress_pci_compliance_buffer_start' ), 0 );
+			add_action( 'login_footer', array( $this, 'loginpress_pci_compliance_buffer_end' ), PHP_INT_MAX );
+			add_action( 'shutdown', array( $this, 'loginpress_pci_compliance_buffer_end' ), 0 );
 		}
 
 		/**
@@ -186,38 +204,38 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 			 * @since 1.4.3
 			 */
 			wp_dequeue_style( 'listable-custom-login' );
+		}
 
-			/**
-			 * PCI Compliance.
-			 *
-			 * @since 1.7.2
-			 * @version 6.2.0
-			 */
-			$loginpress_setting = get_option( 'loginpress_setting' );
-			$pci_compliance     = isset( $loginpress_setting['enable_pci_compliance'] ) ? $loginpress_setting['enable_pci_compliance'] : 'off';
+		/**
+		 * Start output buffering so wp-login.php ships autocomplete="off" server-side.
+		 *
+		 * @since 7.0.0
+		 * @return void
+		 */
+		public function loginpress_pci_compliance_buffer_start() {
+			if ( ! function_exists( 'loginpress_is_pci_compliance_enabled' ) || ! loginpress_is_pci_compliance_enabled() ) {
+				return;
+			}
 
-			if ( 'off' !== $pci_compliance ) {
+			ob_start( 'loginpress_pci_compliance_filter_html' );
+			$this->pci_compliance_buffer_active = true;
+		}
 
-				// Register an empty handle so we can attach inline script to it.
-				// Use false/empty string as the src so no external file is enqueued.
-				wp_register_script( 'loginpress-disable-autocomplete', '', array(), LOGINPRESS_VERSION, true );
-				wp_enqueue_script( 'loginpress-disable-autocomplete' );
+		/**
+		 * Flush the PCI compliance output buffer once per request.
+		 *
+		 * @since 7.0.0
+		 * @return void
+		 */
+		public function loginpress_pci_compliance_buffer_end() {
+			if ( ! $this->pci_compliance_buffer_active ) {
+				return;
+			}
 
-				$inline_js = 'document.addEventListener("DOMContentLoaded", function () {
-					var inputs = document.querySelectorAll(\'input[type="text"],input[type="password"],input[type="email"]\');
-					if (!inputs || inputs.length === 0) {
-						return;
-					}
-					for (var i = 0; i < inputs.length; i++) {
-						try {
-							inputs[i].setAttribute("autocomplete", "off");
-						} catch (e) {
-							/* ignore if a browser throws on setAttribute */
-						}
-					}
-				});';
+			$this->pci_compliance_buffer_active = false;
 
-				wp_add_inline_script( 'loginpress-disable-autocomplete', $inline_js );
+			if ( ob_get_level() ) {
+				ob_end_flush();
 			}
 		}
 
@@ -274,206 +292,6 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 		}
 
 		/**
-		 * WebArx Compatibility Fix for wp_redirect filter.
-		 *
-		 * @param string $location The current location.
-		 * @return string $location Modified current location.
-		 *
-		 * @since 1.2.3
-		 * @version 3.1.1
-		 */
-		public function wp_redirect_remove_filter( $location ) {
-
-			if ( ! function_exists( 'is_user_logged_in' ) ) {
-				return $location;
-			}
-
-			$webarx_login   = get_option( 'webarx_mv_wp_login' );
-			$user_logged_in = is_user_logged_in();
-
-			if ( true === $user_logged_in && ( isset( $webarx_login ) && '1' === $webarx_login ) ) {
-				/**
-				 * Remove WebArx wp_redirect filter.
-				 *
-				 * @phpstan-ignore-next-line
-				 */
-				remove_filter( 'wp_redirect', array( webarx()->hide_login, 'wp_redirect' ) );
-			}
-			return $location;
-		}
-
-		/**
-		 * WebArx Compatibility Fix for site URL removal.
-		 *
-		 * @param string $url The URL.
-		 * @return string $url Modified URL.
-		 *
-		 * @since 1.2.3
-		 * @version 3.1.1
-		 */
-		public function site_url_remove_filter( $url ) {
-			if ( ! function_exists( 'is_user_logged_in' ) ) {
-				return $url;
-			}
-			$webarx_login   = get_option( 'webarx_mv_wp_login' );
-			$user_logged_in = is_user_logged_in();
-			if ( true === $user_logged_in && ( isset( $webarx_login ) && '1' === $webarx_login ) ) {
-				/**
-				 * Remove WebArx site_url filter.
-				 *
-				 * @phpstan-ignore-next-line
-				 */
-				remove_filter( 'site_url', array( webarx()->hide_login, 'site_url' ) );
-			}
-			return $url;
-		}
-
-		/**
-		 * WebArx Compatibility Fix for multi-site URL removal.
-		 *
-		 * @param string $url The URL.
-		 * @return string $url Modified URL.
-		 *
-		 * @since 1.2.3
-		 * @version 3.1.1
-		 */
-		public function network_site_url_remove_filter( $url ) {
-			if ( ! function_exists( 'is_user_logged_in' ) ) {
-				return $url;
-			}
-			$webarx_login   = get_option( 'webarx_mv_wp_login' );
-			$user_logged_in = is_user_logged_in();
-
-			if ( true === $user_logged_in && ( isset( $webarx_login ) && '1' === $webarx_login ) ) {
-				/**
-				 * Remove WebArx network_site_url filter.
-				 *
-				 * @phpstan-ignore-next-line
-				 */
-				remove_filter( 'network_site_url', array( webarx()->hide_login, 'network_site_url' ) );
-			}
-			return $url;
-		}
-
-		/**
-		 * WebArx Compatibility Fix for multi-site URL removal.
-		 *
-		 * @since 1.2.3
-		 * @return void
-		 */
-		public function plugins_loaded_remove_action() {
-			if ( class_exists( 'Webarx' ) ) {
-
-				if ( ! function_exists( 'is_user_logged_in' ) ) {
-					return;
-				}
-
-				$webarx_login   = get_option( 'webarx_mv_wp_login' );
-				$user_logged_in = is_user_logged_in();
-
-				if ( true === $user_logged_in && ( isset( $webarx_login ) && '1' === $webarx_login ) ) {
-					/**
-					 * Remove WebArx plugins_loaded action.
-					 *
-					 * @phpstan-ignore-next-line
-					 */
-					remove_action( 'plugins_loaded', array( webarx()->hide_login, 'plugins_loaded' ), 9999 );
-				}
-			}
-		}
-		/**
-		 * Remove wp_loaded action hook for WebArx compatibility.
-		 *
-		 * @since 1.2.3
-		 * @version 3.1.1
-		 * @return void
-		 */
-		public function wp_loaded_remove_action() {
-
-			if ( ! function_exists( 'is_user_logged_in' ) ) {
-				return;
-			}
-
-			$webarx_login   = get_option( 'webarx_mv_wp_login' );
-			$user_logged_in = is_user_logged_in();
-
-			if ( true === $user_logged_in && ( isset( $webarx_login ) && '1' === $webarx_login ) ) {
-				/**
-				 * Remove WebArx wp_loaded action.
-				 *
-				 * @phpstan-ignore-next-line
-				 */
-				remove_action( 'wp_loaded', array( webarx()->hide_login, 'wp_loaded' ) );
-			}
-		}
-		/**
-		 * Remove init action hook for WebArx compatibility.
-		 *
-		 * @since 1.2.3
-		 * @version 3.1.1
-		 * @return void
-		 */
-		public function init_remove_action() {
-
-			if ( ! function_exists( 'is_user_logged_in' ) ) {
-				return;
-			}
-
-			$webarx_login   = get_option( 'webarx_mv_wp_login' );
-			$user_logged_in = is_user_logged_in();
-
-			if ( true === $user_logged_in && ( isset( $webarx_login ) && '1' === $webarx_login ) ) {
-				/**
-				 * Remove WebArx init action.
-				 *
-				 * @phpstan-ignore-next-line
-				 */
-				remove_action( 'init', array( webarx()->hide_login, 'denyRequestsToWpLogin' ) );
-			}
-		}
-
-
-		/**
-		 * Remove login security check in customizer screen only.
-		 * No need for this check as the user is already logged in and using customizer.
-		 *
-		 * @since 1.4.0
-		 * @return void
-		 */
-		public function aiowps_login_init_remove_action() {
-			if ( ! is_customize_preview() ) {
-				return;
-			}
-
-			if ( ! class_exists( 'AIO_WP_Security' ) ) {
-				return;
-			}
-
-			global $aio_wp_security;
-
-			if ( ! is_a( $aio_wp_security, 'AIO_WP_Security' ) ) {
-				return;
-			}
-
-			if ( remove_action( 'wp_loaded', array( $aio_wp_security, 'aiowps_wp_loaded_handler' ) ) ) {
-				add_filter( 'option_aio_wp_security_configs', array( $this, 'aiowps_filter_options' ) );
-			}
-		}
-
-		/**
-		 * Filter options aio_wp_security_configs.
-		 *
-		 * @since 1.4.0
-		 * @param array<string, mixed> $option The option array.
-		 * @return array<string, mixed>
-		 */
-		public function aiowps_filter_options( $option ) {
-
-			unset( $option['aiowps_enable_rename_login_page'] );
-			return $option;
-		}
-
-		/**
 		 * Enqueue LoginPress CSS on Password_Protected plugin.
 		 *
 		 * @return void
@@ -499,56 +317,10 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 		}
 
 		/**
-		 * Enqueue the Divi Login script.
-		 *
-		 * @since 1.0.3
-		 * @return void
-		 */
-		public function dequeue_conflicted_script() {
-
-			/**
-			 * Dequeue the Divi Login script.
-			 *
-			 * Hooked to the wp_print_scripts action, with a late priority (100),
-			 * so that it is after the script was enqueued.
-			 *
-			 * @since 1.0.3
-			 */
-			if ( class_exists( 'ET_Divi_100_Custom_Login_Page_Config' ) ) {
-				wp_dequeue_style( 'custom-login-pages' );
-				wp_dequeue_script( 'custom-login-pages-icon-font' );
-				wp_dequeue_script( 'custom-login-pages-scripts' );
-			}
-		}
-
-		/**
-		 * Remove the Divi login_footer hook 'print_styles'.
-		 *
-		 * @since 1.0.3
-		 * @return void
-		 */
-		public function remove_conflicted_action() {
-
-			/**
-			 * Remove the Divi login_footer hook 'print_styles'
-			 * So that conflict is removed.
-			 *
-			 * @since 1.0.3
-			 */
-			if ( class_exists( 'ET_Divi_100_Custom_Login_Page_Config' ) ) {
-				/**
-				 * Remove Divi login footer action.
-				 *
-				 * @phpstan-ignore-next-line
-				 */
-				remove_action( 'login_footer', array( ET_Divi_100_Custom_Login_Page::instance(), 'print_styles' ) );
-			}
-		}
-
-		/**
 		 * Include LoginPress CSS for Support with other plugins.
 		 *
 		 * @since 1.0.3
+		 * @version 7.0.0
 		 * @return void
 		 */
 		public function enqueue_loginpress_script() {
@@ -558,7 +330,7 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 			 *
 			 * @phpstan-ignore-next-line
 			 */
-			include LOGINPRESS_DIR_PATH . 'css/style-presets.php';
+			include_once LOGINPRESS_DIR_PATH . 'css/style-presets.php';
 			/**
 			 * Include LoginPress login styles.
 			 *
@@ -566,78 +338,6 @@ if ( ! class_exists( 'LoginPress_Compatibility' ) ) :
 			 */
 			include_once LOGINPRESS_DIR_PATH . 'css/style-login.php';
 		}
-
-		/**
-		 * Password protected plugin compatibility with logo url.
-		 *
-		 * @since 1.3.1
-		 * @version 1.3.2
-		 * @return string
-		 */
-		public function password_protected_login_headerurl_cb() {
-
-			$logo_url = home_url( '/' );
-			if ( is_array( $this->loginpress_key ) && isset( $this->loginpress_key['customize_logo_hover'] ) && ! empty( $this->loginpress_key['customize_logo_hover'] ) ) {
-				$logo_url = $this->loginpress_key['customize_logo_hover'];
-			}
-
-			return $logo_url;
-		}
-
-		/**
-		 * Password protected plugin compatibility with logo title.
-		 *
-		 * @since 1.3.2
-		 * @return string
-		 */
-		public function password_protected_login_headertitle_cb() {
-
-			$logo_title = get_bloginfo( 'name' );
-			if ( is_array( $this->loginpress_key ) && isset( $this->loginpress_key['customize_logo_hover_title'] ) && ! empty( $this->loginpress_key['customize_logo_hover_title'] ) ) {
-				$logo_title = $this->loginpress_key['customize_logo_hover_title'];
-			}
-
-			return $logo_title;
-		}
-
-		/**
-		 * The redirect of Hide Login compatibility with LoginPress.
-		 *
-		 * @since 1.0.19
-		 * @version 3.0.8
-		 * @return string
-		 */
-		public function wps_hide_login_redirect() {
-			return wp_login_url();
-		}
-
-		/**
-		 * Filters the "Go to site" link displayed in the login page footer.
-		 *
-		 * @param string        $redirect_to The page where it will be redirected to.
-		 * @param string        $requested_redirect_to The requested page to redirect.
-		 * @param WP_User|false $user The user object.
-		 * @since 1.0.19
-		 * @version 3.0.8
-		 * @return string
-		 */
-		public function wps_hide_login_compatibility( $redirect_to, $requested_redirect_to, $user ) {
-			if ( ! headers_sent() ) {
-				// Create these variables to overcome couple PHP Warnings in customizer while calling wp-login.php.
-				$user_login = isset( $user->user_login ) ? $user->user_login : '';
-				$error      = isset( $user->error ) ? $user->error : '';
-
-				/**
-				 * Include WordPress login file.
-				 *
-				 * @phpstan-ignore-next-line
-				 */
-				require_once ABSPATH . 'wp-login.php';
-				die();
-			}
-			return false;
-		}
 	}
 endif;
 // phpcs:enable Universal.Files.SeparateFunctionsFromOO.Mixed
-new LoginPress_Compatibility();

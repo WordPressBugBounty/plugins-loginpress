@@ -5,8 +5,8 @@
  */
 (function ($) {
 
-    // Make admin menu upgrade link open in a new tab
+    // Make admin menu upgrade and integrations links open in a new tab
     $( document ).ready( function () {
-        $( '.loginpress-sidebar-upgrade-pro a' ).attr( 'target', '_blank' ).attr( 'rel', 'noopener noreferrer' );
+        $( '.loginpress-sidebar-upgrade-pro a, .loginpress-sidebar-integrations a' ).attr( 'target', '_blank' ).attr( 'rel', 'noopener noreferrer' );
     } );
 })( jQuery );

@@ -6,6 +6,10 @@
  * @since  1.0.23
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * LoginPress Range Control Class.
  *
@@ -52,15 +56,16 @@ class LoginPress_Range_Control extends WP_Customize_Control {
 	 */
 	public function enqueue() {
 
-		wp_enqueue_script( 'loginpress-range-control-js', ( defined( 'LOGINPRESS_DIR_URL' ) ? LOGINPRESS_DIR_URL : '' ) . 'classes/customizer/js/controls/loginpress-range-control.js', array( 'jquery' ), defined( 'LOGINPRESS_VERSION' ) ? LOGINPRESS_VERSION : '1.0.0', true );
+		loginpress_enqueue_script_asset( 'loginpress-range-control-js', 'classes/customizer/js/controls/loginpress-range-control.js', array( 'jquery' ), true );
 
-		wp_enqueue_style( 'loginpress-range-control-css', ( defined( 'LOGINPRESS_DIR_URL' ) ? LOGINPRESS_DIR_URL : '' ) . 'classes/customizer/css/controls/loginpress-range-control.css', array(), defined( 'LOGINPRESS_VERSION' ) ? LOGINPRESS_VERSION : '1.0.0' );
+		loginpress_enqueue_style_asset( 'loginpress-range-control-css', 'classes/customizer/css/controls/loginpress-range-control.css' );
 	}
 
 	/**
 	 * Displays the control content.
 	 *
-	 * @since  1.0.23
+	 * @since   1.0.23
+	 * @version 7.0.0
 	 * @access public
 	 * @return void
 	 */
@@ -70,8 +75,8 @@ class LoginPress_Range_Control extends WP_Customize_Control {
 			<span class="customize-control-title"><?php echo esc_html( $this->label ); ?></span>
 			<div class="loginpress-range-slider"  style="width:100%; display:flex;flex-direction: row;justify-content: flex-start;">
 				<span  style="width:100%; flex: 1 0 0; vertical-align: middle;">
-					<span class="loginpress-range-slider_reset"><a type="button" value="reset" class="loginpress-range-reset"></a></span>
-					<input class="loginpress-range-slider_range" data-default-value="<?php echo esc_html( $this->default ); ?>" type="range" value="<?php echo esc_attr( $this->value() ); ?>" 
+					<span class="loginpress-range-slider_reset"><a type="button" value="reset" class="loginpress-range-reset"><span class="screen-reader-text"><?php esc_html_e( 'Reset', 'loginpress' ); ?></span></a></span>
+					<input class="loginpress-range-slider_range" data-default-value="<?php echo esc_html( $this->default ); ?>" type="range" value="<?php echo esc_attr( $this->value() ); ?>"
 																								<?php
 																								$this->input_attrs();
 																								$this->link();

@@ -1,0 +1,786 @@
+{
+    "translation-revision-date": "2026-11-26 08:50+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/settings.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es-ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Auto Login": [
+                "Inicio de sesi\u00f3n autom\u00e1tico"
+            ],
+            "No More Manual Login": [
+                "No m\u00e1s inicio de sesi\u00f3n manual"
+            ],
+            "Login Redirects": [
+                "Redirecciones de inicio de sesi\u00f3n"
+            ],
+            "Automatically redirects the login": [
+                "Redirige autom\u00e1ticamente el inicio de sesi\u00f3n"
+            ],
+            "Limit Login Attempts": [
+                "Limitar intentos de inicio de sesi\u00f3n"
+            ],
+            "Limits for login attempts": [
+                "L\u00edmites para los intentos de inicio de sesi\u00f3n"
+            ],
+            "Hide Login": [
+                "Ocultar inicio de sesi\u00f3n"
+            ],
+            "Hide your login page": [
+                "Oculta tu p\u00e1gina de inicio de sesi\u00f3n"
+            ],
+            "Social Login": [
+                "Inicio de sesi\u00f3n social"
+            ],
+            "Third Party login access": [
+                "Acceso de inicio de sesi\u00f3n de terceros"
+            ],
+            "Register Fields": [
+                "Registrar campos"
+            ],
+            "%s Activated.": [
+                "%s Activado."
+            ],
+            "%s Deactivated.": [
+                "%s Desactivado."
+            ],
+            "Deactivate": [
+                "Desactivar"
+            ],
+            "Activate": [
+                "Activar"
+            ],
+            "UPGRADE NOW": [
+                "ACTUALIZAR AHORA"
+            ],
+            "Install": [
+                "Instalar"
+            ],
+            "Password": [
+                "Contrase\u00f1a"
+            ],
+            "Captchas": [
+                "Captchas"
+            ],
+            "CAPTCHA Protection Settings": [
+                "Configuraciones de Protecci\u00f3n CAPTCHA"
+            ],
+            "Integrations": [
+                "Integraciones"
+            ],
+            "This LoginPress add-on lets you change the login page URL to anything you want. It will give a hard time to spammers who keep hitting to your login page. This is helpful for Brute force attacks. One caution to use this add-on is you need to remember the custom login url after you change it. We have an option to email your custom login url so you remember it.": [
+                "Este complemento de LoginPress te permite cambiar la URL de la p\u00e1gina de inicio de sesi\u00f3n a lo que desees. Esto dificultar\u00e1 la vida a los spammers que siguen atacando tu p\u00e1gina de inicio de sesi\u00f3n. Esto es \u00fatil para ataques de fuerza bruta. Una advertencia para usar este complemento es que necesitas recordar la URL de inicio de sesi\u00f3n personalizada despu\u00e9s de cambiarla. Tenemos una opci\u00f3n para enviar por correo tu URL de inicio de sesi\u00f3n personalizada para que la recuerdes."
+            ],
+            "Everybody needs a control of their Login page. This will help you to track your login attempts by each user. You can limit the login attempts for each user. Brute force attacks are the most common way to gain access to your website. This add-on acts as a sheild to these hacking attacks and gives you control to set the time between each login attempts.": [
+                "Todo el mundo necesita un control de su p\u00e1gina de inicio de sesi\u00f3n. Esto te ayudar\u00e1 a rastrear tus intentos de inicio de sesi\u00f3n por cada usuario. Puedes limitar los intentos de inicio de sesi\u00f3n para cada usuario. Los ataques de fuerza bruta son la forma m\u00e1s com\u00fan de obtener acceso a tu sitio web. Este complemento act\u00faa como un escudo contra estos ataques de hacking y te da control para establecer el tiempo entre cada intento de inicio de sesi\u00f3n."
+            ],
+            "Social login from LoginPress is an add-on which provides facility your users to login and Register via Facebook, Google and Twitter. This add-on will eliminate the Spam and Bot registrations. This add-on will help your users to hassle free registrations\/logins on your site.": [
+                "El inicio de sesi\u00f3n social de LoginPress es un complemento que proporciona a tus usuarios la posibilidad de iniciar sesi\u00f3n y registrarse a trav\u00e9s de Facebook, Google y Twitter. Este complemento eliminar\u00e1 el spam y los registros de bots. Este complemento ayudar\u00e1 a tus usuarios a registrarse\/iniciar sesi\u00f3n sin complicaciones en tu sitio."
+            ],
+            "Redirect users based on their roles and specific usernames. This is helpful, If you have an editor and want to redirect him to his editor stats page. Restrict your subscribers, guests or even customers to certain pages instead of wp-admin. This add-on has a cool UX\/UI to manage all the login redirects you have created on your site.": [
+                "Redirigir a los usuarios seg\u00fan sus roles y nombres de usuario espec\u00edficos. Esto es \u00fatil, si tienes un editor y quieres redirigirlo a su p\u00e1gina de estad\u00edsticas de editor. Restringe a tus suscriptores, invitados o incluso clientes a ciertas p\u00e1ginas en lugar de wp-admin. Este complemento tiene una experiencia de usuario\/interfaz de usuario genial para gestionar todas las redirecciones de inicio de sesi\u00f3n que has creado en tu sitio."
+            ],
+            "This LoginPress add-on lets you (Adminstrator) generates a unique URL for your certain users who you don't want to provide a password to login into your site. This Pro add-on gives you a list of all the users who you have given auto generated login links. You can disable someones access and delete certain users.": [
+                "Este complemento de LoginPress te permite (Administrador) generar una URL \u00fanica para ciertos usuarios a los que no quieres proporcionar una contrase\u00f1a para iniciar sesi\u00f3n en tu sitio. Este complemento Pro te da una lista de todos los usuarios a los que has dado enlaces de inicio de sesi\u00f3n generados autom\u00e1ticamente. Puedes deshabilitar el acceso de alguien y eliminar ciertos usuarios."
+            ],
+            "The LoginPress CAPTCHA feature lets you easily integrate different types of CAPTCHA services into your login and registration forms. CAPTCHA types offered include Google reCAPTCHA, hCAPTCHA, and other widely used CAPTCHA services. This feature helps prevent spam, bot attacks, and authorized access, ensuring a more secure user experience.": [
+                "La funci\u00f3n CAPTCHA de LoginPress te permite integrar f\u00e1cilmente diferentes tipos de servicios CAPTCHA en tus formularios de inicio de sesi\u00f3n y registro. Los tipos de CAPTCHA ofrecidos incluyen Google reCAPTCHA, hCAPTCHA y otros servicios CAPTCHA ampliamente utilizados. Esta funci\u00f3n ayuda a prevenir el spam, ataques de bots y accesos no autorizados, asegurando una experiencia de usuario m\u00e1s segura."
+            ],
+            "LoginPress integrates with the most popular WordPress plugins to enhance your login experience. Our Social Login, CAPTCHA and Limit Login Attempts features among others are easily integrated into these platforms, helping you streamline user access and enhance security.": [
+                "LoginPress se integra con los complementos de WordPress m\u00e1s populares para mejorar tu experiencia de inicio de sesi\u00f3n. Nuestras funciones de Inicio de Sesi\u00f3n Social, CAPTCHA y Limitar Intentos de Inicio de Sesi\u00f3n, entre otras, se integran f\u00e1cilmente en estas plataformas, ayud\u00e1ndote a agilizar el acceso de los usuarios y mejorar la seguridad."
+            ],
+            "WooCommerce": [
+                "WooCommerce"
+            ],
+            "Quick, secure logins for your WooCommerce store.": [
+                "Inicios de sesi\u00f3n r\u00e1pidos y seguros para tu tienda WooCommerce."
+            ],
+            "Easy Digital Downloads": [
+                "Easy Digital Downloads"
+            ],
+            "Secure digital purchases with login enhancements.": [
+                "Compras digitales seguras con mejoras de inicio de sesi\u00f3n."
+            ],
+            "BuddyPress": [
+                "BuddyPress"
+            ],
+            "Boost community logins with social and captcha support.": [
+                "Aumenta los inicios de sesi\u00f3n en la comunidad con soporte social y CAPTCHA."
+            ],
+            "BuddyBoss": [
+                "BuddyBoss"
+            ],
+            "Hassle-free login experience for your BuddyBoss community.": [
+                "Experiencia de inicio de sesi\u00f3n sin complicaciones para tu comunidad BuddyBoss."
+            ],
+            "LifterLMS": [
+                "LifterLMS"
+            ],
+            "Let students log in easily and securely.": [
+                "Deja que los estudiantes inicien sesi\u00f3n de forma f\u00e1cil y segura."
+            ],
+            "LearnDash": [
+                "LearnDash"
+            ],
+            "Simplify learning access with our login tools.": [
+                "Simplifica el acceso al aprendizaje con nuestras herramientas de inicio de sesi\u00f3n."
+            ],
+            "Upgrade Now": [
+                "Actualizar ahora"
+            ],
+            "How to Setup": [
+                "C\u00f3mo configurar"
+            ],
+            "Remove Settings On Uninstall": [
+                "Eliminar configuraciones al desinstalar"
+            ],
+            "Remove Settings On Uninstall For Pro": [
+                "Eliminar configuraciones al desinstalar para Pro"
+            ],
+            "All logs deleted successfully": [
+                "Todos los registros eliminados con \u00e9xito"
+            ],
+            "Settings": [
+                "Configuraci\u00f3n"
+            ],
+            "Import \/ Export": [
+                "Importar \/ Exportar"
+            ],
+            "Upgrade to Pro": [
+                "Actualizar a Pro"
+            ],
+            "Login Page Settings": [
+                "Configuraciones de la P\u00e1gina de Inicio de Sesi\u00f3n"
+            ],
+            "Force Password Reset": [
+                "Forzar Restablecimiento de Contrase\u00f1a"
+            ],
+            "Enable to enforce password reset after certain duration.": [
+                "Habilitar para forzar el restablecimiento de contrase\u00f1a despu\u00e9s de cierta duraci\u00f3n."
+            ],
+            "Password Reset Duration": [
+                "Duraci\u00f3n del Restablecimiento de Contrase\u00f1a"
+            ],
+            "Set the duration in days after which the user will be forced to change password again. e.g 10.": [
+                "Establecer la duraci\u00f3n en d\u00edas despu\u00e9s de la cual se obligar\u00e1 al usuario a cambiar la contrase\u00f1a nuevamente. p. ej. 10."
+            ],
+            "Password Reset For": [
+                "Restablecimiento de Contrase\u00f1a Para"
+            ],
+            "Choose the roles for password reset forcefully to secure the site's security.": [
+                "Elija los roles para forzar el restablecimiento de la contrase\u00f1a para asegurar la seguridad del sitio."
+            ],
+            "Session Expire": [
+                "Expiraci\u00f3n de Sesi\u00f3n"
+            ],
+            "Set the session expiration time in minutes. e.g: 10": [
+                "Establecer el tiempo de expiraci\u00f3n de la sesi\u00f3n en minutos. p. ej.: 10"
+            ],
+            "Auto Remember Me": [
+                "Recordarme Autom\u00e1ticamente"
+            ],
+            "Custom Password Fields": [
+                "Campos de Contrase\u00f1a Personalizados"
+            ],
+            "Enable Password Strength": [
+                "Habilitar la Fuerza de la Contrase\u00f1a"
+            ],
+            "To Enable password strength setting on password field.": [
+                "Para habilitar la configuraci\u00f3n de la fuerza de la contrase\u00f1a en el campo de contrase\u00f1a."
+            ],
+            "Minimum Password Strength": [
+                "Fuerza m\u00ednima de la contrase\u00f1a"
+            ],
+            "Set the minimum password length. e.g: 8": [
+                "Establecer la longitud m\u00ednima de la contrase\u00f1a. p. ej.: 8"
+            ],
+            "Password Strength Options": [
+                "Opciones de fuerza de la contrase\u00f1a"
+            ],
+            "[a-z | A-Z] At least one lower & upper case character.": [
+                "[a-z | A-Z] Al menos un car\u00e1cter en min\u00fascula y uno en may\u00fascula."
+            ],
+            "[ @,#,$,% etc ] At least one special character.": [
+                "[@,#,$,% etc] Al menos un car\u00e1cter especial."
+            ],
+            "[0-9] At least one integer number.": [
+                "[0-9] Al menos un n\u00famero entero."
+            ],
+            "[ -_ []{}<>~`+=,.;:\/?| ] At least one extra special character.": [
+                "[ -_ []{}<>~`+=,.;:\/?| ] Al menos un car\u00e1cter especial adicional."
+            ],
+            "Password Strength Meter": [
+                "Medidor de fuerza de la contrase\u00f1a"
+            ],
+            "Enable to show password strength meter.": [
+                "Habilitar para mostrar el medidor de fuerza de la contrase\u00f1a."
+            ],
+            "Register with only Email": [
+                "Registrarse solo con correo electr\u00f3nico"
+            ],
+            "Only an email address, no username field. Username is set to the email.": [
+                "Solo una direcci\u00f3n de correo electr\u00f3nico, sin campo de nombre de usuario. El nombre de usuario se establece en el correo electr\u00f3nico."
+            ],
+            "Login Order": [
+                "Orden de inicio de sesi\u00f3n"
+            ],
+            "Both Username Or Email Address": [
+                "Tanto nombre de usuario como direcci\u00f3n de correo electr\u00f3nico"
+            ],
+            "Only Username": [
+                "Solo nombre de usuario"
+            ],
+            "Only Email Address": [
+                "Solo direcci\u00f3n de correo electr\u00f3nico"
+            ],
+            "Enable PCI Compliance": [
+                "Habilitar cumplimiento de PCI"
+            ],
+            "Register Form": [
+                "Formulario de Registro"
+            ],
+            "WooCommerce Reset Form": [
+                "Formulario de Restablecimiento de WooCommerce"
+            ],
+            "Lost Password URL": [
+                "URL de contrase\u00f1a perdida"
+            ],
+            "Use WordPress default lost password URL instead of WooCommerce custom lost password URL.": [
+                "Usar la URL de contrase\u00f1a perdida predeterminada de WordPress en lugar de la URL personalizada de contrase\u00f1a perdida de WooCommerce."
+            ],
+            "Language Switcher": [
+                "Selector de idioma"
+            ],
+            "Select and block users from certain countries.": [
+                "Seleccionar y bloquear usuarios de ciertos pa\u00edses."
+            ],
+            "License Manager": [
+                "Administrador de licencias"
+            ],
+            "Dismiss": [
+                "Descartar"
+            ],
+            "Activating %s\u2026": [
+                "Activando %s\u2026"
+            ],
+            "Deactivating %s\u2026": [
+                "Desactivando %s\u2026"
+            ],
+            "Something went wrong. Please try again.": [
+                "Algo sali\u00f3 mal. Por favor, int\u00e9ntalo de nuevo."
+            ],
+            "Add-ons could not be loaded. Please refresh this page.": [
+                "No se pudieron cargar los complementos. Por favor, actualiza esta p\u00e1gina."
+            ],
+            "Close": [
+                "Cerrar"
+            ],
+            "Reset to Default": [
+                "Restablecer a los valores predeterminados"
+            ],
+            "Reset the dashboard layout to the default settings?": [
+                "\u00bfRestablecer el dise\u00f1o del panel a la configuraci\u00f3n predeterminada?"
+            ],
+            "Reset Layout": [
+                "Restablecer Dise\u00f1o"
+            ],
+            "Cancel": [
+                "Cancelar"
+            ],
+            "PCI Compliance": [
+                "Cumplimiento PCI"
+            ],
+            "Oops! Something went wrong": [
+                "\u00a1Ups! Algo sali\u00f3 mal"
+            ],
+            "This component encountered an error. Please refresh the page.": [
+                "Este componente encontr\u00f3 un error. Por favor, actualiza la p\u00e1gina."
+            ],
+            "Technical Details": [
+                "Detalles t\u00e9cnicos"
+            ],
+            "Refresh Page": [
+                "Actualizar p\u00e1gina"
+            ],
+            "General": [
+                "General"
+            ],
+            "Authentication": [
+                "Autenticaci\u00f3n"
+            ],
+            "CAPTCHA": [
+                "CAPTCHA"
+            ],
+            "Limit Login": [
+                "Limitar inicio de sesi\u00f3n"
+            ],
+            "License": [
+                "Licencia"
+            ],
+            "Email": [
+                "Correo electr\u00f3nico"
+            ],
+            "Admin JavaScript": [
+                "JavaScript del administrador"
+            ],
+            "Block by Country": [
+                "Bloquear por pa\u00eds"
+            ],
+            "Error": [
+                "Error"
+            ],
+            "Warning": [
+                "Advertencia"
+            ],
+            "Info": [
+                "Informaci\u00f3n"
+            ],
+            "Delete after 1 day": [
+                "Eliminar despu\u00e9s de 1 d\u00eda"
+            ],
+            "Delete after 1 week": [
+                "Eliminar despu\u00e9s de 1 semana"
+            ],
+            "Delete after 30 days": [
+                "Eliminar despu\u00e9s de 30 d\u00edas"
+            ],
+            "Delete after 1 year": [
+                "Eliminar despu\u00e9s de 1 a\u00f1o"
+            ],
+            "after 1 day": [
+                "despu\u00e9s de 1 d\u00eda"
+            ],
+            "after 1 week": [
+                "despu\u00e9s de 1 semana"
+            ],
+            "after 30 days": [
+                "despu\u00e9s de 30 d\u00edas"
+            ],
+            "after 1 year": [
+                "despu\u00e9s de 1 a\u00f1o"
+            ],
+            "Failed to load error logs": [
+                "Error al cargar los registros de errores"
+            ],
+            "All Features": [
+                "Todas las funciones"
+            ],
+            "All Levels": [
+                "Todos los niveles"
+            ],
+            "%s logs deleted successfully": [
+                "%s registros eliminados con \u00e9xito"
+            ],
+            "Failed to delete logs": [
+                "Error al eliminar registros"
+            ],
+            "Logs copied to clipboard": [
+                "Registros copiados al portapapeles"
+            ],
+            "Auto-delete retention updated": [
+                "Retenci\u00f3n de autodelete actualizada"
+            ],
+            "Failed to update retention": [
+                "Error al actualizar la retenci\u00f3n"
+            ],
+            "Loading...": [
+                "Cargando..."
+            ],
+            "No error logs match these filters.": [
+                "No hay registros de errores que coincidan con estos filtros."
+            ],
+            "No error logs found.": [
+                "No se encontraron registros de errores."
+            ],
+            "ref: %s": [
+                "ref: %s"
+            ],
+            "Error Logs": [
+                "Registros de errores"
+            ],
+            "Error logs are automatically deleted %s.": [
+                "Los registros de errores se eliminan autom\u00e1ticamente %s."
+            ],
+            "Dismiss this notice": [
+                "Descartar este aviso"
+            ],
+            "Filter by feature": [
+                "Filtrar por caracter\u00edstica"
+            ],
+            "Filter by level": [
+                "Filtrar por nivel"
+            ],
+            "Search logs": [
+                "Buscar registros"
+            ],
+            "Auto-delete retention period": [
+                "Per\u00edodo de retenci\u00f3n de eliminaci\u00f3n autom\u00e1tica"
+            ],
+            "Saving...": [
+                "Guardando..."
+            ],
+            "Save retention": [
+                "Guardar retenci\u00f3n"
+            ],
+            "Copy Logs": [
+                "Copiar registros"
+            ],
+            "Download (.json)": [
+                "Descargar (.json)"
+            ],
+            "Delete %s Logs": [
+                "Eliminar registros de %s"
+            ],
+            "Delete All": [
+                "Eliminar todo"
+            ],
+            "Showing %1$d of %2$d entries": [
+                "Mostrando %1$d de %2$d entradas"
+            ],
+            "Load more": [
+                "Cargar m\u00e1s"
+            ],
+            "Delete Logs": [
+                "Eliminar registros"
+            ],
+            "Delete all %s logs? Logs of other features are kept. This cannot be undone.": [
+                "\u00bfEliminar todos los registros de %s? Se conservan los registros de otras caracter\u00edsticas. Esto no se puede deshacer."
+            ],
+            "Delete the logs of every feature? This cannot be undone.": [
+                "\u00bfEliminar los registros de cada caracter\u00edstica? Esto no se puede deshacer."
+            ],
+            "Delete": [
+                "Eliminar"
+            ],
+            "Validating the license key is mandatory to use automatic updates and receive plugin support.": [
+                "La validaci\u00f3n de la clave de licencia es obligatoria para usar actualizaciones autom\u00e1ticas y recibir soporte del plugin."
+            ],
+            "Please activate your license key.": [
+                "Por favor, activa tu clave de licencia."
+            ],
+            "License Activation Required": [
+                "Se requiere activaci\u00f3n de licencia"
+            ],
+            "Your LoginPress Pro license is inactive or has expired. Activate now to unlock future updates, premium features, and priority support.": [
+                "Su licencia de LoginPress Pro est\u00e1 inactiva o ha expirado. Act\u00edvela ahora para desbloquear futuras actualizaciones, caracter\u00edsticas premium y soporte prioritario."
+            ],
+            "Activate License Now": [
+                "Activar licencia ahora"
+            ],
+            "Purchase New License": [
+                "Comprar nueva licencia"
+            ],
+            "Remove item": [
+                "Eliminar elemento"
+            ],
+            "Search posts, pages, homepage...": [
+                "Buscar publicaciones, p\u00e1ginas, p\u00e1gina de inicio..."
+            ],
+            "Searching...": [
+                "Buscando..."
+            ],
+            "No posts found": [
+                "No se encontraron publicaciones"
+            ],
+            "Type at least 2 characters to search...": [
+                "Escriba al menos 2 caracteres para buscar..."
+            ],
+            "Domain format is valid!": [
+                "\u00a1El formato de dominio es v\u00e1lido!"
+            ],
+            "How To Use LoginPress With Google reCaptcha V2": [
+                "C\u00f3mo usar LoginPress con Google reCaptcha V2"
+            ],
+            "How Auto Login Works": [
+                "C\u00f3mo funciona el inicio de sesi\u00f3n autom\u00e1tico"
+            ],
+            "How Social Logins Works": [
+                "C\u00f3mo funcionan los inicios de sesi\u00f3n sociales"
+            ],
+            "How Hide Login Works": [
+                "C\u00f3mo funciona el ocultar inicio de sesi\u00f3n"
+            ],
+            "How Limit Login Login Attempts Works": [
+                "C\u00f3mo funciona el l\u00edmite de intentos de inicio de sesi\u00f3n"
+            ],
+            "How Login Redirects Works": [
+                "C\u00f3mo funcionan las redirecciones de inicio de sesi\u00f3n"
+            ],
+            "Custom Fields for Registration": [
+                "Campos personalizados para el registro"
+            ],
+            "Create and manage additional fields for the WordPress registration form.": [
+                "Cree y gestione campos adicionales para el formulario de registro de WordPress."
+            ],
+            "How Register Fields Works": [
+                "C\u00f3mo funcionan los campos de registro"
+            ],
+            "Upgrade to Pro to use the Register Fields addon": [
+                "Actualice a Pro para usar el complemento de campos de registro"
+            ],
+            "MaxMind": [
+                "MaxMind"
+            ],
+            "Looking for Another Integration?": [
+                "\u00bfBuscando otra integraci\u00f3n?"
+            ],
+            "Need a Integration not listed here?": [
+                "\u00bfNecesita una integraci\u00f3n no listada aqu\u00ed?"
+            ],
+            "Let us know!": [
+                "\u00a1H\u00e1ganoslo saber!"
+            ],
+            "Contact Us": [
+                "Cont\u00e1ctanos"
+            ],
+            "Upgrade to Pro for More Features": [
+                "Actualiza a Pro para m\u00e1s funciones"
+            ],
+            "Get access to all premium features by upgrading to LoginPress Pro.": [
+                "Obt\u00e9n acceso a todas las funciones premium actualizando a LoginPress Pro."
+            ],
+            "No promotion available for this tab.": [
+                "No hay promociones disponibles para esta pesta\u00f1a."
+            ],
+            "Video:": [
+                "Video:"
+            ],
+            "Preview:": [
+                "Vista previa:"
+            ],
+            "Coming soon": [
+                "Pr\u00f3ximamente"
+            ],
+            "Add custom fields to registration form": [
+                "A\u00f1adir campos personalizados al formulario de registro"
+            ],
+            "Integration with other plugins": [
+                "Integraci\u00f3n con otros plugins"
+            ],
+            "Manage Your License Key": [
+                "Gestiona tu clave de licencia"
+            ],
+            "LoginPress settings could not be loaded. Check your connection and try again.": [
+                "No se pudieron cargar los ajustes de LoginPress. Verifica tu conexi\u00f3n y vuelve a intentarlo."
+            ],
+            "Retry": [
+                "Reintentar"
+            ],
+            "Domain must start with @ (e.g., @gmail.com): %s": [
+                "El dominio debe comenzar con @ (por ejemplo, @gmail.com): %s"
+            ],
+            "Domain cannot be just @ (%s)": [
+                "El dominio no puede ser solo @ (%s)"
+            ],
+            "Domain must contain at least one dot (e.g., @gmail.com): %s": [
+                "El dominio debe contener al menos un punto (por ejemplo, @gmail.com): %s"
+            ],
+            "Duplicate domain (%s)": [
+                "Dominio duplicado (%s)"
+            ],
+            "Invalid domain format (%s)": [
+                "Formato de dominio inv\u00e1lido (%s)"
+            ],
+            "Login": [
+                "Iniciar sesi\u00f3n"
+            ],
+            "Registration": [
+                "Registro"
+            ],
+            "Please fix the Restrict Domains list before saving.": [
+                "Por favor, corrige la lista de Dominios Restringidos antes de guardar."
+            ],
+            "Settings saved successfully!": [
+                "\u00a1Configuraciones guardadas con \u00e9xito!"
+            ],
+            "Error saving settings.": [
+                "Error al guardar las configuraciones."
+            ],
+            "An error occurred while saving.": [
+                "Se produjo un error al guardar."
+            ],
+            "Everything else is customizable through": [
+                "Todo lo dem\u00e1s es personalizable a trav\u00e9s de"
+            ],
+            "WordPress Customizer": [
+                "WordPress Personalizador"
+            ],
+            "Close video": [
+                "Cerrar video"
+            ],
+            "Force Login": [
+                "Forzar Inicio de Sesi\u00f3n"
+            ],
+            "Enable to force prompt user login for exclusive access.": [
+                "Habilitar para forzar el inicio de sesi\u00f3n del usuario para acceso exclusivo."
+            ],
+            "Hide Login is active: Force Login sends visitors to your login page, so they will see your hidden login URL.": [
+                "Ocultar Inicio de Sesi\u00f3n est\u00e1 activo: Forzar Inicio de Sesi\u00f3n env\u00eda a los visitantes a su p\u00e1gina de inicio de sesi\u00f3n, por lo que ver\u00e1n su URL de inicio de sesi\u00f3n oculta."
+            ],
+            "Exclude URLs from Force Login": [
+                "Excluir URLs de Forzar Inicio de Sesi\u00f3n"
+            ],
+            "Choose posts\/pages to exclude...": [
+                "Elija publicaciones\/p\u00e1ginas para excluir..."
+            ],
+            "Select posts, pages, or custom post types to exclude from the forced login.": [
+                "Seleccione publicaciones, p\u00e1ginas o tipos de publicaciones personalizadas para excluir del inicio de sesi\u00f3n forzado."
+            ],
+            "Allow Crawlers to Access Main Page": [
+                "Permitir a los Crawlers Acceder a la P\u00e1gina Principal"
+            ],
+            "Enable to allow search engine bots (crawlers) to access the main page without login.": [
+                "Habilitar para permitir que los bots de motores de b\u00fasqueda (crawlers) accedan a la p\u00e1gina principal sin iniciar sesi\u00f3n."
+            ],
+            "Choose Crawlers": [
+                "Elegir Crawlers"
+            ],
+            "Alternatively, to allow a custom bot, use the ": [
+                "Alternativamente, para permitir un bot personalizado, use el "
+            ],
+            " filter.": [
+                " filtro."
+            ],
+            "Trust Proxy IP Headers": [
+                "Confiar en los Encabezados IP del Proxy"
+            ],
+            "Enable only if your site is behind Cloudflare or another proxy or load balancer.": [
+                "Habilitar solo si su sitio est\u00e1 detr\u00e1s de Cloudflare u otro proxy o balanceador de carga."
+            ],
+            "LoginPress then reads the visitor IP from CF-Connecting-IP or X-Forwarded-For instead of the connection, so Limit Login Attempts, Hide Login, Block by Country and Auto Login see the real visitor. Leave it off if your site is not behind a proxy; otherwise visitors can fake their IP.": [
+                "LoginPress luego lee la IP del visitante desde CF-Connecting-IP o X-Forwarded-For en lugar de la conexi\u00f3n, por lo que Limitar Intentos de Inicio de Sesi\u00f3n, Ocultar Inicio de Sesi\u00f3n, Bloquear por Pa\u00eds y Inicio de Sesi\u00f3n Autom\u00e1tico ven al verdadero visitante. D\u00e9jelo desactivado si su sitio no est\u00e1 detr\u00e1s de un proxy; de lo contrario, los visitantes pueden falsificar su IP."
+            ],
+            "Note: code on this site (the loginpress_trust_proxy_headers filter) overrides this setting, so the saved value is not the one in effect.": [
+                "Nota: el c\u00f3digo en este sitio (el filtro loginpress_trust_proxy_headers) anula esta configuraci\u00f3n, por lo que el valor guardado no es el que est\u00e1 en vigor."
+            ],
+            "We detected a proxy or CDN in front of this site. Without this option, Limit Login Attempts, Hide Login, Block by Country and Auto Login may see every visitor as the IP address of the proxy.": [
+                "Hemos detectado un proxy o CDN delante de este sitio. Sin esta opci\u00f3n, Limitar Intentos de Inicio de Sesi\u00f3n, Ocultar Inicio de Sesi\u00f3n, Bloquear por Pa\u00eds y Inicio de Sesi\u00f3n Autom\u00e1tico pueden ver a cada visitante como la direcci\u00f3n IP del proxy."
+            ],
+            "Enable to keep the ": [
+                "Habilitar para mantener el "
+            ],
+            "Remember Me": [
+                "Recordarme"
+            ],
+            " option always checked on the Login Page.": [
+                " opci\u00f3n siempre marcada en la P\u00e1gina de Inicio de Sesi\u00f3n."
+            ],
+            "Enable to remove Language Switcher Dropdown on Login Forms.": [
+                "Habilitar para eliminar el Desplegable de Selector de Idioma en los Formularios de Inicio de Sesi\u00f3n."
+            ],
+            "Enable to add ": [
+                "Habilitar para a\u00f1adir "
+            ],
+            " to WordPress Login Forms.": [
+                " a los Formularios de Inicio de Sesi\u00f3n de WordPress."
+            ],
+            "Reset Customizer Settings": [
+                "Restablecer Configuraciones del Personalizador"
+            ],
+            "Enable to reset customizer settings.": [
+                "Habilitar para restablecer las configuraciones del personalizador."
+            ],
+            "Note: All your customization will be reverted back to the LoginPress default theme.": [
+                "Nota: Todas tus personalizaciones se revertir\u00e1n al tema predeterminado de LoginPress."
+            ],
+            "Enable to remove all custom settings made by LoginPress upon uninstall.": [
+                "Habilitar para eliminar todas las configuraciones personalizadas realizadas por LoginPress al desinstalar."
+            ],
+            "Enable to remove all custom settings made by LoginPress-Pro upon uninstall.": [
+                "Habilitar para eliminar todas las configuraciones personalizadas realizadas por LoginPress-Pro al desinstalar."
+            ],
+            "User registration is currently disabled in WordPress. Enable \"Anyone can register\" in": [
+                "El registro de usuarios est\u00e1 actualmente deshabilitado en WordPress. Habilita \"Cualquiera puede registrarse\" en"
+            ],
+            "Settings \u2192 General": [
+                "Ajustes \u2192 General"
+            ],
+            "to use these Registration settings.": [
+                "para utilizar estas configuraciones de Registro."
+            ],
+            "New user verification": [
+                "Verificaci\u00f3n de nuevos usuarios"
+            ],
+            "Allows admin to verify user's registration request on the site.": [
+                "Permite al administrador verificar la solicitud de registro del usuario en el sitio."
+            ],
+            " to the Registration Form.": [
+                " al Formulario de Registro."
+            ],
+            "Allow Special Characters": [
+                "Permitir Caracteres Especiales"
+            ],
+            "Enable to allow usernames with special characters from selected languages.": [
+                "Habilitar para permitir nombres de usuario con caracteres especiales de los idiomas seleccionados."
+            ],
+            "Choose Languages": [
+                "Elegir idiomas"
+            ],
+            "Arabic": [
+                "\u00c1rabe"
+            ],
+            "Latin": [
+                "Lat\u00edn"
+            ],
+            "Armenian": [
+                "Armenio"
+            ],
+            "Bengali": [
+                "Bengal\u00ed"
+            ],
+            "Bopomofo": [
+                "Bopomofo"
+            ],
+            "Cyrillic": [
+                "Cir\u00edlico"
+            ],
+            "Georgian": [
+                "Georgiano"
+            ],
+            "Greek": [
+                "Griego"
+            ],
+            "Select the language whose characters should be allowed in usernames.": [
+                "Selecciona el idioma cuyos caracteres deben ser permitidos en los nombres de usuario."
+            ],
+            "Registration from Specific Domains": [
+                "Registro desde dominios espec\u00edficos"
+            ],
+            "Allow": [
+                "Permitir"
+            ],
+            "Disallow": [
+                "No permitir"
+            ],
+            "Restrict Domains": [
+                "Restringir dominios"
+            ],
+            "Enter each domain in the format @domain.com and press Enter (e.g., @gmail.com, @yahoo.com).": [
+                "Introduce cada dominio en el formato @dominio.com y presiona Enter (por ejemplo, @gmail.com, @yahoo.com)."
+            ],
+            "Enable Password Strength On": [
+                "Habilitar la fuerza de la contrase\u00f1a"
+            ],
+            "Reset Password Form": [
+                "Restablecer el formulario de contrase\u00f1a"
+            ],
+            "Save Changes": [
+                "Guardar cambios"
+            ],
+            "Menu": [
+                "Men\u00fa"
+            ],
+            "for More Features": [
+                "para m\u00e1s funciones"
+            ],
+            "New": [
+                "Nuevo"
+            ]
+        }
+    }
+}

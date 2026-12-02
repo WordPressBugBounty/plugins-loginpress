@@ -119,7 +119,7 @@ if ( ! function_exists( 'loginpress_presets_control_css' ) ) {
 	 */
 	function loginpress_presets_control_css() {
 		?>
-	
+
 		<style>
 			#customize-theme-controls #accordion-section-customize_presets .accordion-section-title{
 				background-color: #FFD700;

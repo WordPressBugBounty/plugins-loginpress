@@ -1,0 +1,240 @@
+{
+    "translation-revision-date": "2026-11-26 08:46+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/dashboard.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "ar",
+                "plural-forms": "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);"
+            },
+            "Auto Login": [
+                "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+            ],
+            "Limit Login Attempts": [
+                "\u062a\u062d\u062f\u064a\u062f \u0645\u062d\u0627\u0648\u0644\u0627\u062a \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644"
+            ],
+            "Hide Login": [
+                "\u0625\u062e\u0641\u0627\u0621 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644"
+            ],
+            "Social Login": [
+                "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a"
+            ],
+            "Default": [
+                "\u0627\u0641\u062a\u0631\u0627\u0636\u064a"
+            ],
+            "Integrations": [
+                "\u0627\u0644\u062a\u0643\u0627\u0645\u0644\u0627\u062a"
+            ],
+            "Upgrade to Pro": [
+                "\u062a\u0631\u0642\u064a\u0629 \u0625\u0644\u0649 \u0628\u0631\u0648"
+            ],
+            "Force Password Reset": [
+                "\u0641\u0631\u0636 \u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631"
+            ],
+            "Password Reset For": [
+                "\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0644\u0640"
+            ],
+            "Password Strength Meter": [
+                "\u0645\u0642\u064a\u0627\u0633 \u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631"
+            ],
+            "Enabled Links": [
+                "\u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0645\u0641\u0639\u0644\u0629"
+            ],
+            "Expired Links": [
+                "\u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0645\u0646\u062a\u0647\u064a\u0629"
+            ],
+            "Disabled Links": [
+                "\u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0645\u0639\u0637\u0644\u0629"
+            ],
+            "No data": [
+                "\u0644\u0627 \u062a\u0648\u062c\u062f \u0628\u064a\u0627\u0646\u0627\u062a"
+            ],
+            "Total auto-login": [
+                "\u0625\u062c\u0645\u0627\u0644\u064a \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a"
+            ],
+            "Customize Your Current Theme": [
+                "\u062a\u062e\u0635\u064a\u0635 \u0627\u0644\u0633\u0645\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629"
+            ],
+            "Enable CAPTCHA": [
+                "\u062a\u0641\u0639\u064a\u0644 CAPTCHA"
+            ],
+            "Enable Add-on": [
+                "\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0625\u0636\u0627\u0641\u0629"
+            ],
+            "Drag to reorder": [
+                "\u0627\u0633\u062d\u0628 \u0644\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0631\u062a\u064a\u0628"
+            ],
+            "Card width": [
+                "\u0639\u0631\u0636 \u0627\u0644\u0628\u0637\u0627\u0642\u0629"
+            ],
+            "Move up": [
+                "\u062a\u062d\u0631\u064a\u0643 \u0644\u0644\u0623\u0639\u0644\u0649"
+            ],
+            "Move down": [
+                "\u062a\u062d\u0631\u064a\u0643 \u0644\u0644\u0623\u0633\u0641\u0644"
+            ],
+            "Close": [
+                "\u0625\u063a\u0644\u0627\u0642"
+            ],
+            "Customize Dashboard Layout": [
+                "\u062a\u062e\u0635\u064a\u0635 \u062a\u062e\u0637\u064a\u0637 \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645"
+            ],
+            "Reorder widgets and set card widths. Changes save automatically.": [
+                "\u0625\u0639\u0627\u062f\u0629 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0648\u0636\u0628\u0637 \u0639\u0631\u0636 \u0627\u0644\u0628\u0637\u0627\u0642\u0627\u062a. \u064a\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u062a\u063a\u064a\u064a\u0631\u0627\u062a \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627."
+            ],
+            "Reset to Default": [
+                "\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0625\u0644\u0649 \u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a"
+            ],
+            "Done": [
+                "\u062a\u0645"
+            ],
+            "Customize Layout": [
+                "\u062a\u062e\u0635\u064a\u0635 \u0627\u0644\u062a\u062e\u0637\u064a\u0637"
+            ],
+            "Dashboard view mode": [
+                "\u0648\u0636\u0639 \u0639\u0631\u0636 \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645"
+            ],
+            "Classic View": [
+                "\u0639\u0631\u0636 \u0643\u0644\u0627\u0633\u064a\u0643\u064a"
+            ],
+            "Visual Builder": [
+                "\u0627\u0644\u0628\u0627\u0646\u064a \u0627\u0644\u0645\u0631\u0626\u064a"
+            ],
+            "This Pro dashboard chart is not available because the LoginPress Pro dashboard bundle did not load.": [
+                "\u0631\u0633\u0645 \u0628\u064a\u0627\u0646\u064a \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645 \u0627\u0644\u0627\u062d\u062a\u0631\u0627\u0641\u064a\u0629 \u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631 \u0644\u0623\u0646 \u062d\u0632\u0645\u0629 \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645 \u0627\u0644\u0627\u062d\u062a\u0631\u0627\u0641\u064a\u0629 \u0644\u0640 LoginPress \u0644\u0645 \u064a\u062a\u0645 \u062a\u062d\u0645\u064a\u0644\u0647\u0627."
+            ],
+            "Reset the dashboard layout to the default settings?": [
+                "\u0647\u0644 \u062a\u0631\u063a\u0628 \u0641\u064a \u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u062a\u062e\u0637\u064a\u0637 \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645 \u0625\u0644\u0649 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a\u0629\u061f"
+            ],
+            "Reset Layout": [
+                "\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0627\u0644\u062a\u062e\u0637\u064a\u0637"
+            ],
+            "Cancel": [
+                "\u0625\u0644\u063a\u0627\u0621"
+            ],
+            "Resize card width": [
+                "\u062a\u063a\u064a\u064a\u0631 \u0639\u0631\u0636 \u0627\u0644\u0628\u0637\u0627\u0642\u0629"
+            ],
+            "From:": [
+                "\u0645\u0646:"
+            ],
+            "Select date": [
+                "\u0627\u062e\u062a\u064a\u0627\u0631 \u0627\u0644\u062a\u0627\u0631\u064a\u062e"
+            ],
+            "To:": [
+                "\u0625\u0644\u0649:"
+            ],
+            "Submit": [
+                "\u0625\u0631\u0633\u0627\u0644"
+            ],
+            "CAPTCHA(s) Activated": [
+                "\u062a\u0641\u0639\u064a\u0644 CAPTCHA(\u0627\u062a)"
+            ],
+            "Captcha": [
+                "\u0643\u0627\u0628\u062a\u0634\u0627"
+            ],
+            "Selected LoginPress Theme": [
+                "\u062b\u064a\u0645 LoginPress \u0627\u0644\u0645\u062e\u062a\u0627\u0631"
+            ],
+            "LoginPress Dashboard": [
+                "\u0644\u0648\u062d\u0629 \u062a\u062d\u0643\u0645 LoginPress"
+            ],
+            "Dashboard settings": [
+                "\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645"
+            ],
+            "Visual Builder is active. Drag modules to reorder, resize cards, or switch widths using the toolbar on each card.": [
+                "\u0627\u0644\u0628\u0627\u0646\u064a \u0627\u0644\u0645\u0631\u0626\u064a \u0645\u0641\u0639\u0644. \u0627\u0633\u062d\u0628 \u0627\u0644\u0648\u062d\u062f\u0627\u062a \u0644\u0625\u0639\u0627\u062f\u0629 \u062a\u0631\u062a\u064a\u0628\u0647\u0627\u060c \u0648\u0642\u0645 \u0628\u062a\u063a\u064a\u064a\u0631 \u0623\u062d\u062c\u0627\u0645 \u0627\u0644\u0628\u0637\u0627\u0642\u0627\u062a\u060c \u0623\u0648 \u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0639\u0631\u0636 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0634\u0631\u064a\u0637 \u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0641\u064a \u0643\u0644 \u0628\u0637\u0627\u0642\u0629."
+            ],
+            "Exit Builder": [
+                "\u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u0627\u0644\u0628\u0627\u0646\u064a"
+            ],
+            "Password Reset Settings": [
+                "\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631"
+            ],
+            "Password reset after a set duration is": [
+                "\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0628\u0639\u062f \u0645\u062f\u0629 \u0645\u062d\u062f\u062f\u0629 \u0647\u064a"
+            ],
+            "enabled": [
+                "\u0645\u0641\u0639\u0644"
+            ],
+            "disabled": [
+                "\u0645\u0639\u0637\u0644"
+            ],
+            "Session Expiry": [
+                "\u0627\u0646\u062a\u0647\u0627\u0621 \u062c\u0644\u0633\u0629"
+            ],
+            "The session expiration time is set to": [
+                "\u062a\u0645 \u062a\u0639\u064a\u064a\u0646 \u0648\u0642\u062a \u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u062c\u0644\u0633\u0629 \u0625\u0644\u0649"
+            ],
+            "minute": [
+                "\u062f\u0642\u064a\u0642\u0629"
+            ],
+            "minutes": [
+                "\u062f\u0642\u0627\u0626\u0642"
+            ],
+            "No roles selected": [
+                "\u0644\u0627 \u062a\u0648\u062c\u062f \u0623\u062f\u0648\u0627\u0631 \u0645\u062d\u062f\u062f\u0629"
+            ],
+            "View All": [
+                "\u0639\u0631\u0636 \u0627\u0644\u0643\u0644"
+            ],
+            "Your password strength is excellent. Users are protected with strong requirements.": [
+                "\u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643 \u0645\u0645\u062a\u0627\u0632\u0629. \u064a\u062a\u0645 \u062d\u0645\u0627\u064a\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u064a\u0646 \u0628\u0645\u062a\u0637\u0644\u0628\u0627\u062a \u0642\u0648\u064a\u0629."
+            ],
+            "Your password strength is good. A few small tweaks could make it even stronger.": [
+                "\u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643 \u062c\u064a\u062f\u0629. \u0628\u0639\u0636 \u0627\u0644\u062a\u0639\u062f\u064a\u0644\u0627\u062a \u0627\u0644\u0635\u063a\u064a\u0631\u0629 \u064a\u0645\u0643\u0646 \u0623\u0646 \u062a\u062c\u0639\u0644\u0647\u0627 \u0623\u0642\u0648\u0649."
+            ],
+            "Your password strength is average. Consider tightening requirements for better security.": [
+                "\u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643 \u0645\u062a\u0648\u0633\u0637\u0629. \u0636\u0639 \u0641\u064a \u0627\u0639\u062a\u0628\u0627\u0631\u0643 \u062a\u0634\u062f\u064a\u062f \u0627\u0644\u0645\u062a\u0637\u0644\u0628\u0627\u062a \u0644\u062a\u062d\u0633\u064a\u0646 \u0627\u0644\u0623\u0645\u0627\u0646."
+            ],
+            "Your password strength is weak. Strengthen your rules to better protect user accounts.": [
+                "\u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643 \u0636\u0639\u064a\u0641\u0629. \u0639\u0632\u0632 \u0642\u0648\u0627\u0639\u062f\u0643 \u0644\u062d\u0645\u0627\u064a\u0629 \u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u064a\u0646 \u0628\u0634\u0643\u0644 \u0623\u0641\u0636\u0644."
+            ],
+            "You current password is easily guessable. Try a different one.": [
+                "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062d\u0627\u0644\u064a\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643 \u064a\u0645\u0643\u0646 \u062a\u062e\u0645\u064a\u0646\u0647\u0627 \u0628\u0633\u0647\u0648\u0644\u0629. \u062d\u0627\u0648\u0644 \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0648\u0627\u062d\u062f\u0629 \u0645\u062e\u062a\u0644\u0641\u0629."
+            ],
+            "The password strength meter is disabled. Enable it in settings to improve account security.": [
+                "\u0639\u062f\u0627\u062f \u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0645\u0639\u0637\u0644. \u0642\u0645 \u0628\u062a\u0645\u0643\u064a\u0646\u0647 \u0641\u064a \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0644\u062a\u062d\u0633\u064a\u0646 \u0623\u0645\u0627\u0646 \u0627\u0644\u062d\u0633\u0627\u0628."
+            ],
+            "Password strength is enabled but not applied to any forms yet. Select at least one form in settings.": [
+                "\u062a\u0645 \u062a\u0645\u0643\u064a\u0646 \u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0648\u0644\u0643\u0646 \u0644\u0645 \u064a\u062a\u0645 \u062a\u0637\u0628\u064a\u0642\u0647\u0627 \u0639\u0644\u0649 \u0623\u064a \u0646\u0645\u0627\u0630\u062c \u062d\u062a\u0649 \u0627\u0644\u0622\u0646. \u062d\u062f\u062f \u0646\u0645\u0648\u0630\u062c\u064b\u0627 \u0648\u0627\u062d\u062f\u064b\u0627 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0641\u064a \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a."
+            ],
+            "Your Password Strength": [
+                "\u0642\u0648\u0629 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643"
+            ],
+            "Update Settings": [
+                "\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a"
+            ],
+            "PCI Compliance": [
+                "\u0627\u0645\u062a\u062b\u0627\u0644 PCI"
+            ],
+            "You have activated ": [
+                "\u0644\u0642\u062f \u0642\u0645\u062a \u0628\u062a\u0641\u0639\u064a\u0644 "
+            ],
+            ".": [
+                "."
+            ],
+            "Secured your website from PCI compliance violations.": [
+                "\u0623\u0645\u0646\u062a \u0645\u0648\u0642\u0639\u0643 \u0645\u0646 \u0627\u0646\u062a\u0647\u0627\u0643\u0627\u062a \u0627\u0645\u062a\u062b\u0627\u0644 PCI."
+            ],
+            "You haven't activated ": [
+                "\u0644\u0645 \u062a\u0642\u0645 \u0628\u062a\u0641\u0639\u064a\u0644 "
+            ],
+            " yet.": [
+                "\u062d\u062a\u0649 \u0627\u0644\u0622\u0646."
+            ],
+            "For security reasons, you should ": [
+                "\u0644\u0623\u0633\u0628\u0627\u0628 \u0623\u0645\u0646\u064a\u0629\u060c \u064a\u062c\u0628 \u0639\u0644\u064a\u0643 "
+            ],
+            "Activate it.": [
+                "\u062a\u0641\u0639\u064a\u0644\u0647."
+            ],
+            "The LoginPress dashboard could not be loaded. Please refresh this page.": [
+                "\u062a\u0639\u0630\u0631 \u062a\u062d\u0645\u064a\u0644 \u0644\u0648\u062d\u0629 \u0645\u0639\u0644\u0648\u0645\u0627\u062a LoginPress. \u064a\u0631\u062c\u0649 \u062a\u062d\u062f\u064a\u062b \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629."
+            ]
+        }
+    }
+}

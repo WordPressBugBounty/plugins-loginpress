@@ -6,6 +6,10 @@
  * @since 1.0.23
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * LoginPress Radio Button Control Class.
  *
@@ -45,8 +49,8 @@ class LoginPress_Radio_Control extends WP_Customize_Control {
 	 */
 	public function enqueue() {
 
-		wp_enqueue_script( 'loginpress-radio-control-js', LOGINPRESS_DIR_URL . 'classes/customizer/js/controls/loginpress-radio-button-control.js', array( 'jquery' ), LOGINPRESS_VERSION, true );
-		wp_enqueue_style( 'loginpress-radio-control-css', LOGINPRESS_DIR_URL . 'classes/customizer/css/controls/loginpress-radio-button-control.css', array(), LOGINPRESS_VERSION );
+		loginpress_enqueue_script_asset( 'loginpress-radio-control-js', 'classes/customizer/js/controls/loginpress-radio-button-control.js', array( 'jquery' ), true );
+		loginpress_enqueue_style_asset( 'loginpress-radio-control-css', 'classes/customizer/css/controls/loginpress-radio-button-control.css' );
 
 		$css = '
 		.disabled-control-title {
@@ -82,7 +86,7 @@ class LoginPress_Radio_Control extends WP_Customize_Control {
 	 * @since  1.0.23
 	 * @access public
 	 * @return void
-	 * @version 6.0.0
+	 * @version 7.0.0
 	 */
 	public function render_content() {
 		?>
@@ -93,7 +97,7 @@ class LoginPress_Radio_Control extends WP_Customize_Control {
 				if ( true === $this->loader ) :
 					?>
 					<span class="customize-radio-control-loader"><img src="<?php echo esc_url( admin_url( 'images/loading.gif' ) ); ?>" alt="loader"></span><?php endif; ?>
-				<input id="cb<?php echo esc_attr( (string) $this->instance_number ); ?>" type="checkbox" class="loginpress-radio loginpress-radio-<?php echo esc_attr( $this->type ); ?>" value="<?php echo esc_attr( $this->value() ); ?>" 
+				<input id="cb<?php echo esc_attr( (string) $this->instance_number ); ?>" type="checkbox" class="loginpress-radio loginpress-radio-<?php echo esc_attr( $this->type ); ?>" value="<?php echo esc_attr( $this->value() ); ?>"
 										<?php
 										$this->link();
 										checked( $this->value() );
